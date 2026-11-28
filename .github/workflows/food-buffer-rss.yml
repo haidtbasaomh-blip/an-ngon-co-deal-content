@@ -10,7 +10,8 @@ on:
       - 'tests/test_food_buffer_dedupe.py'
       - '.github/workflows/food-buffer-rss.yml'
   schedule:
-    - cron: '15 2,7,12 * * *' # 09:15, 14:15, 19:15 Vietnam: max one new approved RSS article per run.
+    # Queue before the 08:30, 12:30 and 19:30 Buffer slots, allowing for runner delays.
+    - cron: '15 0,4,11 * * *' # 07:15, 11:15, 18:15 Vietnam. Max one approved article per run.
 
 permissions:
   contents: write
