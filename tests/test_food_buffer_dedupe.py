@@ -89,6 +89,7 @@ class ReplayTest(unittest.TestCase):
             self.fail("Unexpected Buffer post filter")
         if "createPost" in query:
             self.create_calls += 1
+            self.assertEqual(variables["input"]["metadata"], {"facebook": {"type": "post"}})
             item = {"id": "offline-test-post-1", "text": variables["input"]["text"]}
             self.posts.append(item)
             return {"createPost": {"post": item}}

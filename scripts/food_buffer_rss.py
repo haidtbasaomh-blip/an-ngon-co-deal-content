@@ -302,12 +302,16 @@ def main():
         }"""
         result = graphql(key, mutation, {"input": {
             "text": caption(article), "channelId": channel,
-            "schedulingType": "automatic", "mode": "addToQueue"
+            "schedulingType": "automatic", "mode": "addToQueue",
+            "metadata": {"facebook": {"type": "post"}}
         }}).get("createPost") or {}
-        if not (result.get("post") or {}).get("id"):
+        post = result.get("post") or {}
+        if not post.get("id"):
             raise RuntimeError("Buffer could not add to queue: " +
                                str(result.get("message") or "Unknown error"))
-        print("One public food article added to Buffer queue.")
+        print("FOOD_BUFFER_QUEUED_RECEIPT " + json.dumps({
+            "postId": post["id"], "dueAt": post.get("dueAt"), "url": url,
+        }, ensure_ascii=False), flush=True)
         queued_this_run = True
         seen.add(url)
         break  # MAXIMUM ONE NEW POST PER RUN
