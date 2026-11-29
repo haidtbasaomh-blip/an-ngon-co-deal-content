@@ -16,6 +16,17 @@ async function run(){
  if(/<meta\b[^>]*name=['"]robots['"][^>]*noindex/i.test(home))errors.push('Public homepage is noindex');
  if(!/property=['"]og:image['"]/i.test(home))warnings.push('Homepage OG image not detected');
  const itemXml=[...rss.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi)].map(m=>m[1]);
+ const now=Date.now();
+ const invalidPubDates=itemXml.filter(item=>{
+  const publishedAt=Date.parse(tag(item,'pubDate'));
+  return !Number.isFinite(publishedAt)||publishedAt>now;
+ }).length;
+ const guids=itemXml.map(item=>htmlEntity(tag(item,'guid'))).filter(Boolean);
+ const missingGuids=itemXml.length-guids.length;
+ const duplicateGuids=guids.length-new Set(guids).size;
+ if(invalidPubDates)errors.push('RSS missing, invalid or future pubDate: '+invalidPubDates);
+ if(missingGuids)errors.push('RSS missing GUID: '+missingGuids);
+ if(duplicateGuids)errors.push('RSS duplicate GUID: '+duplicateGuids);
  const articleLinks=itemXml.map(x=>htmlEntity(tag(x,'link'))).filter(Boolean);
  const urlSet=new Set(articleLinks);
  const duplicateRSS=articleLinks.length-urlSet.size;
@@ -65,12 +76,14 @@ async function run(){
  if(!publicOnly)errors.push('Public editorial API contains non-published content');
  if(publicEditorial.articles?.length!==articleLinks.length)errors.push('Public API count differs from RSS');
  if(/draft-batches|draft-index|\/admin\//i.test(rss+sitemap))errors.push('Private draft/admin URL in RSS or sitemap');
- const report={checkedAt:new Date().toISOString(),site:base,readOnly:true,privateAccess,publicOnly,homepage:{canonical:true},rss:{itemCount:itemXml.length,validLinks:articleLinks.length,duplicateLinks:duplicateRSS},sitemap:{urls:sitemapUrls.length,missingRSSArticles:missingFromSitemap.length},articles:{sampled:sample.length,totalPublished:articleLinks.length,broken:failures,missingCanon,missingOG,missingTitle,missingDescription,missingStructuredData,noindexArticles},status:errors.length?'failed':warnings.length?'needs_review':'healthy',errors,warnings};
+ const report={checkedAt:new Date().toISOString(),site:base,readOnly:true,privateAccess,publicOnly,homepage:{canonical:true},rss:{itemCount:itemXml.length,validLinks:articleLinks.length,duplicateLinks:duplicateRSS,invalidPubDates,missingGuids,duplicateGuids},sitemap:{urls:sitemapUrls.length,missingRSSArticles:missingFromSitemap.length},articles:{sampled:sample.length,totalPublished:articleLinks.length,broken:failures,missingCanon,missingOG,missingTitle,missingDescription,missingStructuredData,noindexArticles},status:errors.length?'failed':warnings.length?'needs_review':'healthy',errors,warnings};
  fs.mkdirSync('reports',{recursive:true});
  fs.writeFileSync('reports/food-live-qa.json',JSON.stringify(report,null,2)+'\n');
  const summary=['# Ăn Ngon Có Deal – kiểm tra website thật',
   '| Hạng mục | Kết quả |','|---|---:|',
-  '| Bài trong RSS | '+itemXml.length+' |','| URL sitemap | '+sitemapUrls.length+' |',
+  '| Bài trong RSS | '+itemXml.length+' |',
+  '| RSS thiếu ngày, ngày sai hoặc ngày tương lai | '+invalidPubDates+' |',
+  '| RSS thiếu GUID | '+missingGuids+' |','| RSS trùng GUID | '+duplicateGuids+' |','| URL sitemap | '+sitemapUrls.length+' |',
   '| Bài được kiểm tra thực tế | '+sample.length+' |',
   '| Bài lỗi truy cập | '+failures.length+' |',
   '| Tài nguyên riêng chặn khách 403 | '+privateAccess.filter(x=>x.status===403).length+'/'+privatePaths.length+' |',
