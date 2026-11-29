@@ -143,6 +143,20 @@ class ReplayTest(unittest.TestCase):
             bridge.main()
         self.assertEqual(self.create_calls, 0)
 
+    def test_sent_tracking_url_without_trailing_slash_is_not_reposted(self):
+        self.sent_posts = [{"id": "already-sent", "text": (
+            "Đã gửi: (" + URL.rstrip("/") + "?utm_source=facebook#bai-viet)."
+        )}]
+        bridge.main()
+        self.assertEqual(self.create_calls, 0)
+        self.assertEqual(json.loads(self.path.read_text())["queued_urls"], [URL])
+
+    def test_url_inside_an_external_link_does_not_mark_article_seen(self):
+        self.sent_posts = [{"id": "different-site",
+                            "text": "https://example.com/redirect?next=" + URL}]
+        bridge.main()
+        self.assertEqual(self.create_calls, 1)
+
     def test_sent_post_on_second_buffer_page_is_not_reposted(self):
         # Buffer limits reads to 100 posts/page. A link at position 101 must be detected.
         self.sent_posts = [{"id": "old-" + str(i), "text": "Unrelated old post"}

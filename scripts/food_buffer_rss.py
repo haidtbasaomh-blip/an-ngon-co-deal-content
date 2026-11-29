@@ -11,6 +11,7 @@ import sys
 import unicodedata
 import urllib.request
 import urllib.error
+from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -81,6 +82,22 @@ def read_feed(data, diagnostics=None, now=None):
                             "excludedCounts": excluded, "excludedArticles": rejected})
         assert len(items) == len(articles) + sum(excluded.values())
     return articles
+
+def buffer_article_urls(posts):
+    """Match the same Food article despite tracking or a missing trailing slash."""
+    urls = set()
+    for post in posts:
+        for token in re.findall(r'https://[^\s<>"\x27]+', str(post.get("text") or "")):
+            try:
+                link = urlsplit(token.rstrip(".,;!?)]}"))
+            except ValueError:
+                continue
+            if f"{link.scheme}://{link.netloc.lower()}" != SITE:
+                continue
+            if re.fullmatch(r"/bai-viet/[a-z0-9-]+/?", link.path):
+                urls.add(SITE + link.path.rstrip("/") + "/")
+    return urls
+
 
 def graphql(key, query, variables=None):
     body = json.dumps({"query": query, "variables": variables or {}}).encode("utf-8")
@@ -280,7 +297,7 @@ def main():
         report_queue_status("hold_queue_full", "Safe queue cap reached")
         return
     sent = recent_posts(key, channel, "sent")
-    buffer_text = "\n".join(str(p.get("text") or "") for p in scheduled + sent)
+    existing_urls = buffer_article_urls(scheduled + sent)
     history = json.loads(STATE.read_text("utf-8")) if STATE.exists() else {}
     seen = set(history.get("queued_urls", []))
     queued_this_run = False
@@ -290,7 +307,7 @@ def main():
         url = article["url"]
         if url in seen:
             continue
-        if url in buffer_text:
+        if url in existing_urls:
             seen.add(url)
             continue
         verify_public_article(url)  # Live HTTP/canonical/OG/noindex gate before Facebook queueing.
