@@ -1,5 +1,5 @@
 {
-  "articleCount": 34,
+  "articleCount": 33,
   "articles": [
     {
       "affiliateLinks": [],
@@ -1033,51 +1033,6 @@
       },
       "sourceStatus": "topic_matched",
       "title": "Bún cá cay kiểu Hải Phòng: chọn mức cay khi ăn ở Hà Nội"
-    },
-    {
-      "affiliateLinks": [],
-      "approved": true,
-      "area": "Hà Nội",
-      "body": "Người chưa quen bánh đa cua có thể bắt đầu bằng việc hỏi loại bánh đa được dùng và cách phục vụ nước. Món có thể có những phần ăn kèm khác nhau tùy nơi bán. Đó là lý do cùng một tên món nhưng hình ảnh thực đơn có thể khá khác nhau.\n\nKhi gọi theo nhóm, hỏi về suất cơ bản, những loại nhân và mức giá của phần thêm. Nếu muốn tránh một nguyên liệu, hãy trao đổi trực tiếp với cơ sở. Không nên dựa vào ảnh chụp từ quán khác để quyết định món tại nơi mình đặt.\n\nVới đơn giao xa, kiểm tra người bán có để riêng phần bánh, nước và rau không. Cách đóng gói có thể ảnh hưởng đến trải nghiệm, nhưng người mua không nên tự suy đoán thời hạn dùng hay chất lượng vệ sinh từ hình ảnh bao bì.\n\nBài giới thiệu món vùng miền, không khẳng định mỗi phiên bản ở Hà Nội đều giống món tại Hải Phòng.",
-      "category": "Ẩm thực Việt",
-      "checked": "2026-11-14",
-      "editorialNote": "Bài biên soạn riêng, hướng dẫn chọn món; không xác nhận quán, giá hay ưu đãi cụ thể.",
-      "editorialStatus": "approved",
-      "icon": "🍲",
-      "id": "banh-da-cua",
-      "image": "",
-      "imageAlt": "Bát bánh đa cua Hải Phòng với rau và phần cua",
-      "imageCredit": "HoangTuanAnh / Wikimedia Commons / CC BY-SA 3.0",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "imageReview": {
-        "checkedAt": "2026-11-28",
-        "commercialReuseLicenseVerified": true,
-        "originalBytes": 174540,
-        "originalImageUnmodified": true,
-        "originalSha256": "d5413deb0a148954ac26f3f9e6870fab683a9c7332711cf8005b257c87fc6708",
-        "requiresVisibleAttribution": true,
-        "reviewEvidence": "Ảnh đúng món từ JPEG gốc; SHA-256, tác giả và giấy phép đối chiếu trên Wikimedia Commons.",
-        "scope": "Minh họa món ăn, không xác nhận quán hoặc giá.",
-        "visualDishIdentityVerified": true
-      },
-      "imageRights": "Ảnh gốc Wikimedia Commons, CC BY-SA 3.0. Hiển thị tên tác giả, nguồn và giấy phép.",
-      "imageSourcePage": "https://commons.wikimedia.org/wiki/File:BANH_DA_CUA_1.jpg",
-      "imageType": "licensed_dish_photo",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/81/BANH_DA_CUA_1.jpg",
-      "intro": "Bánh đa cua được nhiều người tìm thử khi khám phá món vùng miền; nên xem rõ sợi bánh và thành phần của suất.",
-      "publicationStatus": "ready_for_site",
-      "region": "Miền Bắc",
-      "source": "https://vietnam.travel/vi/things-to-do/beautiful-train-route-paradise-typical-cuisine-hai-phong/",
-      "sourceChecked": "2026-11-16",
-      "sourceReview": {
-        "checkedAt": "2026-11-28",
-        "evidence": "bánh mì cay, bánh đa cua, bún cá cay, chè dừa dầm, cà phê cốt dừa…",
-        "scope": "Chỉ kiểm tra nguồn đúng món, không cấp quyền sử dụng ảnh/không xác minh giá hay cửa hàng.",
-        "url": "https://vietnam.travel/vi/things-to-do/beautiful-train-route-paradise-typical-cuisine-hai-phong/",
-        "verified": true
-      },
-      "sourceStatus": "topic_matched",
-      "title": "Bánh đa cua: một món Hải Phòng có nhiều phiên bản"
     },
     {
       "affiliateLinks": [],
