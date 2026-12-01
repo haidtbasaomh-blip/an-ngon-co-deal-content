@@ -4,7 +4,7 @@
   "autoPublish": false,
   "imagesCopied": false,
   "fullTextCopied": false,
-  "count": 118,
+  "count": 120,
   "ideas": [
     {
       "id": "64c0fbe6d4a99c7892df",
@@ -187,6 +187,18 @@
       "rights": "reference_only_no_republication"
     },
     {
+      "id": "dfd0e5c5bbd3170fc9a5",
+      "source": "Ngôi Sao - Ẩm thực",
+      "sourceFeed": "https://ngoisao.vnexpress.net/rss/am-thuc.rss",
+      "sourceUrl": "https://ngoisao.vnexpress.net/bun-bo-banh-mi-dung-dau-top-100-mon-an-ngon-nhat-viet-nam-5150601.html",
+      "sourceTitle": "Bún bò, bánh mì đứng đầu top '100 món ăn ngon nhất Việt Nam'",
+      "sourceDate": "Tue, 01 Dec 2026 00:03:00 +0700",
+      "editorialStatus": "idea_only",
+      "approved": false,
+      "publicationStatus": "not_published",
+      "rights": "reference_only_no_republication"
+    },
+    {
       "id": "67b5d53ebbb38be3d14f",
       "source": "Ngôi Sao - Ẩm thực",
       "sourceFeed": "https://ngoisao.vnexpress.net/rss/am-thuc.rss",
@@ -355,12 +367,12 @@
       "rights": "reference_only_no_republication"
     },
     {
-      "id": "9f07fe60fd4f119831a6",
-      "source": "Ngôi Sao - Ẩm thực",
-      "sourceFeed": "https://ngoisao.vnexpress.net/rss/am-thuc.rss",
-      "sourceUrl": "https://ngoisao.vnexpress.net/ba-mon-an-nha-ngheo-thanh-dac-san-co-do-hue-5144292.html",
-      "sourceTitle": "Ba món ăn 'nhà nghèo' thành đặc sản cố đô Huế",
-      "sourceDate": "Sat, 14 Nov 2026 00:02:00 +0700",
+      "id": "2fb7ed12d13f3152ad58",
+      "source": "The Guardian Food – ẩm thực quốc tế",
+      "sourceFeed": "https://www.theguardian.com/food/rss",
+      "sourceUrl": "https://www.theguardian.com/food/2026/nov/30/kitchen-projects-i-didnt-get-round-to-ruby-tandoh",
+      "sourceTitle": "Here’s one I didn’t make earlier … my year of failed kitchen dreams",
+      "sourceDate": "Mon, 30 Nov 2026 11:00:57 GMT",
       "editorialStatus": "idea_only",
       "approved": false,
       "publicationStatus": "not_published",
@@ -439,18 +451,6 @@
       "rights": "reference_only_no_republication"
     },
     {
-      "id": "30fd3d91ba94bd1d601f",
-      "source": "The Guardian Food – ẩm thực quốc tế",
-      "sourceFeed": "https://www.theguardian.com/food/rss",
-      "sourceUrl": "https://www.theguardian.com/food/2026/nov/27/christmas-pear-cranberry-trifle-recipe-muscat-de-beaumes-de-venise-custard-helen-goh",
-      "sourceTitle": "Helen Goh’s recipe for Christmas pear and cranberry trifle with muscat de Beaumes-de-Venise custard | The sweet spot",
-      "sourceDate": "Fri, 27 Nov 2026 06:00:55 GMT",
-      "editorialStatus": "idea_only",
-      "approved": false,
-      "publicationStatus": "not_published",
-      "rights": "reference_only_no_republication"
-    },
-    {
       "id": "d44fd9b7062036bda240",
       "source": "The Guardian Food – ẩm thực quốc tế",
       "sourceFeed": "https://www.theguardian.com/food/rss",
@@ -499,6 +499,18 @@
       "rights": "reference_only_no_republication"
     },
     {
+      "id": "890fdc03f6211e97e5f9",
+      "source": "The Guardian Food – ẩm thực quốc tế",
+      "sourceFeed": "https://www.theguardian.com/food/rss",
+      "sourceUrl": "https://www.theguardian.com/food/2026/nov/26/citrus-bars-drizzle-cakes-boozy-compote-bakes-recipes-natalie-paull",
+      "sourceTitle": "Citrus bars, mandarin drizzle cake, boozy compote and a lime bundt: Natalie Paull’s citrus bakes – recipes",
+      "sourceDate": "Thu, 26 Nov 2026 10:00:51 GMT",
+      "editorialStatus": "idea_only",
+      "approved": false,
+      "publicationStatus": "not_published",
+      "rights": "reference_only_no_republication"
+    },
+    {
       "id": "3f79b5c684e235b9b9dd",
       "source": "The Guardian Food – ẩm thực quốc tế",
       "sourceFeed": "https://www.theguardian.com/food/rss",
@@ -529,6 +541,30 @@
       "sourceUrl": "https://www.theguardian.com/food/2026/nov/25/venison-stew-cod-celeriac-lentils-recipes-chris-jeff-galvin",
       "sourceTitle": "Venison stew and cod with celeriac and lentils: Chris and Jeff Galvin’s recipes for winter warmers",
       "sourceDate": "Wed, 25 Nov 2026 06:00:08 GMT",
+      "editorialStatus": "idea_only",
+      "approved": false,
+      "publicationStatus": "not_published",
+      "rights": "reference_only_no_republication"
+    },
+    {
+      "id": "9f07fe60fd4f119831a6",
+      "source": "Ngôi Sao - Ẩm thực",
+      "sourceFeed": "https://ngoisao.vnexpress.net/rss/am-thuc.rss",
+      "sourceUrl": "https://ngoisao.vnexpress.net/ba-mon-an-nha-ngheo-thanh-dac-san-co-do-hue-5144292.html",
+      "sourceTitle": "Ba món ăn 'nhà nghèo' thành đặc sản cố đô Huế",
+      "sourceDate": "Sat, 14 Nov 2026 00:02:00 +0700",
+      "editorialStatus": "idea_only",
+      "approved": false,
+      "publicationStatus": "not_published",
+      "rights": "reference_only_no_republication"
+    },
+    {
+      "id": "30fd3d91ba94bd1d601f",
+      "source": "The Guardian Food – ẩm thực quốc tế",
+      "sourceFeed": "https://www.theguardian.com/food/rss",
+      "sourceUrl": "https://www.theguardian.com/food/2026/nov/27/christmas-pear-cranberry-trifle-recipe-muscat-de-beaumes-de-venise-custard-helen-goh",
+      "sourceTitle": "Helen Goh’s recipe for Christmas pear and cranberry trifle with muscat de Beaumes-de-Venise custard | The sweet spot",
+      "sourceDate": "Fri, 27 Nov 2026 06:00:55 GMT",
       "editorialStatus": "idea_only",
       "approved": false,
       "publicationStatus": "not_published",
@@ -577,18 +613,6 @@
       "sourceUrl": "https://www.theguardian.com/food/2026/nov/25/ever-wondered-where-the-pope-does-his-big-shop",
       "sourceTitle": "Where does the pope do his big shop?​ And is he buying white beans this week?",
       "sourceDate": "Thu, 26 Nov 2026 13:30:35 GMT",
-      "editorialStatus": "idea_only",
-      "approved": false,
-      "publicationStatus": "not_published",
-      "rights": "reference_only_no_republication"
-    },
-    {
-      "id": "890fdc03f6211e97e5f9",
-      "source": "The Guardian Food – ẩm thực quốc tế",
-      "sourceFeed": "https://www.theguardian.com/food/rss",
-      "sourceUrl": "https://www.theguardian.com/food/2026/nov/26/citrus-bars-drizzle-cakes-boozy-compote-bakes-recipes-natalie-paull",
-      "sourceTitle": "Citrus bars, mandarin drizzle cake, boozy compote and a lime bundt: Natalie Paull’s citrus bakes – recipes",
-      "sourceDate": "Thu, 26 Nov 2026 10:00:51 GMT",
       "editorialStatus": "idea_only",
       "approved": false,
       "publicationStatus": "not_published",
