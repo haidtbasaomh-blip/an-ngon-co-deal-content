@@ -1,19 +1,20 @@
 {
-  "alreadyPublishedCount": 4,
+  "alreadyPublishedCount": 5,
   "alreadyPublishedIds": [
     "bun-rieu-ha-noi",
     "banh-cuon-thanh-tri",
     "xoi-xeo-buoi-sang",
+    "banh-gio-ha-noi",
     "banh-da-cua"
   ],
   "batches": [
     {
-      "articleCount": 33,
+      "articleCount": 32,
       "path": "batches/batch-001.json"
     }
   ],
   "categories": {
-    "Món Hà Nội": 17,
+    "Món Hà Nội": 16,
     "Món ăn vặt": 3,
     "Mẹo chọn món": 1,
     "Đặc sản": 6,
@@ -21,9 +22,8 @@
     "Đồ uống": 3,
     "Ẩm thực Việt": 2
   },
-  "countReady": 33,
+  "countReady": 32,
   "ids": [
-    "banh-gio-ha-noi",
     "bun-oc-ha-noi",
     "bun-moc-ha-noi",
     "chao-suon-buoi-chieu",
@@ -57,16 +57,16 @@
     "cha-muc-ha-long-lam-qua",
     "banh-gai-lam-qua"
   ],
-  "liveArticleCountAtLastAudit": 55,
+  "liveArticleCountAtLastAudit": 56,
   "missingImages": 0,
   "missingSources": 0,
-  "missingSpecificDishPhotos": 23,
+  "missingSpecificDishPhotos": 21,
   "schema": 1,
   "site": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/",
   "sitePublicationConfirmed": false,
-  "sourceSha256": "856924e76146174f922cbf360aec88a7a6b9ec85107301bc78ccd217249492b1",
+  "sourceSha256": "58dc62678c590c4c4ef18c82bb23e15fd0913faccc8315619787c0b4019e3fc2",
   "stage": "ready_for_site",
   "warnings": [
-    "23 stories still have no licensed dish photo; editorial SVGs are not photos"
+    "21 stories still have no licensed dish photo; editorial SVGs are not photos"
   ]
 }
