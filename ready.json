@@ -373,16 +373,30 @@
       "editorialNote": "Bài biên soạn riêng, hướng dẫn chọn món; không xác nhận quán, giá hay ưu đãi cụ thể.",
       "sourceStatus": "topic_matched",
       "sourceChecked": true,
-      "imageUrl": "https://raw.githubusercontent.com/haidtbasaomh-blip/an-ngon-co-deal-content/main/assets/illustrations/o-mai-lam-qua.svg",
-      "imageType": "original_editorial_illustration",
-      "imageAlt": "Bìa minh họa biên tập cho bài Ô mai Hà Nội: chọn đúng vị và quy cách trước khi làm quà; không phải ảnh chụp món ăn",
-      "imageRights": "Ảnh minh họa SVG do bộ mã dự án tạo, không sao chép ảnh của quán",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/%C3%94_mai_H%C3%A0ng_%C4%90%C6%B0%E1%BB%9Dng.JPG",
+      "imageType": "licensed_dish_photo",
+      "imageAlt": "Các lọ ô mai với nhiều hương vị trên phố Hàng Đường",
+      "imageRights": "Ảnh của Hoangvantoanajc, Wikimedia Commons, CC BY-SA 3.0. Giữ nguyên ảnh, hiển thị tác giả, nguồn và giấy phép.",
       "sourceReview": {
         "verified": true,
         "url": "https://vietnam.travel/things-to-do/vietnamese-snacks/",
-        "checkedAt": "2026-11-28",
-        "evidence": "Dried fruits | ô mai",
+        "checkedAt": "2026-12-02",
+        "evidence": "A speciality of the capital Ha Noi, ô mai is made by mixing dried fruits such as plums, apricots, and peaches with sugar, salt, lime, chili, or ginger.",
         "scope": "Chỉ đối chiếu món ô mai và nguyên liệu khái quát, không xác nhận nhà bán, hạn sử dụng hay quyền ảnh."
+      },
+      "previousCoverIllustration": "https://raw.githubusercontent.com/haidtbasaomh-blip/an-ngon-co-deal-content/main/assets/illustrations/o-mai-lam-qua.svg",
+      "imageSourcePage": "https://commons.wikimedia.org/wiki/File:%C3%94_mai_H%C3%A0ng_%C4%90%C6%B0%E1%BB%9Dng.JPG",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "imageCredit": "Hoangvantoanajc / Wikimedia Commons / CC BY-SA 3.0",
+      "imageReview": {
+        "checkedAt": "2026-12-02",
+        "visualDishIdentityVerified": true,
+        "commercialReuseLicenseVerified": true,
+        "originalImageUnmodified": true,
+        "requiresVisibleAttribution": true,
+        "originalSha256": "374210cd9eed0ba4b34a59207bf528be0f4bdbcacffe04fc80efaa737ddd281c",
+        "originalBytes": 534848,
+        "scope": "Minh họa món, không xác nhận cửa hàng, giá, địa điểm hoặc ưu đãi."
       }
     },
     {
@@ -404,16 +418,30 @@
       "editorialNote": "Bài biên soạn riêng, hướng dẫn chọn món; không xác nhận quán, giá hay ưu đãi cụ thể.",
       "sourceStatus": "topic_matched",
       "sourceChecked": true,
-      "imageUrl": "https://raw.githubusercontent.com/haidtbasaomh-blip/an-ngon-co-deal-content/main/assets/illustrations/banh-khuc-ha-noi.svg",
-      "imageType": "original_editorial_illustration",
-      "imageAlt": "Bìa minh họa biên tập cho bài Bánh khúc: chọn món gói lá khi muốn đổi bữa sáng; không phải ảnh chụp món ăn",
-      "imageRights": "Ảnh minh họa SVG do bộ mã dự án tạo, không sao chép ảnh của quán",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/B%C3%A1nh_kh%C3%BAc.JPG",
+      "imageType": "licensed_dish_photo",
+      "imageAlt": "Bánh khúc trên đĩa trắng, một chiếc cắt đôi để thấy nhân đậu xanh",
+      "imageRights": "Ảnh của Thu trag9x (Lê Thu Trang), Wikimedia Commons, CC BY-SA 3.0. Giữ nguyên ảnh, hiển thị tác giả, nguồn và giấy phép.",
       "sourceReview": {
         "verified": true,
         "url": "https://vietnam.travel/vi/things-to-do/exploring-ha-noi-street-food-sens-asia/",
-        "checkedAt": "2026-11-16",
-        "evidence": "Vietnam Tourism - Khám phá ẩm thực đường phố Hà Nội cùng Sens Asia có bánh khúc gói lá chuối, nhân thịt và đậu xanh, lá khúc.",
+        "checkedAt": "2026-12-02",
+        "evidence": "Chẳng hạn như một đĩa bánh khúc gói trong lá chuối từ một gánh hàng rong bên vỉa hè.",
         "scope": "Đối chiếu thành phần và hình thức phổ biến; không bảo đảm mọi cơ sở làm cùng công thức, giá và giờ bán."
+      },
+      "previousCoverIllustration": "https://raw.githubusercontent.com/haidtbasaomh-blip/an-ngon-co-deal-content/main/assets/illustrations/banh-khuc-ha-noi.svg",
+      "imageSourcePage": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_kh%C3%BAc.JPG",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "imageCredit": "Thu trag9x (Lê Thu Trang) / Wikimedia Commons / CC BY-SA 3.0",
+      "imageReview": {
+        "checkedAt": "2026-12-02",
+        "visualDishIdentityVerified": true,
+        "commercialReuseLicenseVerified": true,
+        "originalImageUnmodified": true,
+        "requiresVisibleAttribution": true,
+        "originalSha256": "e4994facc2b9dacdef8879af8dc31e2cecf144d0a0944af612d1da7cf98122fe",
+        "originalBytes": 1597848,
+        "scope": "Minh họa món, không xác nhận cửa hàng, giá, địa điểm hoặc ưu đãi."
       }
     },
     {
