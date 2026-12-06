@@ -3,19 +3,63 @@
 Uses same verified Buffer channel and paginated reader as the production
 approved-RSS publisher; does not call createPost or any write mutation.
 """
-import hashlib,json,os,re,sys,urllib.request
+import hashlib,json,os,re,urllib.request
+from urllib.parse import parse_qs, urlsplit
 from pathlib import Path
 from datetime import datetime,timezone
-from food_buffer_rss import FOOD_CHANNEL_ID,SITE,FEED,ensure_channel,recent_posts,read_feed
+from food_buffer_rss import FOOD_CHANNEL_ID,FEED,buffer_article_urls,ensure_channel,graphql,recent_posts,read_feed
 
-def canonical_urls(text):
-    urls=re.findall(r"https?://[^\s<>\")\]]+",str(text or ""),re.I)
-    out=[]
-    for url in urls:
-        norm=url.rstrip(".,!;?").split("?",1)[0].split("#",1)[0]
-        if norm.startswith(SITE+"/bai-viet/") and norm.endswith("/"):
-            out.append(norm)
-    return sorted(set(out))
+def facebook_permalink(value):
+    """Retain only supported public Facebook post links without tracking data."""
+    if not isinstance(value, str):
+        return None
+    try:
+        url = urlsplit(value)
+    except ValueError:
+        return None
+    if url.scheme != "https" or url.netloc.lower() not in ("www.facebook.com", "facebook.com", "m.facebook.com"):
+        return None
+    path = url.path.rstrip("/")
+    if re.fullmatch(r"/[A-Za-z0-9._-]+/posts/(?:[0-9]+|pfbid[A-Za-z0-9]+)", path):
+        return "https://www.facebook.com" + path
+    if re.fullmatch(r"/[0-9]+_[0-9]+", path):
+        page_id, post_id = path.lstrip("/").split("_")
+        return f"https://www.facebook.com/{page_id}/posts/{post_id}"
+    if path in ("/story.php", "/permalink.php"):
+        query = parse_qs(url.query)
+        story = query.get("story_fbid", [])
+        page = query.get("id", [])
+        if len(story) == len(page) == 1 and re.fullmatch(r"(?:[0-9]+|pfbid[A-Za-z0-9]+)", story[0]) and re.fullmatch(r"[0-9]+", page[0]):
+            return f"https://www.facebook.com{path}?story_fbid={story[0]}&id={page[0]}"
+    return None
+
+
+def publication_evidence(key, channel, articles, by_url):
+    """Join only the latest approved canonical URLs to exact, unique sent post IDs."""
+    evidence = []
+    for article in sorted(articles, key=lambda row: row["published"], reverse=True)[:10]:
+        url = article["url"]
+        matches = by_url.get(url, [])
+        if len(matches) != 1 or matches[0]["status"] != "sent":
+            continue
+        post_id = matches[0]["id"]
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,100}", post_id):
+            continue
+        row = {"articleUrl": url, "bufferPostId": post_id, "status": "sent", "facebookPermalink": None}
+        try:
+            query = "query { post(input: {id: " + json.dumps(post_id) + "}) {id channelId status externalLink} }"
+            post = graphql(key, query).get("post") or {}
+        except RuntimeError:
+            row["status"] = "post_detail_unavailable"
+        else:
+            if post.get("id") == post_id and post.get("channelId") == channel and post.get("status") == "sent":
+                row["facebookPermalink"] = facebook_permalink(post.get("externalLink"))
+            else:
+                row["status"] = "post_detail_unverified"
+        evidence.append(row)
+    return evidence
+
+
 def normhash(text):
     t=" ".join(str(text or "").split()).casefold()
     return hashlib.sha256(t.encode("utf-8")).hexdigest()[:16]
@@ -45,7 +89,7 @@ def main():
             auditable_text_posts+=1
             digest=normhash(content)
             by_hash.setdefault(digest,[]).append({"id":id,"status":status})
-            links=canonical_urls(content)
+            links=sorted(buffer_article_urls([item]))
             if not links:posts_without_food_canonical+=1
             for url in links:
                 by_url.setdefault(url,[]).append({"id":id,"status":status})
@@ -67,6 +111,7 @@ def main():
         "postsWithNoTextReturnedByBufferApi":missing_text_posts,
         "postsWithTextButNoCanonicalLink":posts_without_food_canonical,
         "distinctFoodCanonicalLinksInBuffer":len(by_url),
+        "publicationEvidence":publication_evidence(key,channel,approved_after_cutover,by_url),
         "duplicateCanonicalCount":len(duplicate_urls),
         "duplicateContentHashCount":len(duplicate_bodies),
         "duplicateCanonicalPostRefs":{u:[v["status"] for v in posts] for u,posts in duplicate_urls.items()},
