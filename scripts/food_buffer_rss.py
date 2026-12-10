@@ -228,7 +228,7 @@ def report_queue_status(status, detail=""):
     """
     allowed = {
         "hold_publisher", "hold_cutover", "hold_credentials",
-        "hold_queue_full", "no_eligible_article", "queued_one"
+        "hold_queue_full", "no_eligible_article", "queued_one", "reconciled_one"
     }
     if status not in allowed:
         raise ValueError("Unknown Food Buffer queue status")
@@ -245,6 +245,39 @@ def report_queue_status(status, detail=""):
             row += "- Note: " + detail + "\n"
         with open(summary_path, "a", encoding="utf-8") as out:
             out.write(row)
+
+
+def create_or_reconcile(key, channel, article):
+    """Create once. If the receipt is lost, check Buffer before reporting failure."""
+    mutation = """mutation($input: CreatePostInput!) {
+      createPost(input:$input) {
+        ... on PostActionSuccess {post{id text dueAt}}
+        ... on MutationError {message}
+      }
+    }"""
+    request = {"input": {
+        "text": caption(article), "channelId": channel,
+        "schedulingType": "automatic", "mode": "addToQueue",
+        "metadata": {"facebook": {"type": "post"}},
+    }}
+    try:
+        result = graphql(key, mutation, request).get("createPost") or {}
+        post = result.get("post") or {}
+        if post.get("id"):
+            return post, "queued_one"
+    except (OSError, RuntimeError, ValueError):
+        # A transport failure can happen after Buffer commits the createPost.
+        pass
+    url = article["url"]
+    matches = {}
+    for status in ("scheduled", "sent"):
+        for existing in recent_posts(key, channel, status):
+            if existing.get("id") and url in buffer_article_urls([existing]):
+                matches[existing["id"]] = existing
+    if len(matches) != 1:
+        raise RuntimeError("BUFFER_CREATE_RECEIPT_UNRESOLVED: matching post IDs="
+                           + str(len(matches)) + "; create was not retried") from None
+    return next(iter(matches.values())), "reconciled_one"
 
 
 def main():
@@ -300,7 +333,7 @@ def main():
     existing_urls = buffer_article_urls(scheduled + sent)
     history = json.loads(STATE.read_text("utf-8")) if STATE.exists() else {}
     seen = set(history.get("queued_urls", []))
-    queued_this_run = False
+    outcome = "no_eligible_article"
     for article in articles:  # RSS feed is newest-first; post only AFTER verified Zapier-off cutoff
         if article["published"] <= cutover:
             continue
@@ -311,25 +344,12 @@ def main():
             seen.add(url)
             continue
         verify_public_article(url)  # Live HTTP/canonical/OG/noindex gate before Facebook queueing.
-        mutation = """mutation($input: CreatePostInput!) {
-          createPost(input:$input) {
-            ... on PostActionSuccess {post{id text dueAt}}
-            ... on MutationError {message}
-          }
-        }"""
-        result = graphql(key, mutation, {"input": {
-            "text": caption(article), "channelId": channel,
-            "schedulingType": "automatic", "mode": "addToQueue",
-            "metadata": {"facebook": {"type": "post"}}
-        }}).get("createPost") or {}
-        post = result.get("post") or {}
-        if not post.get("id"):
-            raise RuntimeError("Buffer could not add to queue: " +
-                               str(result.get("message") or "Unknown error"))
-        print("FOOD_BUFFER_QUEUED_RECEIPT " + json.dumps({
+        post, outcome = create_or_reconcile(key, channel, article)
+        receipt = ("FOOD_BUFFER_QUEUED_RECEIPT " if outcome == "queued_one"
+                   else "FOOD_BUFFER_RECONCILED_RECEIPT ")
+        print(receipt + json.dumps({
             "postId": post["id"], "dueAt": post.get("dueAt"), "url": url,
         }, ensure_ascii=False), flush=True)
-        queued_this_run = True
         seen.add(url)
         break  # MAXIMUM ONE NEW POST PER RUN
     STATE.parent.mkdir(exist_ok=True)
@@ -337,9 +357,11 @@ def main():
         json.dumps({"schema": 1, "site": SITE, "queued_urls": sorted(seen)},
                    ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("Saved anti-duplicate state. No secrets stored.")
-    report_queue_status("queued_one" if queued_this_run else "no_eligible_article",
-                        "One approved article queued; Facebook publication not yet verified" if queued_this_run
-                        else "No new verified post-cutover article to enqueue")
+    report_queue_status(outcome, {
+        "queued_one": "One approved article queued; Facebook publication not yet verified",
+        "reconciled_one": "One matching Buffer post found after an uncertain create response",
+        "no_eligible_article": "No new verified post-cutover article to enqueue",
+    }[outcome])
 
 
 if __name__ == "__main__":
