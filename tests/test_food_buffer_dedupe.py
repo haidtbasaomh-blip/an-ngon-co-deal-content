@@ -37,6 +37,7 @@ class ReplayTest(unittest.TestCase):
         self.sent_posts = []
         self.bad_pagination = False
         self.create_calls = 0
+        self.create_response = "normal"
         self.feed = fixture()
         self.page_mode = "ok"
         self.page_reads = 0
@@ -91,7 +92,14 @@ class ReplayTest(unittest.TestCase):
             self.create_calls += 1
             self.assertEqual(variables["input"]["metadata"], {"facebook": {"type": "post"}})
             item = {"id": "offline-test-post-1", "text": variables["input"]["text"]}
+            if self.create_response == "timeout_before_acceptance":
+                raise TimeoutError("offline timeout")
             self.posts.append(item)
+            if self.create_response == "timeout_after_acceptance":
+                raise TimeoutError("offline timeout")
+            if self.create_response == "timeout_after_multiple_matches":
+                self.posts.append({**item, "id": "offline-test-post-2"})
+                raise TimeoutError("offline timeout")
             return {"createPost": {"post": item}}
         self.fail("Unexpected GraphQL query: " + query[:90])
 
@@ -107,6 +115,29 @@ class ReplayTest(unittest.TestCase):
         bridge.main()
         self.assertEqual(self.page_reads, 1)
         self.assertEqual(self.create_calls, 1)
+
+    def test_lost_create_receipt_reconciles_same_post_and_replay(self):
+        self.create_response = "timeout_after_acceptance"
+        with patch.object(bridge, "report_queue_status") as status:
+            bridge.main()
+        self.assertEqual(status.call_args.args[0], "reconciled_one")
+        self.assertEqual(json.loads(self.path.read_text())["queued_urls"], [URL])
+        bridge.main()
+        self.assertEqual(self.create_calls, 1)
+
+    def test_timeout_without_visible_post_does_not_retry_create(self):
+        self.create_response = "timeout_before_acceptance"
+        with self.assertRaisesRegex(RuntimeError, "matching post IDs=0"):
+            bridge.main()
+        self.assertEqual(self.create_calls, 1)
+        self.assertFalse(self.path.exists())
+
+    def test_multiple_matching_posts_do_not_count_as_reconciled(self):
+        self.create_response = "timeout_after_multiple_matches"
+        with self.assertRaisesRegex(RuntimeError, "matching post IDs=2"):
+            bridge.main()
+        self.assertEqual(self.create_calls, 1)
+        self.assertFalse(self.path.exists())
 
     def test_noindex_or_wrong_canonical_or_missing_og_fails_closed(self):
         for mode in ("noindex", "wrong_canonical", "missing_og"):
