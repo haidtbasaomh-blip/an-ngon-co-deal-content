@@ -11,6 +11,52 @@ assert.equal(hasPlaceType(['https://schema.org/Restaurant']),true);
 assert.equal(hasPlaceType(['Article','WebPage','Organization']),false);
 assert.equal(hasPlaceType(['https://untrusted.invalid/Restaurant']),false);
 const base='https://an-ngon-co-deal.bvthn-1903.chatgpt.site';
+function localImageUrl(value) {
+ const url = new URL(value, base);
+ return url.origin === base && !url.username && !url.password
+   && !url.search && !url.hash && /^\/assets\/[A-Za-z0-9._/-]+\.(?:webp|jpe?g|png)$/i.test(url.pathname)
+   && !url.pathname.split('/').includes('..') ? url.href : null;
+}
+function imageFormatMatches(contentType, bytes) {
+ const mime = (contentType || '').split(';')[0].trim().toLowerCase();
+ if (mime === 'image/webp') {
+  return bytes.length >= 12 && bytes.toString('ascii', 0, 4) === 'RIFF'
+    && bytes.toString('ascii', 8, 12) === 'WEBP';
+ }
+ if (mime === 'image/jpeg') return bytes.subarray(0, 3).toString('hex') === 'ffd8ff';
+ if (mime === 'image/png') return bytes.subarray(0, 8).toString('hex') === '89504e470d0a1a0a';
+ return false;
+}
+async function probeImage(url) {
+ const response = await fetch(url, {
+  redirect: 'manual',
+  headers: { accept: 'image/webp,image/jpeg,image/png', range: 'bytes=0-11', 'User-Agent': 'Food-SEO-ReadOnly/1.0' },
+  signal: AbortSignal.timeout(12000)
+ });
+ const mime = response.headers.get('content-type')?.split(';')[0].trim() ?? null;
+ const result = { status: response.status, mime, mediaSignatureOK: false };
+ if (![200, 206].includes(response.status) || !response.body
+     || (response.status === 206 && !/^bytes 0-\d+\/(?:\d+|\*)$/.test(response.headers.get('content-range') || ''))) {
+  await response.body?.cancel();
+  return result;
+ }
+ const reader = response.body.getReader();
+ const prefix = Buffer.alloc(12);
+ let size = 0;
+ try {
+  while (size < prefix.length) {
+   const {value, done} = await reader.read();
+   if (done) break;
+   const count = Math.min(value.length, prefix.length - size);
+   prefix.set(value.subarray(0, count), size);
+   size += count;
+  }
+ } finally {
+  await reader.cancel();
+ }
+ result.mediaSignatureOK = imageFormatMatches(mime, prefix.subarray(0, size));
+ return result;
+}
 function sharingMetadata(metas, url, robotsHeader) {
  const byProperty = key => metas.filter(tag => attr(tag, 'property').toLowerCase() === key)
    .map(tag => attr(tag, 'content').trim());
@@ -45,7 +91,33 @@ if (process.argv.includes('--metadata-selftest')) {
  assert.equal(sharingMetadata(tags, url + 'other', null).ogUrlOK, false);
  assert.equal(sharingMetadata([...tags, tags[2]], url, null).ogUrlOK, false);
  assert.equal(sharingMetadata(tags.slice(1), url, '').ogTitleOK, false);
- console.log('Food canonical and robots metadata checks passed');
+ assert.equal(localImageUrl('/assets/brand-cover.webp'), base + '/assets/brand-cover.webp');
+ assert.equal(localImageUrl('https://example.invalid/assets/brand-cover.webp'), null);
+ assert.equal(localImageUrl('/assets/brand-cover.webp?preview=1'), null);
+ assert.equal(imageFormatMatches('image/webp', Buffer.from('RIFF1234WEBP')), true);
+ assert.equal(imageFormatMatches('image/jpeg', Buffer.from('ffd8ff', 'hex')), true);
+ assert.equal(imageFormatMatches('image/png', Buffer.from('89504e470d0a1a0a', 'hex')), true);
+ assert.equal(imageFormatMatches('image/jpeg', Buffer.from('<html>')), false);
+ const fixtureImage = base + '/assets/brand-cover.webp';
+ const originalFetch = globalThis.fetch;
+ try {
+  globalThis.fetch = async (imageUrl, options) => {
+   assert.equal(imageUrl, fixtureImage);
+   assert.equal(options.redirect, 'manual');
+   assert.equal(options.headers.range, 'bytes=0-11');
+   return new Response('RIFF1234WEBP', {
+    status: 206, headers: {'content-type': 'image/webp', 'content-range': 'bytes 0-11/4096'}
+   });
+  };
+  assert.equal((await probeImage(fixtureImage)).mediaSignatureOK, true);
+  globalThis.fetch = async () => new Response('<html>', {status: 200, headers: {'content-type': 'image/jpeg'}});
+  assert.equal((await probeImage(fixtureImage)).mediaSignatureOK, false);
+  globalThis.fetch = async () => new Response(null, {status: 302, headers: {location: 'https://example.invalid'}});
+  assert.equal((await probeImage(fixtureImage)).mediaSignatureOK, false);
+ } finally {
+  globalThis.fetch = originalFetch;
+ }
+ console.log('Food canonical, robots and image signature checks passed');
  process.exit(0);
 }
 const fetchText = async (url, accept) => (await fetchPage(url, accept)).html;
@@ -92,9 +164,9 @@ await Promise.all(Array.from({length:4},async()=>{
    if(ogImg.length!==1||!ogImg[0])report.errors.push(path+' OG image missing');
    if(isArticle&&!types.some(t=>['Article','BlogPosting','NewsArticle'].includes(t)))report.errors.push(path+' Article JSON-LD missing');
    if(isPlace&&!hasPlaceType(types))report.errors.push(path+' LocalBusiness/FoodEstablishment JSON-LD missing; observed types: '+JSON.stringify(types));
-   let imageHost='',imagePath='';
-   if(ogImg[0]){try{const u=new URL(ogImg[0],base);imageHost=u.hostname;imagePath=u.pathname;report.imageHosts[imageHost]=(report.imageHosts[imageHost]||0)+1;report.imagePaths[imagePath]=(report.imagePaths[imagePath]||0)+1;}catch{report.errors.push(path+' malformed OG image URL');}}
-   report.pages.push({path,status:200,kind:isArticle?'article':isPlace?'place':'other',canonicalOK:canonical.length===1&&canonical[0]===url,descriptionOK:desc.length===1&&desc[0].trim().length>=20,ogImageHost:imageHost,ogImagePath:imagePath,jsonLdTypes:types,...share});
+   let imageHost='',imagePath='',imageUrl=null;
+   if(ogImg[0]){try{const u=new URL(ogImg[0],url);imageHost=u.hostname;imagePath=u.pathname;imageUrl=localImageUrl(u.href);report.imageHosts[imageHost]=(report.imageHosts[imageHost]||0)+1;report.imagePaths[imagePath]=(report.imagePaths[imagePath]||0)+1;}catch{report.errors.push(path+' malformed OG image URL');}}
+   report.pages.push({path,status:200,kind:isArticle?'article':isPlace?'place':'other',canonicalOK:canonical.length===1&&canonical[0]===url,descriptionOK:desc.length===1&&desc[0].trim().length>=20,ogImageHost:imageHost,ogImagePath:imagePath,ogImageProbeUrl:imageUrl,jsonLdTypes:types,...share});
   }catch(err){report.errors.push(path+' '+String(err.message||err).slice(0,140));}
  }
 }));
@@ -102,10 +174,38 @@ report.pages.sort((a,b)=>a.path.localeCompare(b.path));
 report.counts={totalSitemap:urls.length,rss: rssUrls.length,articles:report.pages.filter(x=>x.kind==='article').length,places:report.pages.filter(x=>x.kind==='place').length,reviewed:report.pages.length};
 report.sharingCounts=Object.fromEntries(['ogTitleOK','ogTypeOK','ogUrlOK','noindex'].map(
  key=>[key,report.pages.filter(page=>page[key]).length]));
+const imageUrls = [...new Set(report.pages.flatMap(page => page.ogImageProbeUrl ? [page.ogImageProbeUrl] : []))].sort();
+const imageResults = new Map();
+let imageIndex = 0;
+await Promise.all(Array.from({length: Math.min(4, imageUrls.length)}, async () => {
+ while (imageIndex < imageUrls.length) {
+  const url = imageUrls[imageIndex++];
+  let result;
+  try { result = await probeImage(url); }
+  catch (err) { result = { status: null, mime: null, mediaSignatureOK: false, error: err.name }; }
+  imageResults.set(url, result);
+ }
+}));
+for (const url of imageUrls) {
+ if (!imageResults.get(url).mediaSignatureOK) report.errors.push(new URL(url).pathname + ' OG image delivery check failed');
+}
+for (const page of report.pages) {
+ page.ogImageDelivery = imageResults.get(page.ogImageProbeUrl) ?? null;
+ delete page.ogImageProbeUrl;
+}
+report.imageDelivery = {
+ distinctAssetsChecked: imageUrls.length,
+ distinctAssetsPassed: [...imageResults.values()].filter(result => result.mediaSignatureOK).length,
+ pagesPassed: report.pages.filter(page => page.ogImageDelivery?.mediaSignatureOK).length,
+ pagesNotChecked: report.pages.filter(page => page.ogImageDelivery === null).length
+};
+if (report.imageDelivery.pagesNotChecked) {
+ report.warnings.push('Some OG images were outside the permitted local asset paths');
+}
 report.unknownImageRights=Object.keys(report.imageHosts).filter(h=>h!==new URL(base).hostname);
 if(report.unknownImageRights.length)report.warnings.push('OG image on external hosts: '+report.unknownImageRights.join(', '));
 report.decision=report.errors.length?'FAIL':report.warnings.length?'REVIEW':'PASS_METADATA_ONLY';
 fs.mkdirSync('reports',{recursive:true});
 fs.writeFileSync('reports/food-anw17-full-seo.json',JSON.stringify(report,null,2)+'\n','utf8');
-console.log(JSON.stringify({decision:report.decision,counts:report.counts,sharingCounts:report.sharingCounts,imageHosts:report.imageHosts,imagePaths:report.imagePaths,errors:report.errors.slice(0,25),warnings:report.warnings,rightsEvidence:report.rightsEvidence,placeSchema:report.pages.filter(p=>p.kind==='place').map(p=>({path:p.path,types:p.jsonLdTypes,valid:hasPlaceType(p.jsonLdTypes)})),sharedBrandCoverCount:report.imagePaths['/assets/brand-cover.webp']||0},null,2));
+console.log(JSON.stringify({decision:report.decision,counts:report.counts,sharingCounts:report.sharingCounts,imageDelivery:report.imageDelivery,imageHosts:report.imageHosts,imagePaths:report.imagePaths,errors:report.errors.slice(0,25),warnings:report.warnings,rightsEvidence:report.rightsEvidence,placeSchema:report.pages.filter(p=>p.kind==='place').map(p=>({path:p.path,types:p.jsonLdTypes,valid:hasPlaceType(p.jsonLdTypes)})),sharedBrandCoverCount:report.imagePaths['/assets/brand-cover.webp']||0},null,2));
 if(report.errors.length)process.exitCode=1;
