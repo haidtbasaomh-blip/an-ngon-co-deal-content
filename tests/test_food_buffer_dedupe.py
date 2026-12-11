@@ -43,6 +43,7 @@ class ReplayTest(unittest.TestCase):
         self.page_reads = 0
         self.stack = [
             patch.object(bridge, "STATE", self.path),
+            patch.dict(os.environ, {"GITHUB_ACTIONS": "false"}),
             patch.object(bridge.urllib.request, "urlopen", side_effect=self.feed_response),
             patch.object(bridge, "graphql", side_effect=self.api),
             patch.dict(os.environ, {"FOOD_BUFFER_API_KEY": "OFFLINE_TEST_ONLY",
@@ -130,14 +131,33 @@ class ReplayTest(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "matching post IDs=0"):
             bridge.main()
         self.assertEqual(self.create_calls, 1)
-        self.assertFalse(self.path.exists())
+        self.assertEqual(json.loads(self.path.read_text())["pending_receipt_url"], URL)
+        with self.assertRaisesRegex(RuntimeError, "matching post IDs=0"):
+            bridge.main()
+        self.assertEqual(self.create_calls, 1, "Replay sent another create")
 
     def test_multiple_matching_posts_do_not_count_as_reconciled(self):
         self.create_response = "timeout_after_multiple_matches"
         with self.assertRaisesRegex(RuntimeError, "matching post IDs=2"):
             bridge.main()
         self.assertEqual(self.create_calls, 1)
-        self.assertFalse(self.path.exists())
+        self.assertEqual(json.loads(self.path.read_text())["pending_receipt_url"], URL)
+
+    def test_delayed_receipt_is_reconciled_on_next_run(self):
+        self.create_response = "timeout_before_acceptance"
+        with self.assertRaisesRegex(RuntimeError, "matching post IDs=0"):
+            bridge.main()
+        self.sent_posts.append({"id": "late", "text": URL})
+        bridge.main()
+        self.assertEqual(self.create_calls, 1)
+        self.assertEqual(json.loads(self.path.read_text())["queued_urls"], [URL])
+        self.assertNotIn("pending_receipt_url", json.loads(self.path.read_text()))
+
+    def test_failed_intent_push_does_not_call_buffer_create(self):
+        with patch.object(bridge, "persist_pending_receipt", side_effect=OSError("push rejected")):
+            with self.assertRaisesRegex(OSError, "push rejected"):
+                bridge.main()
+        self.assertEqual(self.create_calls, 0)
 
     def test_noindex_or_wrong_canonical_or_missing_og_fails_closed(self):
         for mode in ("noindex", "wrong_canonical", "missing_og"):
