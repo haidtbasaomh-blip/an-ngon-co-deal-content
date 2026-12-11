@@ -1,7 +1,7 @@
 name: Food ANW-17 complete sitemap SEO and OG audit (read-only)
 on:
   push:
-    branches: [main]
+    branches: [main, 'review/anw17-sharing-metadata-20261211']
     paths:
       - 'scripts/qa_food_full_seo_og_image_provenance.mjs'
       - '.github/workflows/food-anw17-full-seo.yml'
@@ -12,7 +12,7 @@ permissions:
   contents: read
 jobs:
   qa:
-    if: ${{ github.repository == 'haidtbasaomh-blip/an-ngon-co-deal-content' && github.ref == 'refs/heads/main' }}
+    if: ${{ github.repository == 'haidtbasaomh-blip/an-ngon-co-deal-content' && (github.ref == 'refs/heads/main' || (github.event_name == 'push' && github.ref == 'refs/heads/review/anw17-sharing-metadata-20261211')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -22,6 +22,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Test sharing metadata checks
+        run: node scripts/qa_food_full_seo_og_image_provenance.mjs --metadata-selftest
       - name: Review all public sitemap pages and image-source hosts; no site edit
         run: node scripts/qa_food_full_seo_og_image_provenance.mjs
       - name: Save audit results
