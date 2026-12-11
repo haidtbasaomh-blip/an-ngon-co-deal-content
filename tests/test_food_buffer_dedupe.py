@@ -37,11 +37,13 @@ class ReplayTest(unittest.TestCase):
         self.sent_posts = []
         self.bad_pagination = False
         self.create_calls = 0
+        self.create_response = "normal"
         self.feed = fixture()
         self.page_mode = "ok"
         self.page_reads = 0
         self.stack = [
             patch.object(bridge, "STATE", self.path),
+            patch.dict(os.environ, {"GITHUB_ACTIONS": "false"}),
             patch.object(bridge.urllib.request, "urlopen", side_effect=self.feed_response),
             patch.object(bridge, "graphql", side_effect=self.api),
             patch.dict(os.environ, {"FOOD_BUFFER_API_KEY": "OFFLINE_TEST_ONLY",
@@ -91,7 +93,14 @@ class ReplayTest(unittest.TestCase):
             self.create_calls += 1
             self.assertEqual(variables["input"]["metadata"], {"facebook": {"type": "post"}})
             item = {"id": "offline-test-post-1", "text": variables["input"]["text"]}
+            if self.create_response == "timeout_before_acceptance":
+                raise TimeoutError("offline timeout")
             self.posts.append(item)
+            if self.create_response == "timeout_after_acceptance":
+                raise TimeoutError("offline timeout")
+            if self.create_response == "timeout_after_multiple_matches":
+                self.posts.append({**item, "id": "offline-test-post-2"})
+                raise TimeoutError("offline timeout")
             return {"createPost": {"post": item}}
         self.fail("Unexpected GraphQL query: " + query[:90])
 
@@ -107,6 +116,67 @@ class ReplayTest(unittest.TestCase):
         bridge.main()
         self.assertEqual(self.page_reads, 1)
         self.assertEqual(self.create_calls, 1)
+
+    def test_lost_create_receipt_reconciles_same_post_and_replay(self):
+        self.create_response = "timeout_after_acceptance"
+        with patch.object(bridge, "report_queue_status") as status:
+            bridge.main()
+        self.assertEqual(status.call_args.args[0], "reconciled_one")
+        self.assertEqual(json.loads(self.path.read_text())["queued_urls"], [URL])
+        bridge.main()
+        self.assertEqual(self.create_calls, 1)
+
+    def test_timeout_without_visible_post_does_not_retry_create(self):
+        self.create_response = "timeout_before_acceptance"
+        with self.assertRaisesRegex(RuntimeError, "matching post IDs=0"):
+            bridge.main()
+        self.assertEqual(self.create_calls, 1)
+        self.assertEqual(json.loads(self.path.read_text())["pending_receipt_url"], URL)
+        with self.assertRaisesRegex(RuntimeError, "matching post IDs=0"):
+            bridge.main()
+        self.assertEqual(self.create_calls, 1, "Replay sent another create")
+
+    def test_multiple_matching_posts_do_not_count_as_reconciled(self):
+        self.create_response = "timeout_after_multiple_matches"
+        with self.assertRaisesRegex(RuntimeError, "matching post IDs=2"):
+            bridge.main()
+        self.assertEqual(self.create_calls, 1)
+        self.assertEqual(json.loads(self.path.read_text())["pending_receipt_url"], URL)
+
+    def test_delayed_receipt_is_reconciled_on_next_run(self):
+        self.create_response = "timeout_before_acceptance"
+        with self.assertRaisesRegex(RuntimeError, "matching post IDs=0"):
+            bridge.main()
+        self.sent_posts.append({"id": "late", "text": URL})
+        bridge.main()
+        self.assertEqual(self.create_calls, 1)
+        self.assertEqual(json.loads(self.path.read_text())["queued_urls"], [URL])
+        self.assertNotIn("pending_receipt_url", json.loads(self.path.read_text()))
+
+    def test_pending_receipt_is_reconciled_without_the_rss_feed(self):
+        bridge.save_state(set(), pending=URL)
+        self.sent_posts.append({"id": "late", "text": URL})
+        with patch.object(bridge.urllib.request, "urlopen", side_effect=OSError("RSS unavailable")) as read:
+            bridge.main()
+        read.assert_not_called()
+        self.assertEqual(self.create_calls, 0)
+        self.assertEqual(json.loads(self.path.read_text())["queued_urls"], [URL])
+        self.assertNotIn("pending_receipt_url", json.loads(self.path.read_text()))
+
+    def test_pending_receipt_is_retained_when_buffer_has_no_match(self):
+        bridge.save_state(set(), pending=URL)
+        with patch.object(bridge.urllib.request, "urlopen", side_effect=OSError("RSS unavailable")) as read:
+            with self.assertRaisesRegex(RuntimeError, "matching post IDs=0"):
+                bridge.main()
+        read.assert_not_called()
+        self.assertEqual(self.create_calls, 0)
+        self.assertEqual(json.loads(self.path.read_text())["pending_receipt_url"], URL)
+
+    def test_failed_intent_push_does_not_call_buffer_create(self):
+        with patch.object(bridge, "persist_pending_receipt", side_effect=OSError("push rejected")):
+            with self.assertRaisesRegex(OSError, "push rejected"):
+                bridge.main()
+        self.assertEqual(self.create_calls, 0)
 
     def test_noindex_or_wrong_canonical_or_missing_og_fails_closed(self):
         for mode in ("noindex", "wrong_canonical", "missing_og"):

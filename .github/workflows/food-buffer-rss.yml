@@ -83,6 +83,8 @@ jobs:
       FOOD_BUFFER_AUTO_QUEUE: 'true' # Enabled ONLY after owner turned off Zapier RSS publisher; script checks repository cutover and policy first.
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main # Read the latest durable receipt after acquiring workflow concurrency.
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

@@ -7,6 +7,7 @@ import email.utils
 import json
 import os
 import re
+import subprocess
 import sys
 import unicodedata
 import urllib.request
@@ -228,7 +229,7 @@ def report_queue_status(status, detail=""):
     """
     allowed = {
         "hold_publisher", "hold_cutover", "hold_credentials",
-        "hold_queue_full", "no_eligible_article", "queued_one"
+        "hold_queue_full", "no_eligible_article", "queued_one", "reconciled_one"
     }
     if status not in allowed:
         raise ValueError("Unknown Food Buffer queue status")
@@ -247,9 +248,72 @@ def report_queue_status(status, detail=""):
             out.write(row)
 
 
+def reconcile_receipt(key, channel, url):
+    matches = {}
+    for status in ("scheduled", "sent"):
+        for existing in recent_posts(key, channel, status):
+            if existing.get("id") and url in buffer_article_urls([existing]):
+                matches[existing["id"]] = existing
+    if len(matches) != 1:
+        raise RuntimeError("BUFFER_CREATE_RECEIPT_UNRESOLVED: matching post IDs="
+                           + str(len(matches)) + "; create was not retried") from None
+    return next(iter(matches.values()))
+
+
+def save_state(seen, pending=None):
+    state = {"schema": 1, "site": SITE, "queued_urls": sorted(seen)}
+    if pending is not None:
+        state["pending_receipt_url"] = pending
+    STATE.parent.mkdir(exist_ok=True)
+    tmp = STATE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(STATE)
+
+
+def persist_pending_receipt():
+    """Push the intent before Buffer can see a create request."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return  # Standalone callers retain the marker in their local state file.
+    if os.environ.get("GITHUB_REF") != "refs/heads/main":
+        raise RuntimeError("Buffer receipt persistence requires the main branch")
+    repo = STATE.parents[1]
+    commands = [
+        ["git", "-c", "user.name=github-actions[bot]", "-c",
+         "user.email=41898282+github-actions[bot]@users.noreply.github.com",
+         "commit", "-m", "chore(food): record pending Buffer receipt", "--", str(STATE)],
+        ["git", "push", "origin", "HEAD:refs/heads/main"],
+    ]
+    subprocess.run(["git", "add", "--", str(STATE)], cwd=repo, check=True)
+    for command in commands:
+        subprocess.run(command, cwd=repo, check=True)
+
+
+def create_or_reconcile(key, channel, article):
+    """Create once. If the receipt is lost, check Buffer before reporting failure."""
+    mutation = """mutation($input: CreatePostInput!) {
+      createPost(input:$input) {
+        ... on PostActionSuccess {post{id text dueAt}}
+        ... on MutationError {message}
+      }
+    }"""
+    request = {"input": {
+        "text": caption(article), "channelId": channel,
+        "schedulingType": "automatic", "mode": "addToQueue",
+        "metadata": {"facebook": {"type": "post"}},
+    }}
+    try:
+        result = graphql(key, mutation, request).get("createPost") or {}
+        post = result.get("post") or {}
+        if post.get("id"):
+            return post, "queued_one"
+    except (OSError, RuntimeError, ValueError):
+        # A transport failure can happen after Buffer commits the createPost.
+        pass
+    return reconcile_receipt(key, channel, article["url"]), "reconciled_one"
+
+
 def main():
-    # Single-publisher safeguard: Zapier -> Buffer owns food Facebook publication.
-    # This standalone GitHub path must never publish the same RSS article again.
+    # Authorize only the current Food publisher after the verified cutover.
     policy_file = Path(__file__).resolve().parents[1] / "config" / "social_publishing_policy.json"
     policy = json.loads(policy_file.read_text(encoding="utf-8"))
     if policy.get("project") != "an-ngon-co-deal":
@@ -270,6 +334,32 @@ def main():
     if cutover.tzinfo is None:
         raise RuntimeError("Cutover timestamp must be UTC and timezone-aware")
 
+    key = os.getenv("FOOD_BUFFER_API_KEY", "").strip()
+    channel = (os.getenv("FOOD_BUFFER_CHANNEL_ID") or FOOD_CHANNEL_ID).strip()
+    if channel != FOOD_CHANNEL_ID:
+        raise RuntimeError("Food Buffer channel ID mismatch; no posts sent.")
+    enabled = os.getenv("FOOD_BUFFER_AUTO_QUEUE", "").lower() == "true"
+    if not (key and channel and enabled):
+        print("SAFE MODE: missing credentials or enable flag; no Buffer posts created.")
+        report_queue_status("hold_credentials", "Queue permission or configuration missing")
+        return
+    history = json.loads(STATE.read_text("utf-8")) if STATE.exists() else {}
+    seen = set(history.get("queued_urls", []))
+    if "pending_receipt_url" in history:
+        pending = history["pending_receipt_url"]
+        if not isinstance(pending, str) or not pending.startswith(SITE + "/bai-viet/"):
+            raise RuntimeError("Invalid pending Buffer receipt URL")
+        # An in-flight receipt can be settled even if the website feed is down.
+        ensure_channel(key, channel)
+        post = reconcile_receipt(key, channel, pending)
+        seen.add(pending)
+        save_state(seen)
+        print("FOOD_BUFFER_RECONCILED_RECEIPT " + json.dumps({
+            "postId": post["id"], "dueAt": post.get("dueAt"), "url": pending,
+        }, ensure_ascii=False), flush=True)
+        report_queue_status("reconciled_one", "Matching receipt confirmed from an earlier run")
+        return
+
     req = urllib.request.Request(FEED, headers={"User-Agent": "FoodBufferBridge/1.0"})
     with urllib.request.urlopen(req, timeout=20) as res:
         raw = res.read(1600001)
@@ -281,15 +371,6 @@ def main():
     diagnostics["atOrBeforeCutover"] = sum(a["published"] <= cutover for a in articles)
     print("FOOD_RSS_PARSE_AUDIT " + json.dumps(diagnostics, ensure_ascii=False), flush=True)
     print("Public approved RSS articles:", len(articles))
-    key = os.getenv("FOOD_BUFFER_API_KEY", "").strip()
-    channel = (os.getenv("FOOD_BUFFER_CHANNEL_ID") or FOOD_CHANNEL_ID).strip()
-    if channel != FOOD_CHANNEL_ID:
-        raise RuntimeError("Food Buffer channel ID mismatch; no posts sent.")
-    enabled = os.getenv("FOOD_BUFFER_AUTO_QUEUE", "").lower() == "true"
-    if not (key and channel and enabled):
-        print("SAFE MODE: missing credentials or enable flag; no Buffer posts created.")
-        report_queue_status("hold_credentials", "Queue permission or configuration missing")
-        return
     ensure_channel(key, channel)
     scheduled = recent_posts(key, channel, "scheduled")
     if len(scheduled) >= 9:
@@ -298,9 +379,7 @@ def main():
         return
     sent = recent_posts(key, channel, "sent")
     existing_urls = buffer_article_urls(scheduled + sent)
-    history = json.loads(STATE.read_text("utf-8")) if STATE.exists() else {}
-    seen = set(history.get("queued_urls", []))
-    queued_this_run = False
+    outcome = "no_eligible_article"
     for article in articles:  # RSS feed is newest-first; post only AFTER verified Zapier-off cutoff
         if article["published"] <= cutover:
             continue
@@ -311,35 +390,23 @@ def main():
             seen.add(url)
             continue
         verify_public_article(url)  # Live HTTP/canonical/OG/noindex gate before Facebook queueing.
-        mutation = """mutation($input: CreatePostInput!) {
-          createPost(input:$input) {
-            ... on PostActionSuccess {post{id text dueAt}}
-            ... on MutationError {message}
-          }
-        }"""
-        result = graphql(key, mutation, {"input": {
-            "text": caption(article), "channelId": channel,
-            "schedulingType": "automatic", "mode": "addToQueue",
-            "metadata": {"facebook": {"type": "post"}}
-        }}).get("createPost") or {}
-        post = result.get("post") or {}
-        if not post.get("id"):
-            raise RuntimeError("Buffer could not add to queue: " +
-                               str(result.get("message") or "Unknown error"))
-        print("FOOD_BUFFER_QUEUED_RECEIPT " + json.dumps({
+        save_state(seen, pending=url)
+        persist_pending_receipt()
+        post, outcome = create_or_reconcile(key, channel, article)
+        receipt = ("FOOD_BUFFER_QUEUED_RECEIPT " if outcome == "queued_one"
+                   else "FOOD_BUFFER_RECONCILED_RECEIPT ")
+        print(receipt + json.dumps({
             "postId": post["id"], "dueAt": post.get("dueAt"), "url": url,
         }, ensure_ascii=False), flush=True)
-        queued_this_run = True
         seen.add(url)
         break  # MAXIMUM ONE NEW POST PER RUN
-    STATE.parent.mkdir(exist_ok=True)
-    STATE.write_text(
-        json.dumps({"schema": 1, "site": SITE, "queued_urls": sorted(seen)},
-                   ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    save_state(seen)
     print("Saved anti-duplicate state. No secrets stored.")
-    report_queue_status("queued_one" if queued_this_run else "no_eligible_article",
-                        "One approved article queued; Facebook publication not yet verified" if queued_this_run
-                        else "No new verified post-cutover article to enqueue")
+    report_queue_status(outcome, {
+        "queued_one": "One approved article queued; Facebook publication not yet verified",
+        "reconciled_one": "One matching Buffer post found after an uncertain create response",
+        "no_eligible_article": "No new verified post-cutover article to enqueue",
+    }[outcome])
 
 
 if __name__ == "__main__":
