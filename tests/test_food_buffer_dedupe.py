@@ -153,6 +153,25 @@ class ReplayTest(unittest.TestCase):
         self.assertEqual(json.loads(self.path.read_text())["queued_urls"], [URL])
         self.assertNotIn("pending_receipt_url", json.loads(self.path.read_text()))
 
+    def test_pending_receipt_is_reconciled_without_the_rss_feed(self):
+        bridge.save_state(set(), pending=URL)
+        self.sent_posts.append({"id": "late", "text": URL})
+        with patch.object(bridge.urllib.request, "urlopen", side_effect=OSError("RSS unavailable")) as read:
+            bridge.main()
+        read.assert_not_called()
+        self.assertEqual(self.create_calls, 0)
+        self.assertEqual(json.loads(self.path.read_text())["queued_urls"], [URL])
+        self.assertNotIn("pending_receipt_url", json.loads(self.path.read_text()))
+
+    def test_pending_receipt_is_retained_when_buffer_has_no_match(self):
+        bridge.save_state(set(), pending=URL)
+        with patch.object(bridge.urllib.request, "urlopen", side_effect=OSError("RSS unavailable")) as read:
+            with self.assertRaisesRegex(RuntimeError, "matching post IDs=0"):
+                bridge.main()
+        read.assert_not_called()
+        self.assertEqual(self.create_calls, 0)
+        self.assertEqual(json.loads(self.path.read_text())["pending_receipt_url"], URL)
+
     def test_failed_intent_push_does_not_call_buffer_create(self):
         with patch.object(bridge, "persist_pending_receipt", side_effect=OSError("push rejected")):
             with self.assertRaisesRegex(OSError, "push rejected"):

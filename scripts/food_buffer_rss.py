@@ -313,8 +313,7 @@ def create_or_reconcile(key, channel, article):
 
 
 def main():
-    # Single-publisher safeguard: Zapier -> Buffer owns food Facebook publication.
-    # This standalone GitHub path must never publish the same RSS article again.
+    # Authorize only the current Food publisher after the verified cutover.
     policy_file = Path(__file__).resolve().parents[1] / "config" / "social_publishing_policy.json"
     policy = json.loads(policy_file.read_text(encoding="utf-8"))
     if policy.get("project") != "an-ngon-co-deal":
@@ -335,6 +334,32 @@ def main():
     if cutover.tzinfo is None:
         raise RuntimeError("Cutover timestamp must be UTC and timezone-aware")
 
+    key = os.getenv("FOOD_BUFFER_API_KEY", "").strip()
+    channel = (os.getenv("FOOD_BUFFER_CHANNEL_ID") or FOOD_CHANNEL_ID).strip()
+    if channel != FOOD_CHANNEL_ID:
+        raise RuntimeError("Food Buffer channel ID mismatch; no posts sent.")
+    enabled = os.getenv("FOOD_BUFFER_AUTO_QUEUE", "").lower() == "true"
+    if not (key and channel and enabled):
+        print("SAFE MODE: missing credentials or enable flag; no Buffer posts created.")
+        report_queue_status("hold_credentials", "Queue permission or configuration missing")
+        return
+    history = json.loads(STATE.read_text("utf-8")) if STATE.exists() else {}
+    seen = set(history.get("queued_urls", []))
+    if "pending_receipt_url" in history:
+        pending = history["pending_receipt_url"]
+        if not isinstance(pending, str) or not pending.startswith(SITE + "/bai-viet/"):
+            raise RuntimeError("Invalid pending Buffer receipt URL")
+        # An in-flight receipt can be settled even if the website feed is down.
+        ensure_channel(key, channel)
+        post = reconcile_receipt(key, channel, pending)
+        seen.add(pending)
+        save_state(seen)
+        print("FOOD_BUFFER_RECONCILED_RECEIPT " + json.dumps({
+            "postId": post["id"], "dueAt": post.get("dueAt"), "url": pending,
+        }, ensure_ascii=False), flush=True)
+        report_queue_status("reconciled_one", "Matching receipt confirmed from an earlier run")
+        return
+
     req = urllib.request.Request(FEED, headers={"User-Agent": "FoodBufferBridge/1.0"})
     with urllib.request.urlopen(req, timeout=20) as res:
         raw = res.read(1600001)
@@ -346,31 +371,8 @@ def main():
     diagnostics["atOrBeforeCutover"] = sum(a["published"] <= cutover for a in articles)
     print("FOOD_RSS_PARSE_AUDIT " + json.dumps(diagnostics, ensure_ascii=False), flush=True)
     print("Public approved RSS articles:", len(articles))
-    key = os.getenv("FOOD_BUFFER_API_KEY", "").strip()
-    channel = (os.getenv("FOOD_BUFFER_CHANNEL_ID") or FOOD_CHANNEL_ID).strip()
-    if channel != FOOD_CHANNEL_ID:
-        raise RuntimeError("Food Buffer channel ID mismatch; no posts sent.")
-    enabled = os.getenv("FOOD_BUFFER_AUTO_QUEUE", "").lower() == "true"
-    if not (key and channel and enabled):
-        print("SAFE MODE: missing credentials or enable flag; no Buffer posts created.")
-        report_queue_status("hold_credentials", "Queue permission or configuration missing")
-        return
     ensure_channel(key, channel)
     scheduled = recent_posts(key, channel, "scheduled")
-    history = json.loads(STATE.read_text("utf-8")) if STATE.exists() else {}
-    seen = set(history.get("queued_urls", []))
-    if "pending_receipt_url" in history:
-        pending = history["pending_receipt_url"]
-        if not isinstance(pending, str) or not pending.startswith(SITE + "/bai-viet/"):
-            raise RuntimeError("Invalid pending Buffer receipt URL")
-        post = reconcile_receipt(key, channel, pending)
-        seen.add(pending)
-        save_state(seen)
-        print("FOOD_BUFFER_RECONCILED_RECEIPT " + json.dumps({
-            "postId": post["id"], "dueAt": post.get("dueAt"), "url": pending,
-        }, ensure_ascii=False), flush=True)
-        report_queue_status("reconciled_one", "Matching receipt confirmed from an earlier run")
-        return
     if len(scheduled) >= 9:
         print("Buffer queue has at least 9 posts; skipping.")
         report_queue_status("hold_queue_full", "Safe queue cap reached")
