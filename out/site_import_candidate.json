@@ -17,9 +17,11 @@
   "sitePublicationConfirmed": true,
   "photoDeploymentVersion": 39,
   "photoDeploymentEvidence": "reports/banh-khuc-local-photo-20261213.json",
-  "note": "Completed handoff: Banh khuc is already live and must not be imported again. The source ready feed remains unchanged; future candidates require fresh ID/canonical and rights checks.",
+  "note": "Completed handoff. Banh khuc, Banh com and Banh xeo are already live: do not reimport. The original ready feed stays unchanged. The existing 3/day Vietnam limit is now reached for 13 December; reconcile fresh live state before any next-day import.",
   "publishedArticleIds": [
-    "banh-khuc-ha-noi"
+    "banh-khuc-ha-noi",
+    "banh-com-lam-qua",
+    "banh-xeo-mien-nam-ha-noi"
   ],
   "publicationReceipt": {
     "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/banh-khuc-ha-noi/",
@@ -27,5 +29,16 @@
     "publishedAtVN": "2026-12-13T03:28:14.831+07:00",
     "verifiedAtUtc": "2026-12-12T21:14:56.539116+00:00",
     "evidence": "reports/banh-khuc-publication-receipt-20261213.json"
+  },
+  "lastPublicationBatch": {
+    "ids": [
+      "banh-com-lam-qua",
+      "banh-xeo-mien-nam-ha-noi"
+    ],
+    "publishedAtUtc": "2026-12-12T22:19:47.420Z",
+    "publishedAtVN": "2026-12-13T05:19:47.420+07:00",
+    "websitePublishedTodayVN": 3,
+    "websitePublishedTotal": 63,
+    "evidence": "reports/approved-two-dishes-published-20261213.json"
   }
 }
