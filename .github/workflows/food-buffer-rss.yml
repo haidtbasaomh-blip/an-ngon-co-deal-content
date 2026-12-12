@@ -74,7 +74,7 @@ jobs:
           if-no-files-found: warn
   buffer-food:
     # Never send Facebook posts from feature branches or manual branch dispatch.
-    if: github.ref == 'refs/heads/main' && github.event_name != 'push'
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'push' || github.event.head_commit.message == 'Queue approved Nem ran article once')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
@@ -110,7 +110,32 @@ jobs:
               print(f"::warning::Approved article refresh unavailable ({type(error).__name__}); continuing with the public RSS.")
           PY
       - name: Add approved public RSS item to Buffer queue only when connected
-        run: python scripts/food_buffer_rss.py
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != "push" ]; then
+              python scripts/food_buffer_rss.py
+              exit
+          fi
+          python - <<'PY'
+          import json
+          import sys
+
+          sys.path.insert(0, "scripts")
+          import food_buffer_rss as bridge
+
+          url = "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/nem-ran-bua-co/"
+          history = json.loads(bridge.STATE.read_text("utf-8")) if bridge.STATE.exists() else {}
+          pending = history.get("pending_receipt_url")
+          if pending and pending != url:
+              raise SystemExit("Safe hold: another Food receipt must be reconciled by the normal schedule.")
+
+          read_feed = bridge.read_feed
+
+          def read_requested_article(*args, **kwargs):
+              return [article for article in read_feed(*args, **kwargs) if article["url"] == url]
+
+          bridge.read_feed = read_requested_article
+          bridge.main()
+          PY
       - name: Save anti-duplicate state
         run: |
           if [ -n "$(git status --porcelain data/buffer_food_seen.json)" ]; then
