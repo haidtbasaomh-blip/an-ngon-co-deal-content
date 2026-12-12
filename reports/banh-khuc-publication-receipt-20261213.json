@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "articleId": "banh-khuc-ha-noi",
+  "publicationStatus": "PUBLISHED",
+  "permalink": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/banh-khuc-ha-noi/",
+  "publishedAtUtc": "2026-12-12T20:28:14.831Z",
+  "publishedAtVN": "2026-12-13T03:28:14.831+07:00",
+  "verifiedAtUtc": "2026-12-12T21:14:56.539116+00:00",
+  "publicationOrigin": "Existing authorized Site GitHub import, after local original-photo dependency deployment. This run verifies the result; no duplicate import performed.",
+  "sourceApproval": {
+    "file": "out/ready.json",
+    "sha": "496a3f19c7605bf1b373579e93ae363d4d511752",
+    "approved": true,
+    "editorialStatus": "approved"
+  },
+  "dependencyDeployment": {
+    "version": 39,
+    "sourceCommit": "6a290892b039b27bd8a5e580ddb2fc88d2913fb3",
+    "id": "appgdep_6b1dac5e2cfc81918637bd23138cbf80",
+    "previousReport": "reports/banh-khuc-local-photo-20261213.json"
+  },
+  "checks": {
+    "checkedAtUtc": "2026-12-12T21:14:56.539116+00:00",
+    "/bai-viet/banh-khuc-ha-noi/": {
+      "http": 200,
+      "bytes": 10746,
+      "canonical": [
+        "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/banh-khuc-ha-noi/"
+      ],
+      "creditVisible": true,
+      "licenseVisible": true,
+      "sourceVisible": true,
+      "originalPhotoLocal": true,
+      "publicationMetadata": [
+        "<meta property=\"article:published_time\" content=\"2026-12-12T20:28:14.831Z\">"
+      ]
+    },
+    "/assets/verified-food/banh-khuc-ha-noi.jpg": {
+      "http": 200,
+      "bytes": 1597848,
+      "sha256": "e4994facc2b9dacdef8879af8dc31e2cecf144d0a0944af612d1da7cf98122fe"
+    },
+    "/rss.xml": {
+      "http": 200,
+      "bytes": 41139,
+      "items": 61,
+      "matches": [
+        {
+          "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/banh-khuc-ha-noi/",
+          "pubDate": "Sat, 12 Dec 2026 20:28:14 GMT",
+          "title": "Bánh khúc: chọn món gói lá khi muốn đổi bữa sáng"
+        }
+      ],
+      "publishedTodayVN": 1
+    },
+    "/sitemap.xml": {
+      "http": 200,
+      "bytes": 6148,
+      "urlPresent": true
+    }
+  },
+  "visualReview": "Rendered page checked in browser: title/body, original photo and visible author/source/CC BY-SA 3.0 links.",
+  "facebookStatus": "NOT_VERIFIED: browser Buffer is signed out. Website publication and RSS eligibility are not Buffer acceptance, queue or Facebook Sent receipt.",
+  "facebookPublisher": "food-buffer-rss.yml -> Buffer remains the only authorized publisher; no manual duplicate or new publisher enabled.",
+  "dailyWebsiteLimit": 3,
+  "publishedTodayVN": 1,
+  "acceptanceUnchanged": "78/117, 2/6, 0/4"
+}
