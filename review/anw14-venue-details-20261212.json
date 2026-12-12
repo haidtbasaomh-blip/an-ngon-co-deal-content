@@ -1,0 +1,130 @@
+{
+  "status": "review_only",
+  "checkedOn": "2026-12-12",
+  "localTimezone": "Asia/Ho_Chi_Minh",
+  "locations": [
+    {
+      "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/dia-diem/giang/",
+      "expectedStreetAddress": "Ngõ 39 Nguyễn Hữu Huân",
+      "expectedType": "CafeOrCoffeeShop",
+      "visitorText": "Cơ sở ngõ 39 Nguyễn Hữu Huân mở 07:00–22:00 hằng ngày theo website Café Giảng. Liên hệ 0917 002 299.",
+      "structuredDataPatch": {
+        "telephone": "+84917002299",
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "https://schema.org/Monday",
+              "https://schema.org/Tuesday",
+              "https://schema.org/Wednesday",
+              "https://schema.org/Thursday",
+              "https://schema.org/Friday",
+              "https://schema.org/Saturday",
+              "https://schema.org/Sunday"
+            ],
+            "opens": "07:00",
+            "closes": "22:00"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://cafegiang.vn/",
+          "fields": [
+            "address",
+            "telephone",
+            "openingHoursSpecification"
+          ],
+          "note": "Giờ và số liên hệ của đúng cơ sở số 39."
+        }
+      ],
+      "unverified": [
+        "Bảng giá tại cơ sở 39",
+        "Chỗ gửi xe"
+      ]
+    },
+    {
+      "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/dia-diem/pho-khoi/",
+      "expectedStreetAddress": "50 Hàng Vải",
+      "expectedType": "Restaurant",
+      "visitorText": "MICHELIN Guide niêm yết giờ phục vụ 06:00–21:00 hằng ngày tại số 50 Hàng Vải. Liên hệ 024 3923 1561.",
+      "structuredDataPatch": {
+        "telephone": "+842439231561",
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "https://schema.org/Monday",
+              "https://schema.org/Tuesday",
+              "https://schema.org/Wednesday",
+              "https://schema.org/Thursday",
+              "https://schema.org/Friday",
+              "https://schema.org/Saturday",
+              "https://schema.org/Sunday"
+            ],
+            "opens": "06:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://guide.michelin.com/vn/en/ha-noi/ha-noi_2974158/restaurant/pho-khoi-hoi",
+          "fields": [
+            "address",
+            "telephone",
+            "openingHoursSpecification"
+          ]
+        },
+        {
+          "url": "https://hanoigo.hanoi.gov.vn/restaurant/pho-khoi-hoi",
+          "fields": [
+            "address",
+            "openingHoursSpecification"
+          ],
+          "note": "Hà Nội Go ghi theo MICHELIN Guide."
+        }
+      ],
+      "unverified": [
+        "Giá theo món",
+        "Chỗ gửi xe"
+      ]
+    },
+    {
+      "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/dia-diem/cha-ca/",
+      "expectedStreetAddress": "6B Đường Thành",
+      "expectedType": "Restaurant",
+      "visitorText": "Cơ sở 6B Đường Thành. Liên hệ 024 3824 5115 để xác nhận giờ phục vụ, giá theo món và chỗ gửi xe.",
+      "structuredDataPatch": {
+        "telephone": "+842438245115"
+      },
+      "sources": [
+        {
+          "url": "https://chacathanglong.com.vn/",
+          "fields": [
+            "address",
+            "telephone"
+          ],
+          "note": "Trang quán ghi ca 10:30–14:30 và 17:00–21:00 cho cơ sở 6B."
+        },
+        {
+          "url": "https://guide.michelin.com/vn/en/ha-noi/ha-noi_2974158/restaurant/cha-ca-thang-long",
+          "fields": [
+            "address"
+          ],
+          "note": "MICHELIN ghi giờ 10:00–22:00 tại 6B. Giữ giờ ở trạng thái chờ xác nhận."
+        },
+        {
+          "url": "https://chacathanglong.com.vn/thuc-don/",
+          "fields": [],
+          "note": "Trang thực đơn của quán có danh sách món. Chưa xác minh được giá tại 6B từ trang này."
+        }
+      ],
+      "unverified": [
+        "Giờ phục vụ do nguồn khác nhau",
+        "Giá theo món",
+        "Chỗ gửi xe"
+      ]
+    }
+  ]
+}
