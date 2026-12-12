@@ -243,6 +243,50 @@ class ReplayTest(unittest.TestCase):
             bridge.main()
         self.assertEqual(self.create_calls, 0)
 
+    def test_incomplete_scheduled_history_does_not_count_as_empty(self):
+        last_page = {"hasNextPage": False, "endCursor": None}
+        for history in (
+            {"pageInfo": last_page},
+            {"edges": [None], "pageInfo": last_page},
+            {"edges": [{"node": None}], "pageInfo": last_page},
+            {"edges": [{"node": {"text": URL}}], "pageInfo": last_page},
+            {"edges": [{"node": {"id": "no-text-field"}}], "pageInfo": last_page},
+        ):
+            with self.subTest(history=history):
+                def api(key, query, variables=None):
+                    if "status: [scheduled]" in query:
+                        return {"posts": history}
+                    return self.api(key, query, variables)
+
+                with patch.object(bridge, "graphql", side_effect=api):
+                    with self.assertRaisesRegex(RuntimeError, "incomplete"):
+                        bridge.main()
+                self.assertEqual(self.create_calls, 0)
+                self.assertFalse(self.path.exists())
+
+    def test_repeated_id_on_second_sent_page_holds_before_create(self):
+        self.sent_posts = [{"id": f"sent-{i}", "text": None} for i in range(100)]
+        self.sent_posts.append(self.sent_posts[0].copy())
+        with self.assertRaisesRegex(RuntimeError, "repeated a post ID"):
+            bridge.main()
+        self.assertEqual(self.create_calls, 0)
+        self.assertFalse(self.path.exists())
+
+    def test_pending_receipt_survives_incomplete_history_response(self):
+        bridge.save_state(set(), pending=URL)
+        before = self.path.read_bytes()
+
+        def api(key, query, variables=None):
+            if "status: [sent]" in query:
+                return {"posts": {"pageInfo": {"hasNextPage": False}}}
+            return self.api(key, query, variables)
+
+        with patch.object(bridge, "graphql", side_effect=api):
+            with self.assertRaisesRegex(RuntimeError, "incomplete"):
+                bridge.main()
+        self.assertEqual(self.path.read_bytes(), before)
+        self.assertEqual(self.create_calls, 0)
+
     def test_buffer_queue_near_free_limit_does_not_overfill(self):
         self.posts = [{"id": "pending-" + str(i), "text": "Another queued post"}
                       for i in range(9)]

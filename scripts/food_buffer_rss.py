@@ -152,6 +152,7 @@ def recent_posts(key, channel_id, status):
     org = json.dumps(str(orgs[0]["id"]))
     channel = json.dumps(channel_id)
     posts = []
+    post_ids = set()
     after = None
     used_cursors = set()
     for _ in range(3):  # Hard cap: max 300 historical posts per status; never spin/overuse Free API.
@@ -160,11 +161,23 @@ def recent_posts(key, channel_id, status):
              + ", input: {organizationId: " + org
              + ", filter: {status: [" + status + "], channelIds: [" + channel
              + "]}}) { edges { node { id text } } pageInfo { hasNextPage endCursor } } }")
-        response = (graphql(key, q).get("posts") or {})
-        posts.extend(x["node"] for x in response.get("edges", []) if x.get("node"))
-        page = response.get("pageInfo") or {}
-        if not isinstance(page.get("hasNextPage"), bool):
+        response = graphql(key, q).get("posts")
+        edges = response.get("edges") if isinstance(response, dict) else None
+        if not isinstance(edges, list) or len(edges) > 100:
+            raise RuntimeError("Buffer post history page is incomplete; no posts created.")
+        page = response.get("pageInfo")
+        if not isinstance(page, dict) or not isinstance(page.get("hasNextPage"), bool):
             raise RuntimeError("Buffer pagination metadata missing; no posts created.")
+        for edge in edges:
+            node = edge.get("node") if isinstance(edge, dict) else None
+            post_id = node.get("id") if isinstance(node, dict) else None
+            if (not isinstance(post_id, str) or not post_id.strip() or "text" not in node
+                    or (node["text"] is not None and not isinstance(node["text"], str))):
+                raise RuntimeError("Buffer post history contains an incomplete record; no posts created.")
+            if post_id in post_ids:
+                raise RuntimeError("Buffer post history repeated a post ID; no posts created.")
+            post_ids.add(post_id)
+            posts.append(node)
         if not page["hasNextPage"]:
             return posts
         cursor = page.get("endCursor")
