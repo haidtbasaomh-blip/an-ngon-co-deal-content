@@ -1,0 +1,47 @@
+{
+  "checkedAtUtc": "2026-12-12T20:21:52.410Z",
+  "project_id": "appgprj_6af7dc2735f4819199c24aded5106f37",
+  "mode": "approved_content_dependency_fix",
+  "article": "banh-khuc-ha-noi",
+  "approvalPreservedFrom": "out/ready.json on main; approved=true and editorialStatus=approved, unchanged article text",
+  "sourceArticle": "https://vietnam.travel/vi/things-to-do/exploring-ha-noi-street-food-sens-asia/",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_kh%C3%BAc.JPG",
+  "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "Thu trag9x (Lê Thu Trang) / Wikimedia Commons / CC BY-SA 3.0",
+  "photoOriginalSha256": "e4994facc2b9dacdef8879af8dc31e2cecf144d0a0944af612d1da7cf98122fe",
+  "photoBytes": 1597848,
+  "deployment": {
+    "version": 39,
+    "sourceCommit": "6a290892b039b27bd8a5e580ddb2fc88d2913fb3",
+    "reviewBranch": "review/banh-khuc-verified-original-20261213",
+    "id": "appgdep_6b1dac5e2cfc81918637bd23138cbf80",
+    "status": "succeeded",
+    "archiveHash": "sha256:bde22d5cb35b1cdd3bf45a1999946c36e19036920a14d10ad641b47d2e3f3126",
+    "rollbackVersion": 38,
+    "rollbackVersionId": "appgprj_6af7dc2735f4819199c24aded5106f37~appgver_b62e14ee34d8819188d6d8941d04b72b",
+    "priorSource": "9f8b678f5a9d96339736d249cfd9879881a5f408"
+  },
+  "livePhoto": {
+    "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/assets/verified-food/banh-khuc-ha-noi.jpg",
+    "http": 200,
+    "sha256": "e4994facc2b9dacdef8879af8dc31e2cecf144d0a0944af612d1da7cf98122fe"
+  },
+  "articleAtCheck": {
+    "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/banh-khuc-ha-noi/",
+    "http": 404,
+    "rssPresent": false,
+    "status": "NOT_YET_PUBLISHED",
+    "reason": "Existing 15-minute runtime refresh cooldown; preserved, not bypassed",
+    "lastAttemptAt": "2026-12-12T20:12:12.210Z",
+    "nextRefreshNoEarlierThanVN": "2026-12-13T03:27:12.210+07:00"
+  },
+  "tests": {
+    "workflowChecks": "All existing quality.yml commands passed locally in order",
+    "integrationPassed": 73,
+    "articleRuntime": "Each exact reviewed fixture imported once; original photo digest, visible attribution, HTTP200, RSS and sitemap validated in mocked R2 runtime",
+    "draftsPreserved": 2000,
+    "dailyLimit": 3,
+    "limitsAndAuthorization": "Existing daily-limit/approval/access/dedupe tests passed; publisher policy, credentials and data untouched"
+  },
+  "next": "Read /api/github-sync/status after its existing cooldown; verify actual article, canonical, attribution, RSS and today count. Leave Facebook publication to existing food-buffer-rss.yml. Do not treat local fixture tests or successful deployment as a published article."
+}
