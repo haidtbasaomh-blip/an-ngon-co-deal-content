@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "checkedAtUtc": "2026-12-12T22:19:39.313928+00:00",
+  "mode": "APPROVED_SOURCE_ONLY",
+  "sourceCommit": "b4606f82cc0da34ae5feabc40f227bcf9e6f6c59",
+  "reviewBranch": "review/two-approved-local-photos-20261213",
+  "baselineCommit": "6a290892b039b27bd8a5e580ddb2fc88d2913fb3",
+  "deployment": {
+    "id": "appgdep_6b1dc851a99c8191b501b77ec22387a2",
+    "project_id": "appgprj_6af7dc2735f4819199c24aded5106f37",
+    "title": "Ăn Ngon Có Deal · Khám phá ẩm thực Hà Nội",
+    "version_id": "appgprj_6af7dc2735f4819199c24aded5106f37~appgver_834173f7bd108191a256f3a243067a6b",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "release---6af7e038e1b08191a681e3b940fd9adf",
+    "failure_message": null,
+    "env_set_revision": 2,
+    "updated_at": "2026-12-12T22:19:12.906552+00:00"
+  },
+  "version": 40,
+  "archiveHash": "sha256:be76595a3fa79225affb3781f59c7646503e3b8ffd55ee65bcf16b7f70a21d37",
+  "rollbackVersion": 39,
+  "rollbackSourceCommit": "6a290892b039b27bd8a5e580ddb2fc88d2913fb3",
+  "approvalSource": {
+    "repo": "haidtbasaomh-blip/an-ngon-co-deal-content",
+    "path": "out/ready.json",
+    "blobSha": "496a3f19c7605bf1b373579e93ae363d4d511752",
+    "ids": [
+      {
+        "id": "banh-com-lam-qua",
+        "approved": true,
+        "editorialStatus": "approved",
+        "source": "https://vietnam.travel/vi/things-to-do/unlocking-hanoi%E2%80%99s-heritage-journey-beyond-sightseeing/",
+        "photoSource": "https://commons.wikimedia.org/wiki/File:Banh_com.png",
+        "credit": "P.T.Đ / Wikimedia Commons / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sha256": "587a6dd82d04cddbc5dd578832a5a9294f498b6b4e380f194446933e50758ca4"
+      },
+      {
+        "id": "banh-xeo-mien-nam-ha-noi",
+        "approved": true,
+        "editorialStatus": "approved",
+        "source": "https://vietnam.travel/things-to-do/10-delicious-vietnamese-rolls/",
+        "photoSource": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_x%C3%A8o_(20-8-2020).jpg",
+        "credit": "Baoothersks / Wikimedia Commons / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sha256": "a42596434d9b3c75ca926f7ba336c4fdf7efe4a83f9fce2da23913440490527d"
+      }
+    ]
+  },
+  "publishedAtVN": "2026-12-13T05:19:47.420+07:00",
+  "proof": {
+    "checkedAtUtc": "2026-12-12T22:19:39.313928+00:00",
+    "sync": {
+      "http": 200,
+      "body": {
+        "ok": true,
+        "source": "https://raw.githubusercontent.com/haidtbasaomh-blip/an-ngon-co-deal-content/main/out/ready.json",
+        "lastSuccessAt": "2026-12-12T22:19:47.420Z",
+        "lastAttemptAt": "2026-12-12T22:19:46.040Z",
+        "lastError": null,
+        "lastResult": {
+          "received": 31,
+          "publishedNew": 2,
+          "unchanged": 4,
+          "pending": 27,
+          "conflicts": 0,
+          "newURLs": [
+            "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/banh-com-lam-qua/",
+            "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/banh-xeo-mien-nam-ha-noi/"
+          ],
+          "batchSize": 3,
+          "dailyLimit": 3,
+          "remainingBefore": 2,
+          "timezone": "Asia/Ho_Chi_Minh"
+        },
+        "publishedFromGitHub": 10,
+        "pending": 26,
+        "pendingStored": 27,
+        "holdReasonCounts": {
+          "source_not_reviewed": 1,
+          "source_domain_needs_review": 16,
+          "existing_id_protected": 1,
+          "missing_real_food_image": 21,
+          "source_evidence_not_confirmed": 2,
+          "template_unverified": 2
+        },
+        "publishedTotal": 63
+      }
+    },
+    "banh-com-lam-qua": {
+      "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/banh-com-lam-qua/",
+      "http": 200,
+      "canonical": [
+        "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/banh-com-lam-qua/"
+      ],
+      "publishedAt": [
+        "2026-12-12T22:19:47.420Z"
+      ],
+      "licenseVisible": true,
+      "localImagePresent": true,
+      "creditVisible": true,
+      "structuredCreatorCorrect": true,
+      "photo": {
+        "http": 200,
+        "sha256": "587a6dd82d04cddbc5dd578832a5a9294f498b6b4e380f194446933e50758ca4",
+        "bytes": 3108781,
+        "contentType": "image/png"
+      }
+    },
+    "banh-xeo-mien-nam-ha-noi": {
+      "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/banh-xeo-mien-nam-ha-noi/",
+      "http": 200,
+      "canonical": [
+        "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/banh-xeo-mien-nam-ha-noi/"
+      ],
+      "publishedAt": [
+        "2026-12-12T22:19:47.420Z"
+      ],
+      "licenseVisible": true,
+      "localImagePresent": true,
+      "creditVisible": true,
+      "structuredCreatorCorrect": true,
+      "photo": {
+        "http": 200,
+        "sha256": "a42596434d9b3c75ca926f7ba336c4fdf7efe4a83f9fce2da23913440490527d",
+        "bytes": 306888,
+        "contentType": "image/jpeg"
+      }
+    },
+    "rss": {
+      "http": 200,
+      "items": 63,
+      "todayVN": 3,
+      "newPosts": [
+        {
+          "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/banh-com-lam-qua/",
+          "pubDate": "Sat, 12 Dec 2026 22:19:47 GMT",
+          "title": "Bánh cốm làm quà: đọc nhãn trước khi chọn hộp"
+        },
+        {
+          "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/banh-xeo-mien-nam-ha-noi/",
+          "pubDate": "Sat, 12 Dec 2026 22:19:47 GMT",
+          "title": "Bánh xèo miền Nam ở Hà Nội: chọn cách cuốn và khẩu phần"
+        }
+      ]
+    },
+    "sitemap": {
+      "http": 200,
+      "containsBoth": true
+    }
+  },
+  "tests": {
+    "integration": 73,
+    "contentDrafts": 2000,
+    "draftChanges": 0,
+    "qualityWorkflowCommands": "All quality.yml checks passed across the staged fixes, plus structured-data and daily-limit checks.",
+    "mimeRegression": "Initial new PNG fixture failed the original bundler's application/octet-stream default. Added image/png mapping; original file bytes preserved. Runtime tests verify PNG and JPEG Content-Type and SHA.",
+    "creatorRegression": "JSON-LD creator previously hardcoded Viethavvh; now uses the attribution author of each licensed photograph. Runtime fixtures verify creator matches approved credit for all reviewed photos.",
+    "repeatImport": "Runtime checks each reviewed exact fixture only once, verifies HTTP200, visible attribution, canonical, RSS/sitemap, protects duplicate IDs and retains quota 3/day.",
+    "preserved": "2,000 drafts, approval/SHA/source gates, existing Site R2 binding, publisher and credentials unchanged."
+  },
+  "publicationBoundary": "These are two published WEBSITE articles. Facebook queue/Sent not yet verified; keep the existing food-buffer-rss.yml publisher and reconcile before scheduling. No new cron or publisher.",
+  "acceptance": "78/117, 2/6, 0/4 unchanged"
+}
