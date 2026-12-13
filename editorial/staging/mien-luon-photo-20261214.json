@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "status": "PHOTO_VERIFIED_STAGING_ONLY",
+  "articleId": "mien-luon",
+  "articleApprovalUnchanged": {
+    "approved": true,
+    "editorialStatus": "approved",
+    "publicationStatus": "ready_for_site"
+  },
+  "originalArticle": {
+    "id": "mien-luon",
+    "title": "Miến lươn: phân biệt phiên bản trộn và phiên bản nước",
+    "category": "Món Hà Nội",
+    "region": "Miền Bắc",
+    "area": "Hà Nội",
+    "image": "",
+    "intro": "Miến lươn có thể được phục vụ theo những cách khác nhau, khiến trải nghiệm một bát miến rất đa dạng.",
+    "body": "Khi chọn miến lươn, hãy xem đó là miến nước hay miến trộn. Một bát miến nước có trải nghiệm khác suất trộn, đặc biệt khi bạn quan tâm kết cấu của miến và phần lươn. Không nên so sánh hai suất chỉ theo kích thước bát trong ảnh.\n\nNgười mới ăn nên hỏi rõ lươn được chế biến kiểu nào, có rau và các món ăn kèm gì. Nếu đặt phần đặc biệt, xem sự khác biệt so với phần thường. Với yêu cầu dị ứng hoặc tránh một loại thực phẩm, người bán mới là nơi có thể xác nhận thành phần thực tế.\n\nĐặt mang về, xem nước được để riêng không và cách đóng gói có phù hợp với thời gian di chuyển. Khi nhận đơn, đối chiếu số phần và lựa chọn trộn hay nước trước khi rời quán.\n\nBài viết dùng để hiểu món chứ không xác nhận giá, hoạt động hoặc chất lượng của một cơ sở miến lươn cụ thể.",
+    "source": "https://beta-v2.vietnam.travel/vi/things-to-do/ha-noi-food-guide-best-street-food-dishes-sample",
+    "icon": "🍲",
+    "checked": "2026-11-14",
+    "approved": true,
+    "editorialStatus": "approved",
+    "publicationStatus": "ready_for_site",
+    "affiliateLinks": [],
+    "editorialNote": "Bài biên soạn riêng, hướng dẫn chọn món; không xác nhận quán, giá hay ưu đãi cụ thể.",
+    "sourceStatus": "topic_matched",
+    "sourceChecked": true,
+    "imageUrl": "https://raw.githubusercontent.com/haidtbasaomh-blip/an-ngon-co-deal-content/main/assets/illustrations/mien-luon.svg",
+    "imageType": "original_editorial_illustration",
+    "imageAlt": "Bìa minh họa biên tập cho bài Miến lươn: phân biệt phiên bản trộn và phiên bản nước; không phải ảnh chụp món ăn",
+    "imageRights": "Ảnh minh họa SVG do bộ mã dự án tạo, không sao chép ảnh của quán",
+    "sourceReview": {
+      "verified": true,
+      "url": "https://beta-v2.vietnam.travel/vi/things-to-do/ha-noi-food-guide-best-street-food-dishes-sample",
+      "checkedAt": "2026-11-16",
+      "evidence": "Vietnam Tourism - Cẩm nang Ẩm thực Hà Nội mô tả miến xào lươn và miến trộn lươn với các thành phần ăn kèm.",
+      "scope": "Chỉ đối chiếu biến thể miến lươn phổ biến, không xác minh nhà hàng, giá bán, hình ảnh hoặc công thức duy nhất."
+    }
+  },
+  "photo": {
+    "path": "assets/verified-food/mien-luon-hang-dieu-original.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Mien_luon_Hang_Dieu.JPG",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Mien_luon_Hang_Dieu.JPG",
+    "title": "Mien luon Hang Dieu.JPG",
+    "author": "Rungbachduong",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "Mien luon Hang Dieu.JPG — Rungbachduong / Wikimedia Commons / CC BY-SA 3.0",
+    "caption": "Ảnh tư liệu miến lươn Hàng Điếu chụp năm2007, dùng minh họa một biến thể món; không xác nhận quán, giá hay khẩu phần hiện tại.",
+    "alt": "Bát miến lươn nước với phần lươn và rau thơm; ảnh tư liệu năm2007",
+    "changes": "Không thay đổi ảnh gốc; không cắt, resize hoặc sinh ảnh.",
+    "bytes": 787018,
+    "dimensions": [
+      2592,
+      1944
+    ],
+    "sha256": "deaa86c22cfc0e3ea4f2ea4419d263a7309bead1ccf27a17457ed0f21eca4a36",
+    "gitBlob": "081973a84bff91430ca5ac8d82eeb5c34b8ac67d",
+    "sourceLicenseRead": true,
+    "originalBytesDecoded": true,
+    "visualDishIdentityReviewed": true,
+    "commercialReusePermitted": true,
+    "requiresVisibleTitleAuthorSourceLicense": true
+  },
+  "sourceRecheck": {
+    "url": "https://beta-v2.vietnam.travel/vi/things-to-do/ha-noi-food-guide-best-street-food-dishes-sample",
+    "httpStatus": 200,
+    "bytes": 73327,
+    "checkedAtVN": "2026-12-14",
+    "scope": "Nguồn Vietnam Tourism có mục Miến xào lươn và lựa chọn miến trộn lươn. Không xác nhận quán, giá hoặc quyền ảnh từ trang nguồn này."
+  },
+  "gate": {
+    "siteDeployed": false,
+    "articleImported": false,
+    "queued": false,
+    "published": false,
+    "siteInventoryFullIncludingDraftsRechecked": false,
+    "sourceReadyMainChanged": false,
+    "requiredBeforeImport": [
+      "Recheck live/private inventory for mien-luon and canonical.",
+      "Prepare exact candidate with source/photo identity and visible attribution in existing Site; keep rights/hash gates.",
+      "Run existing importer/photo/daily quota/approval regression tests and preserve rollback version42.",
+      "Use existing daily quota; record actual pubDate/RSS only after import receipt."
+    ]
+  },
+  "sitePreparation": {
+    "roleVerified": "owner",
+    "liveVersion": 42,
+    "helperResult": "Unable to prepare the Site.",
+    "siteChanged": false,
+    "permissionFailureProven": false,
+    "notes": "Do not claim missing Sites permission or completed deployment. Staged photo continues independently; no retry of unchanged preparation."
+  },
+  "rollback": "Close this draft PR; source ready/main, existing Site version42, storage and publisher remain unchanged."
+}
