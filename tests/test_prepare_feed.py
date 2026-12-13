@@ -9,7 +9,7 @@ from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from prepare_feed import SITE, check_article, clean_title, site_content_issues, main
+from prepare_feed import SITE, check_article, clean_title, site_content_issues, site_source_issues, main
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -139,6 +139,68 @@ class TestSiteContentHandoff(unittest.TestCase):
         unapproved = dict(self.base, approved=False)
         with self.assertRaisesRegex(ValueError, "Not editorially approved"):
             check_article(unapproved)
+
+
+class TestSiteSourceHandoff(unittest.TestCase):
+    setUp = TestSiteContentHandoff.setUp
+    export = TestSiteContentHandoff.export
+
+    def test_known_approved_official_source_stays_held_by_current_site_policy(self):
+        article = next(a for a in self.source["articles"]
+                       if a["id"] == "cha-muc-ha-long-lam-qua")
+        self.assertTrue(article["approved"])
+        self.assertTrue(article["sourceReview"]["verified"])
+        self.assertEqual(site_source_issues(article), ["source_domain_needs_review"])
+        candidate, manifest = self.export([article], live=[])
+        self.assertEqual(candidate["articleCount"], 0)
+        self.assertEqual(candidate["heldForPhotoOrSourceReview"], 0)
+        self.assertEqual(candidate["heldForSiteSourceReview"], 1)
+        self.assertEqual(candidate["heldTotal"], 1)
+        self.assertEqual(manifest["siteSourceHolds"],
+                         [{"id": article["id"], "reasons": ["source_domain_needs_review"]}])
+
+    def test_current_allowed_domains_subdomains_and_default_https_port(self):
+        for source in ["https://vietnam.travel/", "https://beta-v2.vietnam.travel/vi/",
+                       "https://csdl.vietnamtourism.gov.vn/shop/?item=656",
+                       "https://vietnamtourism.vn/", "https://cafegiang.vn/",
+                       "https://guide.michelin.com/vn/", "https://hanoi.gov.vn/",
+                       "HTTPS://VIETNAM.TRAVEL:443/test"]:
+            with self.subTest(source=source):
+                self.assertEqual(site_source_issues(dict(self.base, source=source)), [])
+
+    def test_spoofed_domains_credentials_ports_and_invalid_urls_stay_held(self):
+        for source in ["https://vietnam.travel.evil.example/", "https://evilvietnam.travel/",
+                       "https://vietnam.travel@evil.example/", "http://vietnam.travel/",
+                       "https://user:pass@vietnam.travel/", "https://vietnam.travel:8443/",
+                       "https://vietnam.travel:notaport/", "//vietnam.travel/", "not a url"]:
+            with self.subTest(source=source):
+                self.assertEqual(site_source_issues(dict(self.base, source=source)),
+                                 ["source_domain_needs_review"])
+
+    def test_missing_source_is_reported_separately(self):
+        self.assertEqual(site_source_issues(dict(self.base, source="")), ["missing_source"])
+
+    def test_source_held_first_article_allows_valid_next_handoff(self):
+        held = dict(self.base, id="source-hold-test", title="Bài kiểm thử nguồn chưa được mở")
+        held["source"] = "https://dulich.quangninh.gov.vn/Trang/ChiTietTinTuc.aspx?nid=2037"
+        candidate, _ = self.export([held, self.base], live=[])
+        self.assertEqual([a["id"] for a in candidate["articles"]], [self.base["id"]])
+        self.assertEqual(candidate["eligibleStagingCount"], 1)
+
+    def test_all_three_holds_count_one_article_and_do_not_rewrite_approval(self):
+        held = dict(self.base, source="https://example.org/", templateBased=True,
+                    imageType="editorial_svg")
+        candidate, _ = self.export([held], live=[])
+        self.assertEqual(candidate["heldForPhotoOrSourceReview"], 1)
+        self.assertEqual(candidate["heldForSiteContentReview"], 1)
+        self.assertEqual(candidate["heldForSiteSourceReview"], 1)
+        self.assertEqual(candidate["heldTotal"], 1)
+
+    def test_preflight_cannot_claim_live_evidence_or_full_eligibility(self):
+        candidate, manifest = self.export([self.base], live=[])
+        self.assertEqual(candidate["articleCount"], 1)
+        self.assertEqual(manifest["siteSourceCheckScope"], "source_domain_only")
+        self.assertFalse(manifest["completeSiteEligibilityVerified"])
 
 
 if __name__ == "__main__":
