@@ -40,7 +40,9 @@ jobs:
           assert data["sitePublicationConfirmed"] is False
           PY
       - name: Lưu dữ liệu staging khi thay đổi, không đăng Site
+        if: github.ref == 'refs/heads/main'
         run: |
+          test "$GITHUB_REF" = "refs/heads/main"
           if [ -n "$(git status --porcelain -- out/)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
