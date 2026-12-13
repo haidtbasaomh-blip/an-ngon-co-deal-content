@@ -1,40 +1,41 @@
 {
-  "alreadyPublishedCount": 6,
+  "alreadyPublishedCount": 12,
   "alreadyPublishedIds": [
     "bun-rieu-ha-noi",
     "banh-cuon-thanh-tri",
     "xoi-xeo-buoi-sang",
     "banh-gio-ha-noi",
     "bun-oc-ha-noi",
-    "banh-da-cua"
-  ],
-  "batches": [
-    {
-      "articleCount": 31,
-      "path": "batches/batch-001.json"
-    }
-  ],
-  "categories": {
-    "Món Hà Nội": 15,
-    "Món ăn vặt": 3,
-    "Mẹo chọn món": 1,
-    "Đặc sản": 6,
-    "Đồ ngọt": 1,
-    "Đồ uống": 3,
-    "Ẩm thực Việt": 2
-  },
-  "countReady": 31,
-  "ids": [
-    "bun-moc-ha-noi",
-    "chao-suon-buoi-chieu",
     "nem-ran-bua-co",
     "banh-tom-ho-tay",
     "o-mai-lam-qua",
     "banh-khuc-ha-noi",
+    "banh-com-lam-qua",
+    "banh-da-cua",
+    "banh-xeo-mien-nam-ha-noi"
+  ],
+  "batches": [
+    {
+      "articleCount": 25,
+      "path": "batches/batch-001.json"
+    }
+  ],
+  "categories": {
+    "Món Hà Nội": 12,
+    "Món ăn vặt": 3,
+    "Mẹo chọn món": 1,
+    "Đặc sản": 4,
+    "Đồ ngọt": 1,
+    "Đồ uống": 3,
+    "Ẩm thực Việt": 1
+  },
+  "countReady": 25,
+  "ids": [
+    "bun-moc-ha-noi",
+    "chao-suon-buoi-chieu",
     "banh-ran-man",
     "banh-troi-tau",
     "che-sen-ha-noi",
-    "banh-com-lam-qua",
     "pho-cuon-ngu-xa",
     "pho-chien-phong",
     "bun-bo-nam-bo-ha-noi",
@@ -53,18 +54,17 @@
     "dua-gop-an-kem",
     "sua-dau-nanh",
     "bun-ca-cay-hai-phong",
-    "banh-xeo-mien-nam-ha-noi",
     "cha-muc-ha-long-lam-qua",
     "banh-gai-lam-qua"
   ],
-  "liveArticleCountAtLastAudit": 57,
+  "liveArticleCountAtLastAudit": 63,
   "missingImages": 0,
   "missingSources": 0,
   "missingSpecificDishPhotos": 21,
   "schema": 1,
   "site": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/",
   "sitePublicationConfirmed": false,
-  "sourceSha256": "a752d248bf9b185a857b1f9bfdb36d3bdde78b080b973452be85c45133e43d58",
+  "sourceSha256": "07068b0fc03a7bafdb0cfa5394b1875150ec0927b158f4a433103987a33ddaad",
   "stage": "ready_for_site",
   "warnings": [
     "21 stories still have no licensed dish photo; editorial SVGs are not photos"
