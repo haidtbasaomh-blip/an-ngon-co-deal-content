@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "status": "CODE_REVIEW_NOT_DEPLOYED",
+  "base_commit": "0b58755b607cc08ef5cd1769fbb5c6e7a2789ca5",
+  "scope": "Food RSS to Buffer duplicate prevention",
+  "finding": "When the local ledger has no URL and the same article exists only as draft, needs_approval, sending or error, the baseline checks only scheduled and sent and issues a replacement create. Reproduced offline; not evidence of a real duplicate incident.",
+  "fix": "Read the four unresolved statuses in one paginated scan, hold only matching canonical URLs without marking them queued/sent, and continue independent articles. Fail closed on incomplete history.",
+  "api_reference": "https://developers.buffer.com/types/PostStatus.html",
+  "verified_at_vietnam": "2026-12-13",
+  "test_command": "python3 -m unittest discover -s tests -p test_food_buffer_dedupe.py -v",
+  "tests": {
+    "total": 28,
+    "baseline_failures": 6,
+    "candidate_failures": 0,
+    "result": "PASS",
+    "syntax": "PASS",
+    "new_scenarios": [
+      "all four unresolved statuses prevent replacement",
+      "unrelated unresolved item allows independent article",
+      "incomplete unresolved history prevents writes",
+      "same URL on page two prevents replacement"
+    ]
+  },
+  "live_buffer_verified": false,
+  "real_buffer_mutations": 0,
+  "publisher_config_changed": false,
+  "schedule_changed": false,
+  "main_publisher_code_changed": false,
+  "acceptance_increase": 0,
+  "rollback": "Close review PR; main remains pinned to base_commit. Do not deploy without read-only live schema/history preflight and existing publisher lock."
+}
