@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "LIVE_READ_PREFLIGHT_PASSED_READY_FOR_ROLLOUT",
+  "status": "DEPLOYED_CODE_NO_NEW_PUBLICATION",
   "base_commit": "0b58755b607cc08ef5cd1769fbb5c6e7a2789ca5",
   "scope": "Food RSS to Buffer duplicate prevention",
   "finding": "When the local ledger has no URL and the same article exists only as draft, needs_approval, sending or error, the baseline checks only scheduled and sent and issues a replacement create. Reproduced offline; not evidence of a real duplicate incident.",
@@ -25,7 +25,7 @@
   "real_buffer_mutations": 0,
   "publisher_config_changed": false,
   "schedule_changed": false,
-  "main_publisher_code_changed": false,
+  "main_publisher_code_changed": true,
   "acceptance_increase": 0,
   "rollback": "Before rollout: main 0b58755b607cc08ef5cd1769fbb5c6e7a2789ca5. After rollout: revert only this PR's code/workflow changes, preserving concurrent content, receipts and ledger; do not reset main or replay posts.",
   "editorial_workflow": {
@@ -36,7 +36,7 @@
     "passed_job": 150859907442,
     "full_offline_tests": 49,
     "persistence_step": "skipped on feature branch",
-    "production_applied": false
+    "production_applied": true
   },
   "live_preflight": {
     "run": 49050093351,
@@ -92,5 +92,73 @@
       "secretsExposed": false,
       "note": "Empty Buffer API text is not a duplicate. Unavailable text/content prevents full page-level dedupe proof; do not count ANF-07 100% without a real E2E retry."
     }
-  }
+  },
+  "merge_commit": "d2e1e01a833221b0f00da669714c295ec7ad653e",
+  "production_validation": {
+    "bridge_run": 49050217547,
+    "bridge_job": 150877250408,
+    "offline_tests": 28,
+    "live_rss_items": 63,
+    "parsed_rss_items": 63,
+    "buffer_publish_job": "skipped on push",
+    "full_suite_run": 49050217627,
+    "full_suite_job": 150877250482,
+    "full_suite_tests": 49,
+    "live_audit_run": 49050217581,
+    "live_audit_job": 150877250223,
+    "observed_at_vietnam": "2026-12-13T08:17:01+07:00",
+    "proof": {
+      "mode": "read_only",
+      "channelVerified": "AN NGON CO DEAL Facebook via Buffer exact channel",
+      "scheduledCount": 1,
+      "sentCount": 8,
+      "combinedUnresolvedHistoryPreflight": "PASS",
+      "unresolvedCount": 0,
+      "publicRssUrlsWithUnresolvedPosts": [],
+      "publicApprovedRssCount": 63,
+      "approvedNewRssAfterVerifiedCutoverCount": 10,
+      "noNewApprovedPostCutoverInput": false,
+      "postsWithAuditableText": 7,
+      "postsWithNoTextReturnedByBufferApi": 2,
+      "postsWithTextButNoCanonicalLink": 2,
+      "distinctFoodCanonicalLinksInBuffer": 5,
+      "publicationEvidence": [
+        {
+          "articleUrl": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/bun-oc-ha-noi/",
+          "bufferPostId": "6b14efd41835e1e9e91b05db",
+          "status": "sent",
+          "facebookPermalink": "https://www.facebook.com/122100442701550247/posts/122114997177550247"
+        },
+        {
+          "articleUrl": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/banh-gio-ha-noi/",
+          "bufferPostId": "6b10d5d2f2ff418fa8a148b5",
+          "status": "sent",
+          "facebookPermalink": "https://www.facebook.com/122100442701550247/posts/122113858575550247"
+        },
+        {
+          "articleUrl": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/banh-da-cua/",
+          "bufferPostId": "6b0bb5765d4376bde306d23b",
+          "status": "sent",
+          "facebookPermalink": "https://www.facebook.com/122100442701550247/posts/122112158115550247"
+        },
+        {
+          "articleUrl": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/xoi-xeo-buoi-sang/",
+          "bufferPostId": "6b0b78b15d4376bde3f09563",
+          "status": "sent",
+          "facebookPermalink": "https://www.facebook.com/122100442701550247/posts/122112092955550247"
+        }
+      ],
+      "duplicateCanonicalCount": 0,
+      "duplicateContentHashCount": 0,
+      "duplicateCanonicalPostRefs": {},
+      "duplicateBodyHashes": {},
+      "decision": "INCONCLUSIVE_INCOMPLETE_PROVIDER_TEXT",
+      "writes": 0,
+      "secretsExposed": false,
+      "note": "Empty Buffer API text is not a duplicate. Unavailable text/content prevents full page-level dedupe proof; do not count ANF-07 100% without a real E2E retry."
+    },
+    "new_posts_created_by_rollout": 0
+  },
+  "generated_staging_commit": "1c8f72dc18ba8d8a32b66dd2cbad84fb4b675450",
+  "note": "Normal main editorial export regenerated staging (25) and handoff bun-bo-nam-bo-ha-noi (1), without site/Buffer publish. Food site daily quota already 3/3; do not import further today. Sent counts are lifetime API observations, not daily published counts."
 }
