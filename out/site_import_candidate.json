@@ -49,14 +49,32 @@
     }
   ],
   "autoPublish": false,
-  "eligibleStagingCount": 4,
+  "completeSiteEligibilityVerified": false,
+  "eligibleStagingCount": 3,
   "heldForPhotoOrSourceReview": 21,
+  "heldForSiteContentReview": 2,
+  "heldTotal": 22,
   "liveInventoryVerified": true,
   "mode": "one_owner_approved_article_editor_handoff",
   "mustRecheckLiveBeforeImport": true,
   "mustRenderVisibleAttribution": true,
   "schema": 1,
   "site": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/",
+  "siteContentCheckScope": "template_unverified_only",
+  "siteContentHolds": [
+    {
+      "id": "bun-ngan",
+      "reasons": [
+        "template_unverified"
+      ]
+    },
+    {
+      "id": "banh-gai-lam-qua",
+      "reasons": [
+        "template_unverified"
+      ]
+    }
+  ],
   "sitePublicationConfirmed": false,
   "status": "ready_for_site"
 }

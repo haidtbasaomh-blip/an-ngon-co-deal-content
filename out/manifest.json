@@ -29,7 +29,9 @@
     "Đồ uống": 3,
     "Ẩm thực Việt": 1
   },
+  "completeSiteEligibilityVerified": false,
   "countReady": 25,
+  "heldForSiteContentReview": 2,
   "ids": [
     "bun-moc-ha-noi",
     "chao-suon-buoi-chieu",
@@ -63,10 +65,26 @@
   "missingSpecificDishPhotos": 21,
   "schema": 1,
   "site": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/",
+  "siteContentCheckScope": "template_unverified_only",
+  "siteContentHolds": [
+    {
+      "id": "bun-ngan",
+      "reasons": [
+        "template_unverified"
+      ]
+    },
+    {
+      "id": "banh-gai-lam-qua",
+      "reasons": [
+        "template_unverified"
+      ]
+    }
+  ],
   "sitePublicationConfirmed": false,
   "sourceSha256": "07068b0fc03a7bafdb0cfa5394b1875150ec0927b158f4a433103987a33ddaad",
   "stage": "ready_for_site",
   "warnings": [
-    "21 stories still have no licensed dish photo; editorial SVGs are not photos"
+    "21 stories still have no licensed dish photo; editorial SVGs are not photos",
+    "2 approved staging stories match the Site template_unverified hold; not eligible for editor handoff"
   ]
 }
