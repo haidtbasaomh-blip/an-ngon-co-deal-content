@@ -50,10 +50,11 @@
   ],
   "autoPublish": false,
   "completeSiteEligibilityVerified": false,
-  "eligibleStagingCount": 3,
+  "eligibleStagingCount": 2,
   "heldForPhotoOrSourceReview": 21,
   "heldForSiteContentReview": 2,
-  "heldTotal": 22,
+  "heldForSiteSourceReview": 15,
+  "heldTotal": 23,
   "liveInventoryVerified": true,
   "mode": "one_owner_approved_article_editor_handoff",
   "mustRecheckLiveBeforeImport": true,
@@ -76,5 +77,99 @@
     }
   ],
   "sitePublicationConfirmed": false,
+  "siteSourceCheckScope": "source_domain_only",
+  "siteSourceHolds": [
+    {
+      "id": "bun-moc-ha-noi",
+      "reasons": [
+        "source_domain_needs_review"
+      ]
+    },
+    {
+      "id": "chao-suon-buoi-chieu",
+      "reasons": [
+        "source_domain_needs_review"
+      ]
+    },
+    {
+      "id": "banh-ran-man",
+      "reasons": [
+        "source_domain_needs_review"
+      ]
+    },
+    {
+      "id": "banh-troi-tau",
+      "reasons": [
+        "source_domain_needs_review"
+      ]
+    },
+    {
+      "id": "che-sen-ha-noi",
+      "reasons": [
+        "source_domain_needs_review"
+      ]
+    },
+    {
+      "id": "sua-chua-nep-cam",
+      "reasons": [
+        "source_domain_needs_review"
+      ]
+    },
+    {
+      "id": "com-rang-dua-bo",
+      "reasons": [
+        "source_domain_needs_review"
+      ]
+    },
+    {
+      "id": "tra-chanh-pho",
+      "reasons": [
+        "source_domain_needs_review"
+      ]
+    },
+    {
+      "id": "banh-trang-tron-ha-noi",
+      "reasons": [
+        "source_domain_needs_review"
+      ]
+    },
+    {
+      "id": "che-khuc-bach",
+      "reasons": [
+        "source_domain_needs_review"
+      ]
+    },
+    {
+      "id": "khoai-lang-nuong",
+      "reasons": [
+        "source_domain_needs_review"
+      ]
+    },
+    {
+      "id": "dua-gop-an-kem",
+      "reasons": [
+        "source_domain_needs_review"
+      ]
+    },
+    {
+      "id": "sua-dau-nanh",
+      "reasons": [
+        "source_domain_needs_review"
+      ]
+    },
+    {
+      "id": "bun-ca-cay-hai-phong",
+      "reasons": [
+        "source_domain_needs_review"
+      ]
+    },
+    {
+      "id": "cha-muc-ha-long-lam-qua",
+      "reasons": [
+        "source_domain_needs_review"
+      ]
+    }
+  ],
+  "siteSourcePolicyCommit": "429f0758af57119f78f74524dedea6d6c6835ed2",
   "status": "ready_for_site"
 }
