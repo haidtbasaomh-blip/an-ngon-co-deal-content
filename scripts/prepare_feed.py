@@ -32,6 +32,21 @@ def clean_title(title):
     return " ".join(re.findall(r"[a-z0-9]+", text))
 
 
+def site_content_issues(article):
+    """Mirror only the existing Site's template/content hold, never approval.
+
+    This is a conservative preflight diagnostic, not full Site eligibility.
+    The Site still checks source, photos, hashes, duplicates and daily quota.
+    Keep the approved source text untouched, including cautious prose that
+    happens to match the Site's current broad expression.
+    """
+    text = article.get("body", "") + " " + article.get("intro", "")
+    if article.get("templateBased") or re.search(
+            r"bản nháp|khung làm việc|chưa kiểm chứng|cần biên tập", text, re.I):
+        return ["template_unverified"]
+    return []
+
+
 def check_article(article):
     slug = article.get("id", "")
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
@@ -126,6 +141,10 @@ def main():
         warnings.append(f"{len(no_image)} stories have no cover illustration")
     if no_dish_photos:
         warnings.append(f"{len(no_dish_photos)} stories still have no licensed dish photo; editorial SVGs are not photos")
+    content_holds = [{"id": a["id"], "reasons": site_content_issues(a)}
+                     for a in articles if site_content_issues(a)]
+    if content_holds:
+        warnings.append(f"{len(content_holds)} approved staging stories match the Site template_unverified hold; not eligible for editor handoff")
     if live_error:
         warnings.append(live_error)
 
@@ -152,7 +171,7 @@ def main():
     # Explicit one-at-a-time handoff for the existing Sites editor. The
     # original staging queue and owner approvals are never modified here.
     # Do not equate a decorative cover with a verified dish photograph.
-    eligible = []
+    photo_source_eligible = []
     for item in articles:
         evidence = item.get("imageReview") or {}
         if (item.get("sourceStatus") == "topic_matched"
@@ -166,7 +185,8 @@ def main():
                         for k in ("imageUrl","imageAlt","imageCredit","imageSourcePage","imageLicenseUrl"))
                 and all(item[k].startswith("https://") for k in
                         ("imageUrl","imageSourcePage","imageLicenseUrl"))):
-            eligible.append(item)
+            photo_source_eligible.append(item)
+    eligible = [item for item in photo_source_eligible if not site_content_issues(item)]
     # Live comparison is mandatory; an unavailable inventory must not
     # release an article into the site editor queue.
     chosen = eligible[:1] if live_articles is not None else []
@@ -178,7 +198,12 @@ def main():
         "articleCount": len(chosen),
         "articles": chosen,
         "eligibleStagingCount": len(eligible),
-        "heldForPhotoOrSourceReview": len(articles) - len(eligible),
+        "heldForPhotoOrSourceReview": len(articles) - len(photo_source_eligible),
+        "heldForSiteContentReview": len(content_holds),
+        "heldTotal": len(articles) - len(eligible),
+        "siteContentHolds": content_holds,
+        "siteContentCheckScope": "template_unverified_only",
+        "completeSiteEligibilityVerified": False,
         "liveInventoryVerified": live_articles is not None,
         "sitePublicationConfirmed": False,
         "mustRenderVisibleAttribution": True,
@@ -206,6 +231,10 @@ def main():
         "missingSources": len(no_source),
         "missingImages": len(no_image),
         "missingSpecificDishPhotos": len(no_dish_photos),
+        "siteContentHolds": content_holds,
+        "heldForSiteContentReview": len(content_holds),
+        "siteContentCheckScope": "template_unverified_only",
+        "completeSiteEligibilityVerified": False,
         "warnings": warnings,
     })
     print(f"PASS: {len(articles)} validated staging articles in {len(batches)} batch(es)")
