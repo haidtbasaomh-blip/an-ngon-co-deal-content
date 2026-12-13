@@ -1,0 +1,1540 @@
+{
+  "checkedAt": "2026-12-13T08:15:34.744Z",
+  "site": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site",
+  "readOnly": true,
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "kind": "other",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/am-thuc-chau-doc/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/anh-that-mon-an/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/banh-bao-banh-vac/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/banh-beo-hue/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/banh-com-lam-qua/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/verified-food/banh-com-lam-qua.png",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/png",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/banh-cuon-thanh-tri/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/banh-da-cua/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/verified-food/banh-da-cua.jpg",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/jpeg",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/banh-gio-ha-noi/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/verified-food/banh-gio-ha-noi.jpg",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/jpeg",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/banh-khuc-ha-noi/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/verified-food/banh-khuc-ha-noi.jpg",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/jpeg",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/banh-loc-hue/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/banh-mi-hoi-an/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/banh-tom-ho-tay/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/verified-food/banh-tom-ho-tay.jpg",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/jpeg",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/banh-uot-thit-nuong/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/banh-xeo-hoi-an/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/banh-xeo-mien-nam-ha-noi/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/verified-food/banh-xeo-mien-nam-ha-noi.jpg",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/jpeg",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/banh-xoai-hoi-an/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/bun-bo-hue/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/bun-ca/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/bun-cha/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/bun-dau/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/vietnam.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/bun-nuoc-leo/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/bun-oc-ha-noi/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/verified-food/bun-oc-ha-noi.jpg",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/jpeg",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/bun-rieu-ha-noi/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/bun-rieu-ha-noi.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/bun-thang/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/bun-thit-nuong-hue/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/ca-kho-gia-dinh/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/ca-kho-mien-tay/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/ca-kho-vu-dai/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/ca-phe-trung/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/cao-lau/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/cha-ca-ha-noi/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/cho-noi-cai-rang/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/chon-phuong-tien/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/chon-quan-gia-dinh/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/com-ga-hoi-an/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/com-hen/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/com-lang-vong/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/dat-mon-tren-san/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/di-an-nhom/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/doc-hoa-don/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/ghe-lang-nghe-va-ton-trong-chu-nha/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/gia-dinh-giang/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/gia-truyen-co-nguon/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/hu-tieu-can-tho/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/lang-banh-trang-can-tho/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/link-dung-mon/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/mi-quang/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/mi-van-than/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/mien-bac/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/pho.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/mien-nam/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/street.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/mien-tron-ha-noi/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/mien-trung/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/vietnam.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/mot-ngay-ha-noi/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/nem-ran-bua-co/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/verified-food/nem-ran-bua-co.jpg",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/jpeg",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/nom-bo-kho/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/o-mai-lam-qua/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/verified-food/o-mai-lam-qua.jpg",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/jpeg",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/pho-ha-noi/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/pho.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/qua-dac-san/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/qua-trai-mien-tay/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/sua-thong-tin-quan/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/tra-ca-phe-lam-qua/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/uoc-le/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/bai-viet/xoi-xeo-buoi-sang/",
+      "status": 200,
+      "kind": "article",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/xoi-xeo-buoi-sang.jpg",
+      "jsonLdTypes": [
+        "BlogPosting",
+        "BreadcrumbList"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/jpeg",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/dia-diem/cha-ca/",
+      "status": 200,
+      "kind": "place",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "Restaurant"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/dia-diem/giang/",
+      "status": 200,
+      "kind": "place",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "CafeOrCoffeeShop"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    },
+    {
+      "path": "/dia-diem/pho-khoi/",
+      "status": 200,
+      "kind": "place",
+      "canonicalOK": true,
+      "descriptionOK": true,
+      "ogImageHost": "an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "ogImagePath": "/assets/brand-cover.webp",
+      "jsonLdTypes": [
+        "Restaurant"
+      ],
+      "ogTitleOK": true,
+      "ogTypeOK": true,
+      "ogUrlOK": true,
+      "noindex": false,
+      "ogImageDelivery": {
+        "status": 200,
+        "mime": "image/webp",
+        "mediaSignatureOK": true
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "imageHosts": {
+    "an-ngon-co-deal.bvthn-1903.chatgpt.site": 67
+  },
+  "imagePaths": {
+    "/assets/brand-cover.webp": 51,
+    "/assets/vietnam.webp": 2,
+    "/assets/pho.webp": 2,
+    "/assets/street.webp": 1,
+    "/assets/bun-rieu-ha-noi.webp": 1,
+    "/assets/xoi-xeo-buoi-sang.jpg": 1,
+    "/assets/verified-food/banh-da-cua.jpg": 1,
+    "/assets/verified-food/banh-gio-ha-noi.jpg": 1,
+    "/assets/verified-food/bun-oc-ha-noi.jpg": 1,
+    "/assets/verified-food/nem-ran-bua-co.jpg": 1,
+    "/assets/verified-food/banh-tom-ho-tay.jpg": 1,
+    "/assets/verified-food/o-mai-lam-qua.jpg": 1,
+    "/assets/verified-food/banh-com-lam-qua.png": 1,
+    "/assets/verified-food/banh-xeo-mien-nam-ha-noi.jpg": 1,
+    "/assets/verified-food/banh-khuc-ha-noi.jpg": 1
+  },
+  "rightsEvidence": "not independently verified",
+  "counts": {
+    "totalSitemap": 67,
+    "rss": 63,
+    "articles": 63,
+    "places": 3,
+    "reviewed": 67
+  },
+  "sharingCounts": {
+    "ogTitleOK": 67,
+    "ogTypeOK": 67,
+    "ogUrlOK": 67,
+    "noindex": 0
+  },
+  "imageDelivery": {
+    "distinctAssetsChecked": 15,
+    "distinctAssetsPassed": 15,
+    "pagesPassed": 67,
+    "pagesNotChecked": 0
+  },
+  "unknownImageRights": [],
+  "decision": "PASS_METADATA_ONLY",
+  "execution": {
+    "environment": "local isolated scratch, Node v24.24.0",
+    "scriptPath": "scripts/qa_food_full_seo_og_image_provenance.mjs",
+    "scriptBlobSha": "daed133b0a0ad6e91129367ede1254a2574ec5ea",
+    "commands": [
+      "node qa_food_full_seo_og_image_provenance.mjs --metadata-selftest",
+      "node qa_food_full_seo_og_image_provenance.mjs"
+    ],
+    "exitCode": 0,
+    "selftest": "PASS",
+    "scope": "Public sitemap, RSS, robots, page HTML/JSON-LD and bounded local-asset image MIME/signature reads only. No affiliate links followed. Not a rights audit or owner content approval.",
+    "productionWrites": 0,
+    "publisherWrites": 0,
+    "acceptanceChanged": false,
+    "previousRecordedCoverage": {
+      "dateVN": "2026-12-11",
+      "sitemapURLs": 61,
+      "articles": 57
+    },
+    "currentCoverageIncrease": 6
+  }
+}
