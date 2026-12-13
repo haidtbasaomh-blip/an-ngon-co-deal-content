@@ -85,6 +85,76 @@ def scheduled_evidence(key, channel, posts):
     return evidence
 
 
+def daily_receipt_summary(key, channel, scheduled, sent, unresolved, now=None):
+    """Bounded exact-channel detail read; dueAt never stands in for sentAt."""
+    from zoneinfo import ZoneInfo
+    now = now or datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        raise ValueError("Audit time must include timezone")
+    today = now.astimezone(ZoneInfo("Asia/Ho_Chi_Minh")).date()
+    groups = {"scheduled": scheduled, "sent": sent, "unresolved": unresolved}
+    selected = [(group, post) for group, posts in groups.items() for post in posts[:10]]
+    report = {"checkedAt": now.isoformat(), "dateVN": str(today),
+              "timezone": "Asia/Ho_Chi_Minh", "detailLimitPerGroup": 10,
+              "scheduledTodayConfirmed": 0, "sentTodayWithPermalinkConfirmed": 0,
+              "failedNowConfirmed": 0, "unverifiedDetailCount": 0,
+              "scopeComplete": all(len(posts) <= 10 for posts in groups.values()),
+              "receipts": [], "writes": 0}
+    ids = [post.get("id") for _, post in selected]
+    if (any(not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,100}", value) for value in ids)
+            or len(set(ids)) != len(ids)):
+        report.update(scopeComplete=False, unverifiedDetailCount=len(selected), readStatus="INVALID_OR_REPEATED_IDS")
+        return report
+    if not selected:
+        report["readStatus"] = "OK"
+        return report
+    fields = "id channelId status dueAt sentAt externalLink"
+    query = "query { " + " ".join(
+        "p" + str(i) + ": post(input: {id: " + json.dumps(post["id"]) + "}) { " + fields + " }"
+        for i, (_, post) in enumerate(selected)) + " }"
+    try:
+        details = graphql(key, query)
+    except RuntimeError:
+        report.update(scopeComplete=False, unverifiedDetailCount=len(selected), readStatus="DETAIL_UNAVAILABLE")
+        return report
+    def aware(value):
+        try:
+            parsed = datetime.fromisoformat(value.replace("Z", "+00:00")) if isinstance(value, str) else None
+            return parsed if parsed is not None and parsed.tzinfo is not None else None
+        except (TypeError, ValueError):
+            return None
+    for i, (group, item) in enumerate(selected):
+        post = details.get("p" + str(i)) or {}
+        accepted = {"scheduled": {"scheduled"}, "sent": {"sent"},
+                    "unresolved": {"draft", "needs_approval", "sending", "error"}}
+        row = {"bufferPostId": item["id"], "status": "CHUA_XAC_MINH",
+               "dueAt": None, "sentAt": None, "facebookPermalink": None}
+        if post.get("id") != item["id"] or post.get("channelId") != channel or post.get("status") not in accepted[group]:
+            report["unverifiedDetailCount"] += 1
+        else:
+            status = post["status"]
+            row["status"] = status
+            due, actual = aware(post.get("dueAt")), aware(post.get("sentAt"))
+            row["dueAt"] = due.isoformat() if due else None
+            # A timestamp in the future cannot prove a publication already occurred.
+            actual = actual if actual and actual <= now else None
+            row["sentAt"] = actual.isoformat() if actual else None
+            row["facebookPermalink"] = facebook_permalink(post.get("externalLink")) if status == "sent" else None
+            if status == "scheduled" and due:
+                report["scheduledTodayConfirmed"] += int(due.astimezone(ZoneInfo("Asia/Ho_Chi_Minh")).date() == today)
+            elif status == "sent" and actual and row["facebookPermalink"]:
+                report["sentTodayWithPermalinkConfirmed"] += int(actual.astimezone(ZoneInfo("Asia/Ho_Chi_Minh")).date() == today)
+            elif status == "error":
+                report["failedNowConfirmed"] += 1
+            elif status in {"sent", "scheduled"}:
+                report["unverifiedDetailCount"] += 1
+        report["receipts"].append(row)
+    report["scopeComplete"] &= report["unverifiedDetailCount"] == 0
+    report["readStatus"] = "OK" if report["scopeComplete"] else "PARTIAL"
+    report["note"] = "Confirmed counts are lower bounds when scopeComplete=false. Due time is not publication time; drafts/approval/sending are not failures. Sent without valid sentAt and Facebook permalink remains unverified."
+    return report
+
+
 def normhash(text):
     t=" ".join(str(text or "").split()).casefold()
     return hashlib.sha256(t.encode("utf-8")).hexdigest()[:16]
@@ -128,6 +198,7 @@ def main():
     cutover=datetime.fromisoformat(policy["githubBufferCutoverUtc"].replace("Z","+00:00"))
     approved_after_cutover=[a for a in articles if a["published"]>cutover]
     report={
+        "dailyReceipts":daily_receipt_summary(key,channel,scheduled,sent,unresolved),
         "mode":"read_only","channelVerified":"AN NGON CO DEAL Facebook via Buffer exact channel",
         "scheduledCount":len(scheduled),"sentCount":len(sent),
         "scheduledEvidence":scheduled_evidence(key,channel,scheduled),
