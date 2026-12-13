@@ -242,7 +242,8 @@ def report_queue_status(status, detail=""):
     """
     allowed = {
         "hold_publisher", "hold_cutover", "hold_credentials",
-        "hold_queue_full", "no_eligible_article", "queued_one", "reconciled_one"
+        "hold_queue_full", "no_eligible_article", "queued_one", "reconciled_one",
+        "hold_existing_review"
     }
     if status not in allowed:
         raise ValueError("Unknown Food Buffer queue status")
@@ -391,6 +392,11 @@ def main():
         report_queue_status("hold_queue_full", "Safe queue cap reached")
         return
     sent = recent_posts(key, channel, "sent")
+    # Draft, approval, in-flight and failed items must be resolved in place.
+    # They are not receipts of successful scheduling/publication. Read them in
+    # one paginated filter rather than issuing four independent history scans.
+    unresolved = recent_posts(key, channel, "draft, needs_approval, sending, error")
+    unresolved_urls = buffer_article_urls(unresolved)
     existing_urls = buffer_article_urls(scheduled + sent)
     outcome = "no_eligible_article"
     for article in articles:  # RSS feed is newest-first; post only AFTER verified Zapier-off cutoff
@@ -402,6 +408,9 @@ def main():
         if url in existing_urls:
             seen.add(url)
             continue
+        if url in unresolved_urls:
+            outcome = "hold_existing_review"
+            continue  # Do not recreate, auto-approve, retry or mark as sent.
         verify_public_article(url)  # Live HTTP/canonical/OG/noindex gate before Facebook queueing.
         save_state(seen, pending=url)
         persist_pending_receipt()
@@ -419,6 +428,7 @@ def main():
         "queued_one": "One approved article queued; Facebook publication not yet verified",
         "reconciled_one": "One matching Buffer post found after an uncertain create response",
         "no_eligible_article": "No new verified post-cutover article to enqueue",
+        "hold_existing_review": "An existing draft, approval, sending or error item requires reconciliation; no replacement created",
     }[outcome])
 
 

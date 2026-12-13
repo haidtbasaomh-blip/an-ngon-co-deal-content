@@ -35,6 +35,7 @@ class ReplayTest(unittest.TestCase):
         self.path = Path(self.tmp.name) / "buffer_food_seen.json"
         self.posts = []
         self.sent_posts = []
+        self.other_posts = []
         self.bad_pagination = False
         self.create_calls = 0
         self.create_response = "normal"
@@ -88,6 +89,9 @@ class ReplayTest(unittest.TestCase):
                     more, cursor = True, None
                 return {"posts": {"edges": [{"node": p} for p in items],
                                   "pageInfo": {"hasNextPage": more, "endCursor": cursor}}}
+            if "status: [draft, needs_approval, sending, error]" in query:
+                return {"posts": {"edges": [{"node": p} for p in self.other_posts],
+                                  "pageInfo": {"hasNextPage": False, "endCursor": None}}}
             self.fail("Unexpected Buffer post filter")
         if "createPost" in query:
             self.create_calls += 1
@@ -292,6 +296,56 @@ class ReplayTest(unittest.TestCase):
                       for i in range(9)]
         bridge.main()
         self.assertEqual(self.create_calls, 0)
+
+
+    def test_unresolved_statuses_never_create_replacement_posts(self):
+        for status_name in ("draft", "needs_approval", "sending", "error"):
+            with self.subTest(status=status_name):
+                self.other_posts = [{"id": "existing-" + status_name,
+                                     "text": URL + "?utm_source=buffer"}]
+                self.posts = []
+                self.create_calls = 0
+                if self.path.exists():
+                    self.path.unlink()
+                with patch.object(bridge, "report_queue_status") as result:
+                    bridge.main()
+                self.assertEqual(self.create_calls, 0, "Unresolved post was recreated")
+                self.assertEqual(result.call_args.args[0], "hold_existing_review")
+                self.assertNotIn(URL, json.loads(self.path.read_text())["queued_urls"],
+                                 "Unresolved posts must not be marked scheduled/sent")
+
+    def test_unrelated_unresolved_post_does_not_block_new_article(self):
+        self.other_posts = [{"id": "unrelated-draft",
+                             "text": bridge.SITE + "/bai-viet/another-article/"}]
+        bridge.main()
+        self.assertEqual(self.create_calls, 1)
+
+    def test_incomplete_unresolved_history_holds_before_create(self):
+        def api(key, query, variables=None):
+            if "status: [draft, needs_approval, sending, error]" in query:
+                return {"posts": {"pageInfo": {"hasNextPage": False}}}
+            return self.api(key, query, variables)
+        with patch.object(bridge, "graphql", side_effect=api):
+            with self.assertRaisesRegex(RuntimeError, "incomplete"):
+                bridge.main()
+        self.assertEqual(self.create_calls, 0)
+        self.assertFalse(self.path.exists())
+
+    def test_unresolved_second_page_is_not_reposted(self):
+        def api(key, query, variables=None):
+            if "status: [draft, needs_approval, sending, error]" in query:
+                if 'after: "held-next"' in query:
+                    return {"posts": {"edges": [{"node": {"id": "held-101", "text": URL}}],
+                                      "pageInfo": {"hasNextPage": False, "endCursor": None}}}
+                return {"posts": {"edges": [{"node": {"id": f"held-{i}", "text": None}}
+                                           for i in range(100)],
+                                  "pageInfo": {"hasNextPage": True, "endCursor": "held-next"}}}
+            return self.api(key, query, variables)
+        with patch.object(bridge, "graphql", side_effect=api):
+            bridge.main()
+        self.assertEqual(self.create_calls, 0)
+        self.assertNotIn(URL, json.loads(self.path.read_text())["queued_urls"])
+
 
 class FeedParsingTest(unittest.TestCase):
     def test_reasons_account_for_every_feed_item(self):
