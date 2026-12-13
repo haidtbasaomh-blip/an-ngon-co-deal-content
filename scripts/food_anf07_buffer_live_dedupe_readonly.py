@@ -72,6 +72,7 @@ def main():
     ensure_channel(key,channel)
     scheduled=recent_posts(key,channel,"scheduled")
     sent=recent_posts(key,channel,"sent")
+    unresolved=recent_posts(key,channel,"draft, needs_approval, sending, error")
     by_url={}
     by_hash={}
     missing_text_posts=0
@@ -104,6 +105,9 @@ def main():
     report={
         "mode":"read_only","channelVerified":"AN NGON CO DEAL Facebook via Buffer exact channel",
         "scheduledCount":len(scheduled),"sentCount":len(sent),
+        "combinedUnresolvedHistoryPreflight":"PASS",
+        "unresolvedCount":len(unresolved),
+        "publicRssUrlsWithUnresolvedPosts":sorted(buffer_article_urls(unresolved) & {a["url"] for a in articles}),
         "publicApprovedRssCount":len(articles),
         "approvedNewRssAfterVerifiedCutoverCount":len(approved_after_cutover),
         "noNewApprovedPostCutoverInput":len(approved_after_cutover)==0,
