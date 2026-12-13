@@ -1,6 +1,7 @@
 """BF-07: offline replay tests for the production Food RSS -> Buffer bridge.
 All feed and Buffer API responses are mocked. Never performs network calls or posts.
 """
+from email.message import Message
 import datetime as dt
 import importlib.util
 import io
@@ -28,6 +29,16 @@ def fixture(pub_date="Tue, 17 Nov 2026 14:00:00 GMT"):
 <pubDate>""" + pub_date + """</pubDate>
 </item></channel></rss>""").encode("utf-8")
 
+class PageResponse(io.BytesIO):
+    def __init__(self, data, url=URL, status=200, robots=()):
+        super().__init__(data)
+        self.status, self.url = status, url
+        self.headers = Message()
+        for value in robots:
+            self.headers['X-Robots-Tag'] = value
+    def geturl(self):
+        return self.url
+
 class ReplayTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -46,6 +57,7 @@ class ReplayTest(unittest.TestCase):
             patch.object(bridge, "STATE", self.path),
             patch.dict(os.environ, {"GITHUB_ACTIONS": "false"}),
             patch.object(bridge.urllib.request, "urlopen", side_effect=self.feed_response),
+            patch.object(bridge, "open_public_article", side_effect=self.feed_response),
             patch.object(bridge, "graphql", side_effect=self.api),
             patch.dict(os.environ, {"FOOD_BUFFER_API_KEY": "OFFLINE_TEST_ONLY",
                                     "FOOD_BUFFER_CHANNEL_ID": bridge.FOOD_CHANNEL_ID,
@@ -64,10 +76,14 @@ class ReplayTest(unittest.TestCase):
             raise bridge.urllib.error.HTTPError(req.full_url, 404, "Not found", {}, None)
         canonical = URL if self.page_mode != "wrong_canonical" else URL + "other/"
         robots = "noindex,nofollow" if self.page_mode == "noindex" else "index,follow"
+        if self.page_mode == "none":
+            robots = "none"
         og = "" if self.page_mode == "missing_og" else '<meta property="og:title" content="Bai viet da duyet">'
         markup = (f'<html><head><link rel="canonical" href="{canonical}">'
                   f'<meta name="robots" content="{robots}">{og}</head><body>OK</body></html>')
-        return io.BytesIO(markup.encode("utf-8"))
+        if self.page_mode == "duplicate_canonical":
+            markup = markup.replace('<head>', '<head><link rel="canonical" href="https://example.invalid/">')
+        return PageResponse(markup.encode("utf-8"))
 
     def api(self, key, query, variables=None):
         self.assertEqual(key, "OFFLINE_TEST_ONLY")
@@ -183,7 +199,7 @@ class ReplayTest(unittest.TestCase):
         self.assertEqual(self.create_calls, 0)
 
     def test_noindex_or_wrong_canonical_or_missing_og_fails_closed(self):
-        for mode in ("noindex", "wrong_canonical", "missing_og"):
+        for mode in ("noindex", "none", "duplicate_canonical", "wrong_canonical", "missing_og"):
             with self.subTest(mode=mode):
                 self.page_mode = mode
                 with self.assertRaisesRegex(RuntimeError, "canonical/indexable OG"):
@@ -385,6 +401,68 @@ class FeedParsingTest(unittest.TestCase):
         xml = xml.replace("</channel>", fixture().decode().split("<channel>")[1].split("</channel>")[0] + "</channel>")
         found = bridge.read_feed(xml.encode(), now=dt.datetime(2026,11,24,tzinfo=dt.timezone.utc))
         self.assertEqual([a["url"] for a in found], [URL])
+
+
+class PublicArticlePreflightTest(unittest.TestCase):
+    def markup(self, robots="index,follow", canonical=None):
+        canonical = canonical if canonical is not None else f'<link rel="canonical" href="{URL}">'
+        return (f'<html><head>{canonical}<meta name="robots" content="{robots}">'
+                '<meta property="og:title" content="Food article"></head><body>OK</body></html>').encode()
+
+    def check(self, response):
+        with patch.object(bridge, "open_public_article", return_value=response), patch.object(bridge, "graphql") as api:
+            try:
+                return bridge.verify_public_article(URL)
+            finally:
+                api.assert_not_called()
+
+    def test_none_meta_rejected(self):
+        for robots in ['none', 'NONE', 'index, none', 'noindex,follow']:
+            with self.subTest(robots=robots), self.assertRaises(RuntimeError):
+                self.check(PageResponse(self.markup(robots)))
+
+    def test_all_header_instances_checked(self):
+        for robots in [('index', 'none'), ('index', 'googlebot: none'), ('index', 'noindex')]:
+            with self.subTest(robots=robots), self.assertRaises(RuntimeError):
+                self.check(PageResponse(self.markup(), robots=robots))
+
+    def test_duplicate_canonicals_rejected_in_both_orders(self):
+        good=f'<link rel="canonical" href="{URL}">'
+        wrong='<link rel="canonical" href="https://example.invalid/">'
+        for tags in [wrong+good, good+wrong, good+good, '']:
+            with self.subTest(tags=tags), self.assertRaises(RuntimeError):
+                self.check(PageResponse(self.markup(canonical=tags)))
+
+    def test_exact_200_and_final_url_required(self):
+        for status, url in [(201, URL), (204, URL), (200, URL+'different/'), (200, 'https://example.invalid/')]:
+            with self.subTest(status=status,url=url), self.assertRaises(RuntimeError):
+                self.check(PageResponse(self.markup(),url=url,status=status))
+
+    def test_oversized_response_rejected(self):
+        with self.assertRaisesRegex(RuntimeError,'read limit'):
+            self.check(PageResponse(self.markup()+b' ' * 500001))
+
+    def test_noncanonical_input_makes_no_request(self):
+        for url in [URL+'?x=1', bridge.SITE+'/bai-viet/../go/1/', 'https://example.invalid/']:
+            with patch.object(bridge,'open_public_article') as read, self.assertRaises(RuntimeError):
+                bridge.verify_public_article(url)
+            read.assert_not_called()
+
+    def test_redirect_handler_stops_before_requesting_target(self):
+        for code in (301,302,303,307,308):
+            with self.subTest(code=code), self.assertRaisesRegex(RuntimeError,'no redirect followed'):
+                bridge.RejectArticleRedirects().redirect_request(None,None,code,'',{},'https://example.invalid/')
+
+    def test_direct_article_and_image_preview_none_still_pass(self):
+        self.assertTrue(self.check(PageResponse(self.markup('index, max-image-preview:none'))))
+        self.assertTrue(self.check(PageResponse(self.markup(),robots=('max-image-preview:none',))))
+
+    def test_opener_installs_redirect_blocker(self):
+        with patch.object(bridge.urllib.request,'build_opener') as build:
+            req=bridge.urllib.request.Request(URL)
+            bridge.open_public_article(req)
+            self.assertIsInstance(build.call_args.args[0],bridge.RejectArticleRedirects)
+            build.return_value.open.assert_called_once_with(req,timeout=20)
 
 if __name__ == "__main__":
     unittest.main()

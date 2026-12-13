@@ -194,6 +194,7 @@ class PublicPageMeta(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.canonical = ""
+        self.canonical_count = 0
         self.og_title = ""
         self.noindex = False
 
@@ -202,27 +203,50 @@ class PublicPageMeta(HTMLParser):
             return
         attr = dict((str(k).lower(), str(v or "")) for k, v in attrs)
         if tag.lower() == "link" and "canonical" in attr.get("rel", "").lower().split():
+            self.canonical_count += 1
             self.canonical = attr.get("href", "").strip()
         elif tag.lower() == "meta":
             if attr.get("property", "").lower() == "og:title":
                 self.og_title = attr.get("content", "").strip()
             if attr.get("name", "").lower() in ("robots", "googlebot"):
-                self.noindex |= "noindex" in attr.get("content", "").lower()
+                self.noindex |= blocks_indexing(attr.get("content", ""))
+
+
+def blocks_indexing(value):
+    # 'none' alone means noindex,nofollow, unlike max-image-preview:none.
+    return bool(re.search(r"(?:^|[\s,;:])noindex(?=$|[\s,;])|(?:^|[,;])\s*(?:googlebot\s*:\s*)?none(?=$|[\s,;])",
+                          str(value), re.I))
+
+
+class RejectArticleRedirects(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise RuntimeError("Live Food article redirected; no redirect followed")
+
+
+def open_public_article(req, timeout=20):
+    # Do not follow a changed route into another site or an Affiliate redirect.
+    return urllib.request.build_opener(RejectArticleRedirects()).open(req, timeout=timeout)
 
 
 def verify_public_article(url):
     """Fail closed before Buffer creation unless the actual HTML is indexable and canonical."""
-    if not (url.startswith(SITE + "/bai-viet/") and url.endswith("/")):
+    if not re.fullmatch(re.escape(SITE) + r"/bai-viet/[a-z0-9-]+/", url):
         raise RuntimeError("Food URL is outside the approved public article area")
     req = urllib.request.Request(url, headers={"User-Agent": "FoodBufferBridge/1.0"})
-    with urllib.request.urlopen(req, timeout=20) as res:
+    with open_public_article(req, timeout=20) as res:
+        if res.status != 200 or res.geturl() != url:
+            raise RuntimeError("Live Food article must return direct HTTP 200 at its canonical URL")
         headers = getattr(res, "headers", None)
-        if headers and "noindex" in str(headers.get("X-Robots-Tag", "")).lower():
+        robots = headers.get_all("X-Robots-Tag", []) if headers else []
+        if any(blocks_indexing(value) for value in robots):
             raise RuntimeError("Live Food article is marked noindex in response headers")
-        page = res.read(500000).decode("utf-8", errors="replace")
+        raw = res.read(500001)
+        if len(raw) > 500000:
+            raise RuntimeError("Live Food article exceeds safe read limit")
+        page = raw.decode("utf-8", errors="replace")
     meta = PublicPageMeta()
     meta.feed(page)
-    if meta.noindex or meta.canonical != url or not meta.og_title:
+    if meta.noindex or meta.canonical_count != 1 or meta.canonical != url or not meta.og_title:
         raise RuntimeError("Live Food article lacks matching canonical/indexable OG metadata")
     return True
 
