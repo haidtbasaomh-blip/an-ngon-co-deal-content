@@ -11,12 +11,36 @@ import json
 import re
 import unicodedata
 import urllib.request
+from urllib.parse import urlsplit
 from collections import Counter
 from pathlib import Path
 
 SITE = "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/"
 SOURCE = Path("ready.json")
 OUT = Path("out")
+SITE_SOURCE_HOSTS = ("vietnam.travel", "vietnamtourism.vn", "vietnamtourism.gov.vn",
+                     "cafegiang.vn", "guide.michelin.com", "hanoi.gov.vn")
+
+
+def site_source_issues(article):
+    """Mirror the Site source-domain hold only; never fetch/approve a source.
+
+    Policy pinned to Site source 429f0758af57119f78f74524dedea6d6c6835ed2,
+    worker/github-sync.mjs safeSource. Full evidence verification stays on Site.
+    """
+    source = article.get("source")
+    if not source:
+        return ["missing_source"]
+    try:
+        url = urlsplit(source)
+        host = url.hostname or ""
+        if (url.scheme == "https" and not url.username and not url.password
+                and url.port in (None, 443)
+                and any(host == h or host.endswith("." + h) for h in SITE_SOURCE_HOSTS)):
+            return []
+    except (TypeError, ValueError):
+        pass
+    return ["source_domain_needs_review"]
 
 
 def save_json(path, value):
@@ -145,6 +169,10 @@ def main():
                      for a in articles if site_content_issues(a)]
     if content_holds:
         warnings.append(f"{len(content_holds)} approved staging stories match the Site template_unverified hold; not eligible for editor handoff")
+    source_holds = [{"id": a["id"], "reasons": site_source_issues(a)}
+                    for a in articles if site_source_issues(a)]
+    if source_holds:
+        warnings.append(f"{len(source_holds)} staging stories do not pass the Site source-domain gate; not eligible for editor handoff")
     if live_error:
         warnings.append(live_error)
 
@@ -186,7 +214,8 @@ def main():
                 and all(item[k].startswith("https://") for k in
                         ("imageUrl","imageSourcePage","imageLicenseUrl"))):
             photo_source_eligible.append(item)
-    eligible = [item for item in photo_source_eligible if not site_content_issues(item)]
+    eligible = [item for item in photo_source_eligible
+                if not site_content_issues(item) and not site_source_issues(item)]
     # Live comparison is mandatory; an unavailable inventory must not
     # release an article into the site editor queue.
     chosen = eligible[:1] if live_articles is not None else []
@@ -202,6 +231,10 @@ def main():
         "heldForSiteContentReview": len(content_holds),
         "heldTotal": len(articles) - len(eligible),
         "siteContentHolds": content_holds,
+        "siteSourceHolds": source_holds,
+        "heldForSiteSourceReview": len(source_holds),
+        "siteSourceCheckScope": "source_domain_only",
+        "siteSourcePolicyCommit": "429f0758af57119f78f74524dedea6d6c6835ed2",
         "siteContentCheckScope": "template_unverified_only",
         "completeSiteEligibilityVerified": False,
         "liveInventoryVerified": live_articles is not None,
@@ -233,6 +266,10 @@ def main():
         "missingSpecificDishPhotos": len(no_dish_photos),
         "siteContentHolds": content_holds,
         "heldForSiteContentReview": len(content_holds),
+        "siteSourceHolds": source_holds,
+        "heldForSiteSourceReview": len(source_holds),
+        "siteSourceCheckScope": "source_domain_only",
+        "siteSourcePolicyCommit": "429f0758af57119f78f74524dedea6d6c6835ed2",
         "siteContentCheckScope": "template_unverified_only",
         "completeSiteEligibilityVerified": False,
         "warnings": warnings,
