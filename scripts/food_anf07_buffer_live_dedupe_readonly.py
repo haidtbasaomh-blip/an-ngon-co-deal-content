@@ -60,6 +60,31 @@ def publication_evidence(key, channel, articles, by_url):
     return evidence
 
 
+def scheduled_evidence(key, channel, posts):
+    """Re-read queued IDs without exposing captions or claiming publication."""
+    evidence = []
+    for item in posts[:10]:  # Bounded read; never mutate queue entries.
+        post_id = item.get("id")
+        if not isinstance(post_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,100}", post_id):
+            continue
+        row = {"bufferPostId": post_id, "status": "detail_unverified",
+               "dueAt": None, "articleUrls": sorted(buffer_article_urls([item]))}
+        try:
+            query = ("query { post(input: {id: " + json.dumps(post_id) +
+                     "}) {id channelId status dueAt} }")
+            post = graphql(key, query).get("post") or {}
+            due = post.get("dueAt")
+            parsed = datetime.fromisoformat(due.replace("Z", "+00:00")) if isinstance(due, str) else None
+            if (post.get("id") == post_id and post.get("channelId") == channel
+                    and post.get("status") == "scheduled" and parsed is not None
+                    and parsed.tzinfo is not None):
+                row.update({"status": "scheduled", "dueAt": due})
+        except (RuntimeError, ValueError, TypeError):
+            row["status"] = "detail_unavailable"
+        evidence.append(row)
+    return evidence
+
+
 def normhash(text):
     t=" ".join(str(text or "").split()).casefold()
     return hashlib.sha256(t.encode("utf-8")).hexdigest()[:16]
@@ -105,6 +130,8 @@ def main():
     report={
         "mode":"read_only","channelVerified":"AN NGON CO DEAL Facebook via Buffer exact channel",
         "scheduledCount":len(scheduled),"sentCount":len(sent),
+        "scheduledEvidence":scheduled_evidence(key,channel,scheduled),
+        "scheduledDetailLimit":10,
         "combinedUnresolvedHistoryPreflight":"PASS",
         "unresolvedCount":len(unresolved),
         "publicRssUrlsWithUnresolvedPosts":sorted(buffer_article_urls(unresolved) & {a["url"] for a in articles}),
