@@ -1,0 +1,85 @@
+name: VIGLACERA public health 15m (read only)
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: viglacera-public-health-15m
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check two websites and public RSS without affiliate clicks
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures as cf
+          import datetime, json, urllib.request, urllib.error
+          import xml.etree.ElementTree as ET
+          from email.utils import parsedate_to_datetime
+          sites = {
+              "PC": "https://pc-gia-tot.pages.dev",
+              "Food": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site"
+          }
+          targets = [(name+suffix, base+suffix) for name,base in sites.items()
+                     for suffix in ("/", "/rss.xml", "/sitemap.xml", "/robots.txt")]
+          targets.append(("PC Lazada status", sites["PC"]+"/api/public/lazada-status"))
+          def check(item):
+              name,url=item
+              result={"name":name,"url":url}
+              try:
+                  req=urllib.request.Request(url,headers={"User-Agent":"ViglaceraHealth/1.0"})
+                  with urllib.request.urlopen(req,timeout=18) as resp:
+                      result["http"]=resp.status
+                      data=resp.read(2000001)
+                  if len(data)>2000000:
+                      raise ValueError("response too large")
+                  if url.endswith("/rss.xml"):
+                      entries=ET.fromstring(data).findall("./channel/item")
+                      dates=[]
+                      for entry in entries:
+                          try:
+                              d=parsedate_to_datetime(entry.findtext("pubDate") or "")
+                              if d.tzinfo is not None: dates.append(d)
+                          except (ValueError,TypeError,OverflowError,AttributeError): pass
+                      result.update(items=len(entries),missing_or_invalid_dates=len(entries)-len(dates),
+                                    latest_pubdate=max(dates).isoformat() if dates else None)
+                  elif url.endswith("/sitemap.xml"):
+                      root=ET.fromstring(data)
+                      result["xml_root"]=root.tag.rsplit("}",1)[-1]
+                  elif name=="PC Lazada status":
+                      obj=json.loads(data)
+                      if isinstance(obj,dict):
+                          result["source_status"]={k:obj[k] for k in ("status","syncStatus","last_success","last_attempt_at","consecutive_errors") if k in obj and isinstance(obj[k],(str,int,float,bool,type(None)))}
+                  result["check"]="reachable"
+              except urllib.error.HTTPError as e:
+                  result.update(check="http_error",http=e.code)
+              except Exception as e:
+                  result.update(check="unverified",reason=type(e).__name__)
+              return result
+          with cf.ThreadPoolExecutor(max_workers=5) as pool:
+              results=list(pool.map(check,targets))
+          report={"checked_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                  "public_checks":results,
+                  "social_channels":{"PC Facebook":"requires existing Metricool verification","Food Facebook":"requires existing Buffer receipts","TikTok":"requires existing Buffer receipts"},
+                  "affiliate_clicks":0,"publisher_writes":0,"note":"Public health only; social publication and commission eligibility not verified by this job."}
+          print(json.dumps(report,ensure_ascii=False,indent=2))
+          with open("viglacera-health.json","w") as f: json.dump(report,f,ensure_ascii=False,indent=2)
+          if any(r["check"]!="reachable" for r in results):
+              raise SystemExit(1)
+          PY
+      - name: Preserve health report in job summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -f viglacera-health.json ]; then
+            echo '### Public health (no publishing or affiliate clicks)' >> "$GITHUB_STEP_SUMMARY"
+            echo '\`\`\`json' | tr -d '\\' >> "$GITHUB_STEP_SUMMARY"
+            cat viglacera-health.json >> "$GITHUB_STEP_SUMMARY"
+            echo '' >> "$GITHUB_STEP_SUMMARY"
+            echo '\`\`\`' | tr -d '\\' >> "$GITHUB_STEP_SUMMARY"
+          fi
