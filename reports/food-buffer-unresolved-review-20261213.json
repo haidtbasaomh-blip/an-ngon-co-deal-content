@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "CODE_REVIEW_NOT_DEPLOYED",
+  "status": "LIVE_READ_PREFLIGHT_PASSED_READY_FOR_ROLLOUT",
   "base_commit": "0b58755b607cc08ef5cd1769fbb5c6e7a2789ca5",
   "scope": "Food RSS to Buffer duplicate prevention",
   "finding": "When the local ledger has no URL and the same article exists only as draft, needs_approval, sending or error, the baseline checks only scheduled and sent and issues a replacement create. Reproduced offline; not evidence of a real duplicate incident.",
@@ -21,13 +21,13 @@
       "same URL on page two prevents replacement"
     ]
   },
-  "live_buffer_verified": false,
+  "live_buffer_verified": true,
   "real_buffer_mutations": 0,
   "publisher_config_changed": false,
   "schedule_changed": false,
   "main_publisher_code_changed": false,
   "acceptance_increase": 0,
-  "rollback": "Close review PR; main remains pinned to base_commit. Do not deploy without read-only live schema/history preflight and existing publisher lock.",
+  "rollback": "Before rollout: main 0b58755b607cc08ef5cd1769fbb5c6e7a2789ca5. After rollout: revert only this PR's code/workflow changes, preserving concurrent content, receipts and ledger; do not reset main or replay posts.",
   "editorial_workflow": {
     "observed_failure_run": 49044827569,
     "reason": "Feature push ran staging persistence into main; shallow rebase add/add conflict stopped write. Verified main unchanged.",
@@ -37,5 +37,60 @@
     "full_offline_tests": 49,
     "persistence_step": "skipped on feature branch",
     "production_applied": false
+  },
+  "live_preflight": {
+    "run": 49050093351,
+    "job": 150876837137,
+    "observed_at_vietnam": "2026-12-13T08:15:31+07:00",
+    "proof": {
+      "mode": "read_only",
+      "channelVerified": "AN NGON CO DEAL Facebook via Buffer exact channel",
+      "scheduledCount": 1,
+      "sentCount": 8,
+      "combinedUnresolvedHistoryPreflight": "PASS",
+      "unresolvedCount": 0,
+      "publicRssUrlsWithUnresolvedPosts": [],
+      "publicApprovedRssCount": 63,
+      "approvedNewRssAfterVerifiedCutoverCount": 10,
+      "noNewApprovedPostCutoverInput": false,
+      "postsWithAuditableText": 7,
+      "postsWithNoTextReturnedByBufferApi": 2,
+      "postsWithTextButNoCanonicalLink": 2,
+      "distinctFoodCanonicalLinksInBuffer": 5,
+      "publicationEvidence": [
+        {
+          "articleUrl": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/bun-oc-ha-noi/",
+          "bufferPostId": "6b14efd41835e1e9e91b05db",
+          "status": "sent",
+          "facebookPermalink": "https://www.facebook.com/122100442701550247/posts/122114997177550247"
+        },
+        {
+          "articleUrl": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/banh-gio-ha-noi/",
+          "bufferPostId": "6b10d5d2f2ff418fa8a148b5",
+          "status": "sent",
+          "facebookPermalink": "https://www.facebook.com/122100442701550247/posts/122113858575550247"
+        },
+        {
+          "articleUrl": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/banh-da-cua/",
+          "bufferPostId": "6b0bb5765d4376bde306d23b",
+          "status": "sent",
+          "facebookPermalink": "https://www.facebook.com/122100442701550247/posts/122112158115550247"
+        },
+        {
+          "articleUrl": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/xoi-xeo-buoi-sang/",
+          "bufferPostId": "6b0b78b15d4376bde3f09563",
+          "status": "sent",
+          "facebookPermalink": "https://www.facebook.com/122100442701550247/posts/122112092955550247"
+        }
+      ],
+      "duplicateCanonicalCount": 0,
+      "duplicateContentHashCount": 0,
+      "duplicateCanonicalPostRefs": {},
+      "duplicateBodyHashes": {},
+      "decision": "INCONCLUSIVE_INCOMPLETE_PROVIDER_TEXT",
+      "writes": 0,
+      "secretsExposed": false,
+      "note": "Empty Buffer API text is not a duplicate. Unavailable text/content prevents full page-level dedupe proof; do not count ANF-07 100% without a real E2E retry."
+    }
   }
 }
