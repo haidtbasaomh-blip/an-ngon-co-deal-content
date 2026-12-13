@@ -80,6 +80,12 @@ class DailyReceiptsTest(unittest.TestCase):
         r=self.run_read({},sent=[{"id":"p1"}])
         self.assertFalse(r["scopeComplete"])
 
+    def test_naive_audit_clock_is_rejected_before_provider_read(self):
+        with patch.object(audit, "graphql") as read, self.assertRaises(ValueError):
+            audit.daily_receipt_summary("OFFLINE", audit.FOOD_CHANNEL_ID, [], [], [],
+                now=datetime(2026, 12, 13, 5, 20))
+        read.assert_not_called()
+
     def test_duplicate_or_invalid_id_makes_no_query(self):
         for posts in [[{"id":"p1"},{"id":"p1"}],[{"id":'bad"} mutation'}]]:
             with patch.object(audit,"graphql") as read:
