@@ -27,5 +27,15 @@
   "schedule_changed": false,
   "main_publisher_code_changed": false,
   "acceptance_increase": 0,
-  "rollback": "Close review PR; main remains pinned to base_commit. Do not deploy without read-only live schema/history preflight and existing publisher lock."
+  "rollback": "Close review PR; main remains pinned to base_commit. Do not deploy without read-only live schema/history preflight and existing publisher lock.",
+  "editorial_workflow": {
+    "observed_failure_run": 49044827569,
+    "reason": "Feature push ran staging persistence into main; shallow rebase add/add conflict stopped write. Verified main unchanged.",
+    "candidate_fix": "Only run staging persistence at refs/heads/main; second shell guard. Existing triggers and cron unchanged.",
+    "passed_run": 49044934082,
+    "passed_job": 150859907442,
+    "full_offline_tests": 49,
+    "persistence_step": "skipped on feature branch",
+    "production_applied": false
+  }
 }
