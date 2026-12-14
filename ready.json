@@ -848,16 +848,30 @@
       "editorialNote": "Bài biên soạn riêng, hướng dẫn chọn món; không xác nhận quán, giá hay ưu đãi cụ thể.",
       "sourceStatus": "topic_matched",
       "sourceChecked": true,
-      "imageUrl": "https://raw.githubusercontent.com/haidtbasaomh-blip/an-ngon-co-deal-content/main/assets/illustrations/mien-luon.svg",
-      "imageType": "original_editorial_illustration",
-      "imageAlt": "Bìa minh họa biên tập cho bài Miến lươn: phân biệt phiên bản trộn và phiên bản nước; không phải ảnh chụp món ăn",
-      "imageRights": "Ảnh minh họa SVG do bộ mã dự án tạo, không sao chép ảnh của quán",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Mien_luon_Hang_Dieu.JPG",
+      "imageType": "licensed_dish_photo",
+      "imageAlt": "Bát miến lươn nước với lươn và rau thơm; ảnh tư liệu Hàng Điếu năm 2007, minh họa một biến thể món",
+      "imageRights": "Mien luon Hang Dieu.JPG — Rungbachduong, CC BY-SA 3.0. Giữ JPEG nguyên bản, hiển thị tên ảnh, tác giả, nguồn và giấy phép; không xác nhận quán/giá/khẩu phần hiện tại.",
       "sourceReview": {
         "verified": true,
         "url": "https://beta-v2.vietnam.travel/vi/things-to-do/ha-noi-food-guide-best-street-food-dishes-sample",
         "checkedAt": "2026-11-16",
         "evidence": "Vietnam Tourism - Cẩm nang Ẩm thực Hà Nội mô tả miến xào lươn và miến trộn lươn với các thành phần ăn kèm.",
         "scope": "Chỉ đối chiếu biến thể miến lươn phổ biến, không xác minh nhà hàng, giá bán, hình ảnh hoặc công thức duy nhất."
+      },
+      "imageCredit": "Rungbachduong / Wikimedia Commons / CC BY-SA 3.0 — Mien luon Hang Dieu.JPG (2007), ảnh minh họa",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Mien_luon_Hang_Dieu.JPG",
+      "imageReview": {
+        "checkedAt": "2026-12-14",
+        "visualDishIdentityVerified": true,
+        "commercialReuseLicenseVerified": true,
+        "originalImageUnmodified": true,
+        "requiresVisibleAttribution": true,
+        "originalSha256": "deaa86c22cfc0e3ea4f2ea4419d263a7309bead1ccf27a17457ed0f21eca4a36",
+        "originalBytes": 787018,
+        "reviewEvidence": "Đã xem JPEG gốc, xác minh SHA-256, Rungbachduong/Commons và CC BY-SA 3.0. Ảnh tư liệu2007 chỉ minh họa một biến thể miến lươn.",
+        "scope": "Không xác nhận quán, giá, ưu đãi, hiện trạng kinh doanh hoặc mọi biến thể trong bài."
       }
     },
     {
