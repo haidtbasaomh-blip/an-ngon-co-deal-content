@@ -1,0 +1,256 @@
+diff --git a/scripts/build-worker.mjs b/scripts/build-worker.mjs
+index d1921b9..e2c7e25 100644
+--- a/scripts/build-worker.mjs
++++ b/scripts/build-worker.mjs
+@@ -1,3 +1,31 @@
+-import fs from 'node:fs';import path from 'node:path';
+-const root=path.resolve('web'),assets={};const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8','.json':'application/json; charset=utf-8'};
+-function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())walk(p);else assets['/'+path.relative(root,p).split(path.sep).join('/') ]={data:fs.readFileSync(p).toString('base64'),type:mime[path.extname(p)]||'application/octet-stream'}}}walk(root);const source=fs.readFileSync('worker/server.mjs','utf8').replace('/* GITHUB_SYNC */',fs.readFileSync('worker/github-sync.mjs','utf8').replace(/export /g,'')).replace('/* ASSETS */','const ASSETS='+JSON.stringify(assets)+';');fs.writeFileSync('worker/index.js',source);console.log('Bundled '+Object.keys(assets).length+' web assets');
++import fs from 'node:fs';
++import path from 'node:path';
++import {createHash} from 'node:crypto';
++const imageSizes=JSON.parse(fs.readFileSync('web/article-image-sizes.json','utf8'));
++const clientSizes={};
++for(const [url,entry] of Object.entries(imageSizes)){
++ if(!/^\/assets\/[a-zA-Z0-9/_-]+\.(?:jpg|png|webp)$/.test(url)||![entry.width,entry.height].every(n=>Number.isInteger(n)&&n>0&&n<=20000))throw Error('Invalid measured image dimensions');
++ const bytes=fs.readFileSync('web'+url);
++ if(createHash('sha256').update(bytes).digest('hex')!==entry.sha256)throw Error('Image changed: remeasure dimensions before building');
++ clientSizes[url]={width:entry.width,height:entry.height};
++}
++const root=path.resolve('web'),assets={};
++const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8','.json':'application/json; charset=utf-8'};
++function walk(dir){
++ for(const e of fs.readdirSync(dir,{withFileTypes:true})){
++  const p=path.join(dir,e.name);if(e.isDirectory()){walk(p);continue}
++  const url='/'+path.relative(root,p).split(path.sep).join('/');let bytes=fs.readFileSync(p);
++  if(url==='/app.js'){
++   const marker='/* BUILD_IMAGE_SIZES */ {}';const code=bytes.toString('utf8');
++   if(code.split(marker).length!==2)throw Error('Expected one client image dimensions build marker');
++   bytes=Buffer.from(code.replace(marker,JSON.stringify(clientSizes)));
++  }
++  assets[url]={data:bytes.toString('base64'),type:mime[path.extname(p)]||'application/octet-stream',...(clientSizes[url]||{})};
++ }
++}
++walk(root);
++for(const url of Object.keys(imageSizes))if(!assets[url])throw Error('Measured image missing from bundle');
++const source=fs.readFileSync('worker/server.mjs','utf8')
++ .replace('/* GITHUB_SYNC */',fs.readFileSync('worker/github-sync.mjs','utf8').replace(/export /g,''))
++ .replace('/* ASSETS */','const ASSETS='+JSON.stringify(assets)+';');
++fs.writeFileSync('worker/index.js',source);console.log('Bundled '+Object.keys(assets).length+' web assets');
+diff --git a/tests/article-image-layout.mjs b/tests/article-image-layout.mjs
+new file mode 100644
+index 0000000..88d4aa7
+--- /dev/null
++++ b/tests/article-image-layout.mjs
+@@ -0,0 +1,45 @@
++import fs from 'node:fs';
++import vm from 'node:vm';
++import assert from 'node:assert/strict';
++import {createHash} from 'node:crypto';
++const {default:worker}=await import('data:text/javascript;base64,'+fs.readFileSync('dist/server/index.js').toString('base64'));
++const origin='https://an-ngon-co-deal.bvthn-1903.chatgpt.site';
++const sizes=JSON.parse(fs.readFileSync('web/article-image-sizes.json'));
++for(const [url,size] of Object.entries(sizes))assert.equal(createHash('sha256').update(fs.readFileSync('web'+url)).digest('hex'),size.sha256);
++let writes=0;
++const fixture=JSON.parse(fs.readFileSync('tests/fixtures/mien-luon-approved-candidate.json'));
++let article={...fixture,approved:true,status:'Đã biên tập',editorialStatus:'approved',publicationStatus:'published',publishedAt:'2026-12-14T00:27:23.075Z',licensedPhoto:{url:fixture.imageUrl,alt:fixture.imageAlt,credit:fixture.imageCredit,sourcePage:fixture.imageSourcePage,licenseUrl:fixture.imageLicenseUrl,sha256:fixture.imageReview.originalSha256,mime:'image/jpeg',width:1,height:1}};
++const env={BUCKET:{async get(k){return k==='editorial/articles.json'?{json:async()=>({articles:[article]})}:null},async put(){writes++;throw Error('Layout QA must never write storage')}}};
++const get=path=>worker.fetch(new Request(origin+path),env);
++const html=await(await get('/bai-viet/mien-luon/')).text();
++const lead=html.match(/<article class="article-text">(?:<figure>)?(<img[^>]*>)/)[1];
++assert(lead.includes('width="2592" height="1944"'));
++assert(lead.includes('loading="eager" fetchpriority="high"'));
++assert(lead.includes(fixture.imageAlt));assert(html.includes(fixture.imageCredit));assert(html.includes(fixture.imageLicenseUrl));
++let row=(await(await get('/api/editorial')).json()).articles.find(a=>a.id==='mien-luon');
++assert.deepEqual(row.imageDimensions,{width:2592,height:1944});assert.equal(row.licensedPhoto.width,2592);assert.equal(row.licensedPhoto.height,1944);
++// Unreviewed/external image metadata must not supply fabricated intrinsic sizes.
++article.licensedPhoto.sha256='0'.repeat(64);
++row=(await(await get('/api/editorial')).json()).articles.find(a=>a.id==='mien-luon');
++assert.deepEqual(row.imageDimensions,{});assert.equal(row.licensedPhoto.width,null);assert.equal(row.licensedPhoto.height,null);
++const externalLead=(await(await get('/bai-viet/mien-luon/')).text()).match(/<article class="article-text">(?:<figure>)?(<img[^>]*>)/)[1];
++assert(!externalLead.includes(' width='));assert(!externalLead.includes(' height='));
++const illustration=(await(await get('/bai-viet/pho-ha-noi/')).text()).match(/<article class="article-text">(<img[^>]*>)/)[1];
++assert(/ width="\d+" height="\d+"/.test(illustration));
++// Exercise the actual client renderer after hydration, including original alt/rights.
++const app=await(await get('/app.js')).text();
++const snippet=app.slice(app.indexOf('const ARTICLE_IMAGE_SIZES'),app.indexOf('function article(id)'));
++const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
++const context=vm.createContext({URL,location:{origin},esc:escape,ext:(url,label)=>`<a href="${escape(url)}">${label}</a>`});
++vm.runInContext(snippet,context);
++const photo={...article.licensedPhoto,displayUrl:origin+'/assets/verified-food/mien-luon.jpg',width:2592,height:1944};
++context.photo=photo;
++const client=vm.runInContext('licensedArticleImage(photo)',context);
++assert(client.includes('width="2592" height="1944"'));assert(client.includes('loading="eager" fetchpriority="high"'));assert(client.includes(fixture.imageCredit));assert(client.includes(fixture.imageLicenseUrl));
++for(const value of [undefined,'https://example.com/assets/verified-food/mien-luon.jpg','/assets/unknown.jpg','javascript:alert(1)','https://evil.example/assets/pho.webp','']){
++ context.value=value;assert.equal(vm.runInContext('articleImageSizeAttributes(value)',context),'');
++}
++context.photo={...photo,width:undefined,height:undefined};assert(vm.runInContext('licensedArticleImage(photo)',context).includes('width="2592" height="1944"'));
++const art=app.slice(app.indexOf('function art(a)'),app.indexOf('function card(a)'));assert(art.includes('loading="lazy"'));assert(!art.includes('fetchpriority="high"'));assert(!art.includes('loading="eager"'));
++assert.equal(writes,0);
++console.log('PASS: 20 original image hashes; SSR and hydrated licensed image sizes/priority/rights; measured illustration; unverified external dimensions omitted; six unknown/external URL cases, cached article without dimensions, list cards remain lazy; zero storage writes');
+diff --git a/web/app.js b/web/app.js
+index 6831aae..42e3540 100644
+--- a/web/app.js
++++ b/web/app.js
+@@ -54,6 +54,10 @@ function venueCard(v){return `<article class="card"><div class="card-body"><span
+ function explore(mode,selected){let list=publishedArticles();let title='Khám phá món ngon';if(mode==='villages'){list=list.filter(a=>['Làng nghề','Gia đình giữ nghề'].includes(a.category));title='Làng & người giữ nghề'}if(mode==='region'){if(lastRoute!==location.hash)region=selected;title=selected+' · Mỗi nơi một hương vị'}if(mode==='saved'){list=list.filter(a=>db.saved.includes(a.id));title='Bộ sưu tập của bạn'}if(selected&&mode==='explore'&&lastRoute!==location.hash)filter=selected;
+ let out=list.filter(a=>(filter==='Tất cả'||a.category===filter)&&(region==='Tất cả'||a.region===region)&&fold(a.title+' '+a.area+' '+a.intro).includes(fold(q)));
+ return `<div class="wrap"><div class="page-title"><span class="eyebrow">Những hành trình vị giác</span><h1>${esc(title)}</h1><p>Từ món ăn đến vùng đất, từ chuyện làng đến căn bếp gia đình.</p></div><form class="search-box" id="filter-form"><input id="filter-q" aria-label="Từ khóa" placeholder="Tìm món, địa phương, làng nghề…" value="${esc(q)}"><select id="filter-region" aria-label="Vùng miền">${['Tất cả','Miền Bắc','Miền Trung','Miền Nam'].map(x=>`<option ${x===region?'selected':''}>${x}</option>`).join('')}</select><button class="btn">Tìm kiếm</button></form><div class="pills">${categories.map(x=>`<button class="pill ${x===filter?'active':''}" data-filter="${x}">${x}</button>`).join('')}</div><p class="tiny">${out.length} bài viết · Nguồn tham khảo hiển thị trong từng bài</p><div class="grid">${out.slice((page-1)*12,page*12).map(card).join('')}</div>${out.length>12?`<div class="toolbar" style="justify-content:center"><button class="btn outline" data-page="${page-1}" ${page===1?'disabled':''}>← Trước</button><span class="tiny">Trang ${page} / ${Math.ceil(out.length/12)}</span><button class="btn outline" data-page="${page+1}" ${page>=Math.ceil(out.length/12)?'disabled':''}>Sau →</button></div>`:''}${!out.length?'<div class="empty"><h3>Chưa có bài viết phù hợp</h3><p>Xem thêm địa điểm bên dưới hoặc đổi từ khóa. Chúng tôi không đưa món sai để lấp đầy kết quả.</p><button class="btn" id="clear-filters">Bỏ bộ lọc</button></div>':''}<section>${head('Địa điểm có nguồn','Hồ sơ quán ăn & cà phê','Thông tin chưa kiểm tra được sẽ được ghi rõ.')}<div class="grid">${db.venues.filter(v=>matchesVenueSearch(v,q)&&(region==='Tất cả'||v.region===region)).map(venueCard).join('')}</div></section></div>`}
++const ARTICLE_IMAGE_SIZES = /* BUILD_IMAGE_SIZES */ {};
++function articleImageSizeAttributes(url){
++ try{const image=new URL(url,location.origin),size=image.origin===location.origin?ARTICLE_IMAGE_SIZES[image.pathname]:null;return size&&[size.width,size.height].every(n=>Number.isInteger(n)&&n>0&&n<=20000)?` width="${size.width}" height="${size.height}"`:''}catch{return ''}
++}
+ function licensedArticleImage(photo){
+  if(!photo)return '';
+  try{
+@@ -62,10 +66,10 @@ function licensedArticleImage(photo){
+   const display=new URL(photo.displayUrl||photo.url);
+   const localOriginal=display.pathname==='/assets/xoi-xeo-buoi-sang.jpg'||/^\/assets\/verified-food\/[a-z0-9-]+\.jpg$/.test(display.pathname);
+   if(display.origin!==url.origin&&(display.origin!==location.origin||!localOriginal))return '';
+-  return `<img src="${esc(display.href)}" alt="${esc(photo.alt)}"><p class="tiny">${esc(photo.credit)} · ${ext(source.href,'Nguồn ảnh')} · ${ext(license.href,'Giấy phép')}</p>`;
++  return `<img src="${esc(display.href)}"${articleImageSizeAttributes(display.href)} loading="eager" fetchpriority="high" alt="${esc(photo.alt)}"><p class="tiny">${esc(photo.credit)} · ${ext(source.href,'Nguồn ảnh')} · ${ext(license.href,'Giấy phép')}</p>`;
+  }catch{return ''}
+ }
+-function article(id){const a=publishedArticles().find(a=>a.id===id);if(!a)return editorialReady?missing():'<div class="wrap"><section class="empty">Đang tải bài viết…</section></div>';return `<div class="wrap"><div class="page-title"><a class="textlink" href="/#/explore">← Quay lại khám phá</a><h1>${esc(a.title)}</h1><p>${esc(a.intro)}</p></div><div class="article-layout"><article class="article-text">${licensedArticleImage(a.licensedPhoto)||(a.image?`<img src="/assets/${esc(a.image)}.webp" alt="Ảnh món ăn minh họa"><p class="tiny">Ảnh minh họa chủ đề, không xác nhận ảnh của từng quán.</p>`:'')}<span class="tag">${esc(a.category)} · ${esc(a.region)}</span>${String(a.body||'').split('\n').filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}<h2>Trước khi trải nghiệm</h2><p>Đối chiếu địa chỉ, chi nhánh và thực đơn. Giá, giờ mở cửa, hình thức thanh toán và khả năng đón khách có thể thay đổi; hãy xác nhận trực tiếp trước khi đi.</p><div class="notice">Nội dung biên soạn từ nguồn tham khảo, chưa phải trải nghiệm thực địa của ban biên tập. Không có đánh giá sao hoặc tài trợ được suy đoán.</div><p class="tiny">Tham khảo: ${ext(a.source,'Đọc nguồn gốc thông tin')} · Biên tập ${esc(a.checked||a.updatedAt?.slice(0,10)||'2026-11-14')}</p>${a.affiliateLinks?.length?'<section><h2>Sản phẩm phù hợp trên Lazada</h2><p>Liên kết Affiliate: website có thể nhận hoa hồng từ đơn hợp lệ.</p>'+a.affiliateLinks.map(p=>'<p><a target="_blank" rel="sponsored nofollow noopener noreferrer" href="'+esc(p.url)+'">'+esc(p.name)+' →</a></p>').join('')+'</section>':''}</article><aside class="sidebar"><span class="eyebrow">Lưu cho lần hẹn tới</span><h2>${esc(a.area)}</h2><p>Chọn một món, tìm hiểu câu chuyện rồi xác nhận điểm đến.</p><button class="btn" data-save="${esc(a.id)}">${db.saved.includes(a.id)?'♥ Đã lưu':'♡ Lưu bài viết'}</button><p class="tiny">Bộ sưu tập lưu trên trình duyệt của bạn.</p><hr style="border:0;border-top:1px solid #d9dece"><h3>Có thể bạn quan tâm</h3>${publishedArticles().filter(x=>x.id!==id&&x.region===a.region).slice(0,3).map(x=>`<p><a class="textlink" href="/bai-viet/${esc(x.id)}/">${esc(x.title)} →</a></p>`).join('')}</aside></div></div>`}
++function article(id){const a=publishedArticles().find(a=>a.id===id);if(!a)return editorialReady?missing():'<div class="wrap"><section class="empty">Đang tải bài viết…</section></div>';return `<div class="wrap"><div class="page-title"><a class="textlink" href="/#/explore">← Quay lại khám phá</a><h1>${esc(a.title)}</h1><p>${esc(a.intro)}</p></div><div class="article-layout"><article class="article-text">${licensedArticleImage(a.licensedPhoto)||(a.image?`<img src="/assets/${esc(a.image)}.webp"${articleImageSizeAttributes('/assets/'+a.image+'.webp')} loading="eager" fetchpriority="high" alt="Ảnh món ăn minh họa"><p class="tiny">Ảnh minh họa chủ đề, không xác nhận ảnh của từng quán.</p>`:'')}<span class="tag">${esc(a.category)} · ${esc(a.region)}</span>${String(a.body||'').split('\n').filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}<h2>Trước khi trải nghiệm</h2><p>Đối chiếu địa chỉ, chi nhánh và thực đơn. Giá, giờ mở cửa, hình thức thanh toán và khả năng đón khách có thể thay đổi; hãy xác nhận trực tiếp trước khi đi.</p><div class="notice">Nội dung biên soạn từ nguồn tham khảo, chưa phải trải nghiệm thực địa của ban biên tập. Không có đánh giá sao hoặc tài trợ được suy đoán.</div><p class="tiny">Tham khảo: ${ext(a.source,'Đọc nguồn gốc thông tin')} · Biên tập ${esc(a.checked||a.updatedAt?.slice(0,10)||'2026-11-14')}</p>${a.affiliateLinks?.length?'<section><h2>Sản phẩm phù hợp trên Lazada</h2><p>Liên kết Affiliate: website có thể nhận hoa hồng từ đơn hợp lệ.</p>'+a.affiliateLinks.map(p=>'<p><a target="_blank" rel="sponsored nofollow noopener noreferrer" href="'+esc(p.url)+'">'+esc(p.name)+' →</a></p>').join('')+'</section>':''}</article><aside class="sidebar"><span class="eyebrow">Lưu cho lần hẹn tới</span><h2>${esc(a.area)}</h2><p>Chọn một món, tìm hiểu câu chuyện rồi xác nhận điểm đến.</p><button class="btn" data-save="${esc(a.id)}">${db.saved.includes(a.id)?'♥ Đã lưu':'♡ Lưu bài viết'}</button><p class="tiny">Bộ sưu tập lưu trên trình duyệt của bạn.</p><hr style="border:0;border-top:1px solid #d9dece"><h3>Có thể bạn quan tâm</h3>${publishedArticles().filter(x=>x.id!==id&&x.region===a.region).slice(0,3).map(x=>`<p><a class="textlink" href="/bai-viet/${esc(x.id)}/">${esc(x.title)} →</a></p>`).join('')}</aside></div></div>`}
+ const fact=(label,value)=>`<div class="fact"><b>${esc(label)}</b><span>${esc(value||'Chưa xác minh · cần liên hệ xác nhận')}</span></div>`;
+ function venue(id){let v=db.venues.find(v=>v.id===id);if(!v)return missing();const dest=encodeURIComponent(v.name+' '+v.address),phone=String(v.phone||'').replace(/[^+\d]/g,'');return `<div class="wrap"><div class="page-title"><a class="textlink" href="/#/explore">← Khám phá địa điểm</a><h1>${esc(v.name)}</h1><p>⌖ ${esc(v.address)}</p>${badge(v.verified)} <span class="tiny">Đối chiếu nguồn: ${esc(v.checked||'Chưa có ngày')} · Chưa khảo sát thực địa</span></div><div class="article-layout"><article class="article-text"><h2>Món & câu chuyện</h2><p>${esc(v.menu||'Chưa có thông tin thực đơn')}</p><p>${esc(v.family||'Chưa xác minh thông tin gia đình hoặc lịch sử truyền nghề.')}</p><div class="facts">${fact('Giá / thực đơn',v.price)}${fact('Giờ mở cửa',v.hours)}${fact('Giờ nhận khách cuối',v.lastOrder)}${fact('Ngày nghỉ / lễ Tết',v.closed)}${fact('Phương thức thanh toán',v.payment)}${fact('Đặt bàn / hủy bàn',v.booking)}${fact('Phụ thu / VAT / phí dịch vụ',v.fees)}${fact('Giao món / mang về',v.delivery)}</div><h2>Đường đi & phương tiện</h2><p>${esc(v.transport||'Mở bản đồ để chọn phương tiện phù hợp. Chưa xác minh điều kiện lối vào và tuyến đường thực tế.')}</p><div class="toolbar">${[['driving','Ô tô'],['walking','Đi bộ'],['transit','Công cộng']].map(([m,t])=>`<a class="btn outline" href="https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=${m}" target="_blank" rel="noopener noreferrer">${t} ↗</a>`).join('')}</div><p class="tiny">Xe máy: chọn chế độ xe máy trong ứng dụng bản đồ nếu được hỗ trợ. Chưa ước tính khoảng cách khi chưa có điểm xuất phát. Tuyến đường do bản đồ bên ngoài đề xuất.</p><div class="facts">${fact('Chỗ đỗ xe / phí',v.parking)}${fact('Ô tô',v.carParking)}${fact('Xe máy',v.bikeParking)}${fact('Mặt tiền / lối vào',v.frontage)}${fact('Khung cảnh / trong ngoài',v.ambience)}${fact('Màu sắc / phong cách',v.colours)}${fact('Độ yên tĩnh / âm nhạc',v.noise)}${fact('Ảnh thực tế / nguồn',v.photos)}${fact('Ổ cắm / chỗ làm việc',v.outlets)}${fact('Khu hút thuốc',v.smoking)}${fact('Xe buýt / metro / điểm dừng',v.bus)}${fact('Lối vào / xe lăn / cầu thang',v.accessibility)}${fact('Sức chứa / phòng riêng',v.seats)}${fact('Tiện ích / trẻ em / Wi-Fi',v.amenities)}${fact('Thành phần / yêu cầu ăn uống',v.diet)}</div><h2>Thông tin cơ sở</h2><div class="facts">${fact('Chủ / người đại diện',v.owner)}${fact('Mã số thuế',v.tax)}${fact('Tài khoản ngân hàng',v.bank||'Không công khai · thanh toán trực tiếp tại cơ sở hoặc nền tảng đối tác')}${fact('Số điện thoại',v.phone)}</div><div class="notice">${esc(v.note||'Thông tin đang hoàn thiện.')} Chưa có link Affiliate được xác minh cho địa điểm này.</div><p>${ext(v.source,'Nguồn tham khảo của hồ sơ')}</p>${a.affiliateLinks?.length?'<section><h2>Sản phẩm phù hợp trên Lazada</h2><p>Liên kết Affiliate: website có thể nhận hoa hồng từ đơn hợp lệ.</p>'+a.affiliateLinks.map(p=>'<p><a target="_blank" rel="sponsored nofollow noopener noreferrer" href="'+esc(p.url)+'">'+esc(p.name)+' →</a></p>').join('')+'</section>':''}</article><aside class="sidebar"><span class="eyebrow">Liên hệ trước khi đến</span><h2>${esc(v.name)}</h2><p>${esc(v.address)}</p>${phone?`<a class="btn" href="tel:${esc(phone)}">Gọi ${esc(v.phone)}</a>`:'<p>Chưa có điện thoại được xác minh.</p>'}<p class="tiny">Số công khai từ nguồn; chưa gọi xác nhận.</p><a class="btn outline" href="https://www.google.com/maps/search/?api=1&query=${dest}" target="_blank" rel="noopener noreferrer">Mở bản đồ ↗</a><p>Giờ, giá và thanh toán: cần liên hệ cơ sở. Không hiển thị “đang mở cửa” khi thiếu lịch đã xác minh.</p><a class="textlink" href="mailto:haidt.basao.mh@gmail.com?subject=Gop%20y%20thong%20tin%20quan">Gửi góp ý cho ban biên tập →</a></aside></div></div>`}
+ function isLazada(u){try{let x=new URL(u);return x.protocol==='https:'&&!x.username&&!x.password&&!x.port&&['lazada.vn','www.lazada.vn','s.lazada.vn','c.lazada.vn'].includes(x.hostname)}catch{return false}}
+diff --git a/web/article-image-sizes.json b/web/article-image-sizes.json
+new file mode 100644
+index 0000000..ce80645
+--- /dev/null
++++ b/web/article-image-sizes.json
+@@ -0,0 +1,102 @@
++{
++  "/assets/brand-cover.webp": {
++    "width": 1600,
++    "height": 640,
++    "sha256": "5648ee7be090ca1554085765c0f14f11bc13916994765608ed98f732b109d10e"
++  },
++  "/assets/brand-logo.webp": {
++    "width": 512,
++    "height": 512,
++    "sha256": "8ea2b4de371253a1bc60cd73348858f4b5cf16c89e8447f0e14ff9bc4f2cc38f"
++  },
++  "/assets/bun-rieu-ha-noi.webp": {
++    "width": 1200,
++    "height": 630,
++    "sha256": "319b6a7138ad31b75e72ffe4a7d1f8d4d5cae7cdef97099159a810fe37c1a4d8"
++  },
++  "/assets/hero.webp": {
++    "width": 1260,
++    "height": 681,
++    "sha256": "88b7a78eac98a7833d49e7565fd813cf93a0973886e26116f82524d821f55146"
++  },
++  "/assets/pho.webp": {
++    "width": 786,
++    "height": 590,
++    "sha256": "ee7dd7e1d31f7141cf03bc066ec525d597cea3e0d22ed47333d2fafad8fa8d81"
++  },
++  "/assets/street.webp": {
++    "width": 758,
++    "height": 480,
++    "sha256": "1fd142620f9137342bdb05ee25237d8ce7d37df1c0ce93452682ce0a93e92426"
++  },
++  "/assets/verified-food/banh-com-lam-qua.png": {
++    "width": 3264,
++    "height": 2448,
++    "sha256": "587a6dd82d04cddbc5dd578832a5a9294f498b6b4e380f194446933e50758ca4"
++  },
++  "/assets/verified-food/banh-da-cua.jpg": {
++    "width": 800,
++    "height": 532,
++    "sha256": "d5413deb0a148954ac26f3f9e6870fab683a9c7332711cf8005b257c87fc6708"
++  },
++  "/assets/verified-food/banh-gio-ha-noi.jpg": {
++    "width": 1280,
++    "height": 960,
++    "sha256": "3b73545fbd8092f8138885c4ae4f02fd4b790d321a04a901ad5d3515d53ed34e"
++  },
++  "/assets/verified-food/banh-khuc-ha-noi.jpg": {
++    "width": 3117,
++    "height": 2441,
++    "sha256": "e4994facc2b9dacdef8879af8dc31e2cecf144d0a0944af612d1da7cf98122fe"
++  },
++  "/assets/verified-food/banh-tom-ho-tay.jpg": {
++    "width": 3024,
++    "height": 4032,
++    "sha256": "e91815bf4db306c197739a10053ad70dea547f1bf1f94be40d2d6d18c9b26a82"
++  },
++  "/assets/verified-food/banh-xeo-mien-nam-ha-noi.jpg": {
++    "width": 960,
++    "height": 1280,
++    "sha256": "a42596434d9b3c75ca926f7ba336c4fdf7efe4a83f9fce2da23913440490527d"
++  },
++  "/assets/verified-food/bun-bo-nam-bo-ha-noi.jpg": {
++    "width": 3648,
++    "height": 2736,
++    "sha256": "a4ea5226a8871142e20421068c2b2778a3c4d61992327a71c1eba3b6599959ed"
++  },
++  "/assets/verified-food/bun-oc-ha-noi.jpg": {
++    "width": 2592,
++    "height": 1944,
++    "sha256": "c2c2b10921f0790e36357ad5de23926c4a7bd0a91f5f13fdd8d1e6ca6680dc87"
++  },
++  "/assets/verified-food/mien-luon.jpg": {
++    "width": 2592,
++    "height": 1944,
++    "sha256": "deaa86c22cfc0e3ea4f2ea4419d263a7309bead1ccf27a17457ed0f21eca4a36"
++  },
++  "/assets/verified-food/nem-chua-ran.jpg": {
++    "width": 500,
++    "height": 392,
++    "sha256": "738ea69797775474227ff701a90a9558653dbb32bf5a72f8088f6673e8a19b45"
++  },
++  "/assets/verified-food/nem-ran-bua-co.jpg": {
++    "width": 2693,
++    "height": 3051,
++    "sha256": "d118bc2d602577bbfa8a4ad483584bf92a2a24eea1d3b5ea651915fb1ecec335"
++  },
++  "/assets/verified-food/o-mai-lam-qua.jpg": {
++    "width": 1271,
++    "height": 888,
++    "sha256": "374210cd9eed0ba4b34a59207bf528be0f4bdbcacffe04fc80efaa737ddd281c"
++  },
++  "/assets/vietnam.webp": {
++    "width": 758,
++    "height": 480,
++    "sha256": "dde3f08b7bfdfac617614b43b210317f9dc81150652362709e57d9a856563f19"
++  },
++  "/assets/xoi-xeo-buoi-sang.jpg": {
++    "width": 2560,
++    "height": 1920,
++    "sha256": "a24749ce85c38a4ea4cf1428bac9f38457f9f3fc41bfdae82a70cada6ed68729"
++  }
++}
+diff --git a/worker/server.mjs b/worker/server.mjs
+index 90cd7c8..3725e53 100644
+--- a/worker/server.mjs
++++ b/worker/server.mjs
+@@ -128,7 +128,7 @@ async function refreshGitHub(env){
+ }
+ async function articleSet(env){return (await allArticles(env)).filter(isPublished).map(a=>{
+  const photo=a.licensedPhoto?licensedArticlePhoto(a):null;
+- return {...a,...(photo?{licensedPhoto:{...a.licensedPhoto,displayUrl:photo.url}}:{}),affiliateLinks:verifiedAffiliateLinks(a,affiliateProducts())};
++ return {...a,...(photo?{licensedPhoto:{...a.licensedPhoto,displayUrl:photo.url,width:null,height:null,...articleImageDimensions(photo.url)}}:{}),imageDimensions:articleImageDimensions(articleImage(a)),affiliateLinks:verifiedAffiliateLinks(a,affiliateProducts())};
+ })}
+ function owner(req,env){return !!req.headers.get('oai-authenticated-user-id')&&req.headers.get('oai-authenticated-user-email')?.toLowerCase()===(env.ADMIN_EMAIL||'haidt.basao.mh@gmail.com').toLowerCase()}
+ const noindex={'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store'};
+@@ -149,9 +149,13 @@ export function licensedArticlePhoto(a){
+  return {url:a.imageUrl,source:a.imageSourcePage,license:a.imageLicenseUrl,credit:a.imageCredit,alt:a.imageAlt||'Xôi xéo',mime:'image/jpeg'};
+ }
+ function articleImage(a){const photo=licensedArticlePhoto(a);return photo?photo.url:['pho','street','vietnam','hero','bun-rieu-ha-noi'].includes(a.image)?ORIGIN+'/assets/'+a.image+'.webp':ORIGIN+'/assets/brand-cover.webp'}
+-function articleFigure(a){const photo=licensedArticlePhoto(a);if(!photo)return `<img src="${articleImage(a)}" alt="${esc(a.title)} — ảnh minh họa"><p class="tiny">Ảnh minh họa chủ đề.</p>`;
+- if(a.licensedPhoto)return `<figure><img src="${esc(photo.url)}" alt="${esc(photo.alt)}"><figcaption>Ảnh: ${esc(photo.credit)} · <a href="${esc(photo.source)}" rel="noopener noreferrer">Nguồn ảnh</a> · <a href="${esc(photo.license)}" rel="license noopener noreferrer">Giấy phép</a>. Ảnh gốc, không chỉnh sửa; minh họa món ăn.</figcaption></figure>`;
+- return `<figure><img src="${esc(photo.url)}" alt="${esc(photo.alt)}"><figcaption>Ảnh: Viethavvh / <a href="${esc(photo.source)}" rel="noopener noreferrer">Wikimedia Commons</a> / <a href="${esc(photo.license)}" rel="license noopener noreferrer">CC BY-SA 4.0</a>. Ảnh gốc, không chỉnh sửa; minh họa món ăn.</figcaption></figure>`;
++function articleImageDimensions(url){
++ try{const parsed=new URL(url);if(parsed.origin!==ORIGIN)return {};const asset=ASSETS[parsed.pathname];return asset&&[asset.width,asset.height].every(n=>Number.isInteger(n)&&n>0&&n<=20000)?{width:asset.width,height:asset.height}:{}}catch{return {}}
++}
++function articleImageAttributes(url){const size=articleImageDimensions(url);return (size.width?` width="${size.width}" height="${size.height}"`:'')+' loading="eager" fetchpriority="high"'}
++function articleFigure(a){const photo=licensedArticlePhoto(a);if(!photo)return `<img src="${articleImage(a)}"${articleImageAttributes(articleImage(a))} alt="${esc(a.title)} — ảnh minh họa"><p class="tiny">Ảnh minh họa chủ đề.</p>`;
++ if(a.licensedPhoto)return `<figure><img src="${esc(photo.url)}"${articleImageAttributes(photo.url)} alt="${esc(photo.alt)}"><figcaption>Ảnh: ${esc(photo.credit)} · <a href="${esc(photo.source)}" rel="noopener noreferrer">Nguồn ảnh</a> · <a href="${esc(photo.license)}" rel="license noopener noreferrer">Giấy phép</a>. Ảnh gốc, không chỉnh sửa; minh họa món ăn.</figcaption></figure>`;
++ return `<figure><img src="${esc(photo.url)}"${articleImageAttributes(photo.url)} alt="${esc(photo.alt)}"><figcaption>Ảnh: Viethavvh / <a href="${esc(photo.source)}" rel="noopener noreferrer">Wikimedia Commons</a> / <a href="${esc(photo.license)}" rel="license noopener noreferrer">CC BY-SA 4.0</a>. Ảnh gốc, không chỉnh sửa; minh họa món ăn.</figcaption></figure>`;
+ }
+ function rssPublicationDate(a){return a.publishedAt&&Number.isFinite(Date.parse(a.publishedAt))?`<pubDate>${new Date(a.publishedAt).toUTCString()}</pubDate>`:'';}
+ function rssPhoto(a){const photo=licensedArticlePhoto(a);return `<media:content url="${esc(articleImage(a))}" medium="image" type="${photo?.mime||'image/webp'}"/><media:description>${esc(photo?photo.credit+' — ảnh gốc, không chỉnh sửa':'Ảnh minh họa chủ đề.')}</media:description>`;}

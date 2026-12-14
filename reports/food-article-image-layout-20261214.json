@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "updatedAtVN": "2026-12-14 08:28",
+  "status": "DEPLOYED_LIVE_VERIFIED",
+  "scope": "Food article image layout; not PC SEO acceptance",
+  "baseline": {
+    "source": "ad7dc1e83d689e474931ec4ec7eac9ab1a8a81ba",
+    "version": 43,
+    "observation": "Miến lươn lead image had no width/height in SSR or hydrated DOM",
+    "naturalSize": [
+      2592,
+      1944
+    ]
+  },
+  "change": {
+    "source": "645a47ce2128bfee2d0b53a45d6560e4330d54df",
+    "stagingBranch": "fix/article-image-layout-20261214",
+    "measuredOriginalAssets": 20,
+    "behavior": "Hash-bound original sizes on SSR and hydrated lead images, including cached article data. Lead eager/high; list cards lazy/default. Unknown/external sizes omitted.",
+    "imagesModified": false,
+    "approvalQuotaPublisherChanges": false,
+    "patch": "reports/food-article-image-layout-20261214.patch"
+  },
+  "deployment": {
+    "id": "appgdep_6b1f45aa173c81919f9f7d274f079698",
+    "project_id": "appgprj_6af7dc2735f4819199c24aded5106f37",
+    "title": "Ăn Ngon Có Deal · Khám phá ẩm thực Hà Nội",
+    "version_id": "appgprj_6af7dc2735f4819199c24aded5106f37~appgver_b2d8edabfea0819181ef945fb4068ca3",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "release---6af7e038e1b08191a681e3b940fd9adf",
+    "failure_message": null,
+    "env_set_revision": 2,
+    "updated_at": "2026-12-14T01:26:11.721621+00:00"
+  },
+  "savedVersion": {
+    "id": "appgprj_6af7dc2735f4819199c24aded5106f37~appgver_b2d8edabfea0819181ef945fb4068ca3",
+    "project_id": "appgprj_6af7dc2735f4819199c24aded5106f37",
+    "version_number": 45,
+    "source": {
+      "commit_sha": "645a47ce2128bfee2d0b53a45d6560e4330d54df"
+    },
+    "archive_storage": {
+      "archive_format": "tar",
+      "sediment_file_id": "file_00000000bae88212b85f9e13eee4eb0d",
+      "content_hash": "sha256:628b8636e9f1ac0cd438c837771f481c09c7094e1e17aa7af211ac1ff1d1e963",
+      "size_bytes": 27197440,
+      "file_count": 2
+    },
+    "screenshot_url": null,
+    "deployment_id": null
+  },
+  "localArchive": {
+    "sha256": "e508c76606e54380b771a38f475b0539a0e237ef6956eb952a89c830badaa17e",
+    "sizeBytes": 27197440,
+    "hashNote": "Local raw tar hash and Sites reported archive_storage.content_hash are recorded separately; no equality claim."
+  },
+  "tests": {
+    "artifactESM": "PASS",
+    "nodeSyntax": "PASS",
+    "articleImageLayout": "PASS: 20 hashes, real SSR/API/client renderer, cached data without dimensions, measured illustration, six unknown/external URL cases, list lazy retained, no R2 writes",
+    "changedImageHashBuildRejection": "PASS",
+    "githubRuntime": "PASS: exact photo bytes/rights/import once/RSS/sitemap",
+    "dailyLimit": "PASS: 3 per VN day/retry/rollover/unique IDs",
+    "approval": "PASS: 2000 mock drafts; invalid/duplicate/quota cases blocked",
+    "structuredData": "PASS: 53 fixtures",
+    "licensedPhoto": "PASS before follow-up; licensing logic unchanged",
+    "browser": "Live Miến lươn after hydration width2592/height1944/natural2592x1944/eager/high. Desktop staging Phở786x590. Not mobile, CrUX or a measured CLS/LCP score."
+  },
+  "live": {
+    "checkedAt": "2026-12-14T01:26:30Z",
+    "pages": [
+      {
+        "slug": "mien-luon",
+        "status": 200,
+        "leadImage": "<img src=\"https://an-ngon-co-deal.bvthn-1903.chatgpt.site/assets/verified-food/mien-luon.jpg\" width=\"2592\" height=\"1944\" loading=\"eager\" fetchpriority=\"high\" alt=\"Bát miến lươn nước với lươn và rau thơm; ảnh tư liệu Hàng Điếu năm 2007, minh họa một biến thể món\">",
+        "canonical": [
+          "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/mien-luon/"
+        ]
+      },
+      {
+        "slug": "pho-ha-noi",
+        "status": 200,
+        "leadImage": "<img src=\"https://an-ngon-co-deal.bvthn-1903.chatgpt.site/assets/pho.webp\" width=\"786\" height=\"590\" loading=\"eager\" fetchpriority=\"high\" alt=\"Phở Hà Nội: bắt đầu một ngày bằng bát nước dùng — ảnh minh họa\">",
+        "canonical": [
+          "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/pho-ha-noi/"
+        ]
+      },
+      {
+        "slug": "banh-com-lam-qua",
+        "status": 200,
+        "leadImage": "<img src=\"https://an-ngon-co-deal.bvthn-1903.chatgpt.site/assets/verified-food/banh-com-lam-qua.png\" width=\"3264\" height=\"2448\" loading=\"eager\" fetchpriority=\"high\" alt=\"Bánh cốm màu xanh hình vuông\">",
+        "canonical": [
+          "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/banh-com-lam-qua/"
+        ]
+      }
+    ],
+    "rss": {
+      "status": 200,
+      "items": 66,
+      "uniqueLinks": 66,
+      "sha256": "08b547cb4b60fff45147fd16a6a807ce9d1eca2474ec77268684db7521dc82de",
+      "mienLuonPubDate": "Mon, 14 Dec 2026 00:27:23 GMT",
+      "todayVn": [
+        {
+          "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/mien-luon/",
+          "date": "Mon, 14 Dec 2026 00:27:23 GMT"
+        },
+        {
+          "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/bun-bo-nam-bo-ha-noi/",
+          "date": "Sun, 13 Dec 2026 17:05:01 GMT"
+        },
+        {
+          "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/nem-chua-ran/",
+          "date": "Sun, 13 Dec 2026 17:05:01 GMT"
+        }
+      ]
+    },
+    "originalPhotoSha256": "deaa86c22cfc0e3ea4f2ea4419d263a7309bead1ccf27a17457ed0f21eca4a36"
+  },
+  "followup": {
+    "intermediateVersion44": "Superseded: live check exposed cached article data without fresh dimensions; final bundle embeds hash-verified map. Accidental card priority scope corrected; final regression checks lazy/default cards.",
+    "currentVersion": 45
+  },
+  "rollback": {
+    "versionId": "appgprj_6af7dc2735f4819199c24aded5106f37~appgver_43121b6edac08191935ee2a3c01c691d",
+    "source": "ad7dc1e83d689e474931ec4ec7eac9ab1a8a81ba",
+    "instructions": "If regression is verified, restore saved v43 including original mien-luon JPEG, preserving current R2 articles/publishedAt/quota/drafts/publisher receipts. Do not restore v42, delete/reimport content or prefer intermediate v44.",
+    "productionRollbackPerformed": false
+  },
+  "limits": {
+    "foodWebToday": 3,
+    "dailyMax": 3,
+    "totalPublished": 66,
+    "accepted117": 78,
+    "total117": 117,
+    "separate": 2,
+    "totalSeparate": 6,
+    "groups": 0,
+    "totalGroups": 4,
+    "pcWebAccepted": 0,
+    "pcWebTotal": 60,
+    "pcSeoAccepted": 0,
+    "pcSeoTotal": 30,
+    "newTrafficRevenueData": false,
+    "newCostVND": 0
+  }
+}
