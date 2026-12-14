@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "status": "PHOTO_DEPLOYED_PENDING_FEED_MERGE",
+  "siteVersion": 43,
+  "sourceCommit": "ad7dc1e83d689e474931ec4ec7eac9ab1a8a81ba",
+  "savedVersion": "appgprj_6af7dc2735f4819199c24aded5106f37~appgver_43121b6edac08191935ee2a3c01c691d",
+  "deployment": "appgdep_6b1f35b988308191ad1c69d706afc03e",
+  "rollbackVersion": "appgprj_6af7dc2735f4819199c24aded5106f37~appgver_1014cb4c72d48191bb2f7838aa110fbb",
+  "rollbackSource": "429f0758af57119f78f74524dedea6d6c6835ed2",
+  "candidateSha256": "d72529a2ce5f455968e6ed4e0b6f9a5c14ca9937109e545262e0085ce6eec790",
+  "articleTitleBodySourceApprovalUnchanged": true,
+  "tests": [
+    "github-sync",
+    "github-runtime exact JPEG/attribution/URL/RSS/dedup",
+    "approval/2000drafts",
+    "daily-limit",
+    "structured-data"
+  ],
+  "publishedVerified": false,
+  "quotaReset": false
+}
