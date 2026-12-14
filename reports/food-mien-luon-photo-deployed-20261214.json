@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "PHOTO_LIVE_FEED_MERGED_PENDING_NORMAL_SYNC",
+  "status": "PUBLISHED_SITE_CONFIRMED",
   "siteVersion": 43,
   "sourceCommit": "ad7dc1e83d689e474931ec4ec7eac9ab1a8a81ba",
   "savedVersion": "appgprj_6af7dc2735f4819199c24aded5106f37~appgver_43121b6edac08191935ee2a3c01c691d",
@@ -16,7 +16,7 @@
     "daily-limit",
     "structured-data"
   ],
-  "publishedVerified": false,
+  "publishedVerified": true,
   "quotaReset": false,
   "foodMerge": "3e9c132346d89100b0f8cc5ec2e096ae27680c9d",
   "foodExport": "95265167050181a38e29c7c60e35c90a75812eab",
@@ -43,7 +43,8 @@
     "sourceStatus": "FAIL",
     "sourceFailureScope": "6 other article URLs returned HTTP504; mien-luon listed verified. Other429/fetch errors need review. Not evidence this article/source is invalid; no gate disabled or full retry."
   },
-  "articleSnapshot": {
+  "rollback": "This article is now public. Do not blindly redeploy version42 and remove the photo asset. Any source rollback must preserve the JPEG at /assets/verified-food/mien-luon.jpg and retain published R2 data, timestamps, quota and Buffer receipts; test the rollback build before deployment. Never delete/reimport this article or reset quota.",
+  "articleSnapshotBeforePublication": {
     "httpStatus": 404,
     "rssPresent": false,
     "publishedVerified": false,
@@ -53,5 +54,99 @@
     "remainingBefore": 1,
     "quotaReset": false
   },
-  "rollback": "Before import: redeploy saved version42, keep R2/state/queue. After a new article imports: do not blindly remove this asset by deploying version42; first prepare/test rollback retaining the original JPEG at /assets/verified-food/mien-luon.jpg for any stored article. Never delete published data or replay posts."
+  "sitePublicUrl": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/mien-luon/",
+  "publicationConfirmedAtUTC": "2026-12-14T00:27:29.212910+00:00",
+  "publicationTimeFromRSS": "Mon, 14 Dec 2026 00:27:23 GMT",
+  "publicationEvidence": {
+    "checkedAtUTC": "2026-12-14T00:27:29.212910+00:00",
+    "sync": {
+      "ok": true,
+      "source": "https://raw.githubusercontent.com/haidtbasaomh-blip/an-ngon-co-deal-content/main/out/ready.json",
+      "lastSuccessAt": "2026-12-14T00:27:23.075Z",
+      "lastAttemptAt": "2026-12-14T00:27:20.722Z",
+      "lastError": null,
+      "lastResult": {
+        "received": 23,
+        "publishedNew": 1,
+        "unchanged": 0,
+        "pending": 24,
+        "conflicts": 0,
+        "newURLs": [
+          "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/mien-luon/"
+        ],
+        "batchSize": 3,
+        "dailyLimit": 3,
+        "remainingBefore": 1,
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "publishedFromGitHub": 13,
+      "pending": 23,
+      "pendingStored": 24,
+      "holdReasonCounts": {
+        "source_not_reviewed": 1,
+        "source_domain_needs_review": 16,
+        "existing_id_protected": 1,
+        "missing_real_food_image": 20,
+        "template_unverified": 2
+      },
+      "publishedTotal": 66
+    },
+    "article": {
+      "status": 200,
+      "finalUrl": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/mien-luon/",
+      "attributionVisible": true,
+      "canonical": [
+        "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/mien-luon/"
+      ],
+      "ogImages": [
+        "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/assets/verified-food/mien-luon.jpg"
+      ],
+      "robots": [
+        "index,follow,max-image-preview:large"
+      ],
+      "xRobotsTag": null
+    },
+    "rss": {
+      "status": 200,
+      "entries": [
+        {
+          "link": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/mien-luon/",
+          "pubDate": "Mon, 14 Dec 2026 00:27:23 GMT",
+          "guid": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/mien-luon/"
+        }
+      ]
+    },
+    "dayRSS": {
+      "timezone": "Asia/Ho_Chi_Minh",
+      "date": "2026-12-14",
+      "items": 66,
+      "uniqueLinks": 66,
+      "publishedToday": [
+        {
+          "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/mien-luon/",
+          "title": "Miến lươn: phân biệt phiên bản trộn và phiên bản nước",
+          "pubDate": "Mon, 14 Dec 2026 00:27:23 GMT"
+        },
+        {
+          "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/bun-bo-nam-bo-ha-noi/",
+          "title": "Bún bò Nam Bộ ở Hà Nội: đọc phần rau và nước trộn",
+          "pubDate": "Sun, 13 Dec 2026 17:05:01 GMT"
+        },
+        {
+          "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/nem-chua-ran/",
+          "title": "Nem chua rán: hiểu đúng món ăn vặt trước khi gọi",
+          "pubDate": "Sun, 13 Dec 2026 17:05:01 GMT"
+        }
+      ]
+    }
+  },
+  "foodWebDay": {
+    "dateVN": "2026-12-14",
+    "verifiedUniquePublishedCount": 3,
+    "dailyLimit": 3,
+    "source": "All66 unique public RSS links, dates converted to Asia/Ho_Chi_Minh",
+    "quotaReset": false
+  },
+  "facebookQueuedOrPublishedVerified": false,
+  "acceptanceIncrease": 0
 }
