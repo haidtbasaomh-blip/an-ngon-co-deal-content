@@ -63,7 +63,7 @@
   "liveArticleCountAtLastAudit": 65,
   "missingImages": 0,
   "missingSources": 0,
-  "missingSpecificDishPhotos": 21,
+  "missingSpecificDishPhotos": 20,
   "schema": 1,
   "site": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/",
   "siteContentCheckScope": "template_unverified_only",
@@ -176,10 +176,10 @@
     }
   ],
   "siteSourcePolicyCommit": "429f0758af57119f78f74524dedea6d6c6835ed2",
-  "sourceSha256": "1b2045af1f9f09576abea346b48d75b61ad30cd1453cb66d93165d8304ff7c83",
+  "sourceSha256": "692a5e38452d61d1e0e3996869aab362a33dff4ed919094f99246bfaa16b1ead",
   "stage": "ready_for_site",
   "warnings": [
-    "21 stories still have no licensed dish photo; editorial SVGs are not photos",
+    "20 stories still have no licensed dish photo; editorial SVGs are not photos",
     "2 approved staging stories match the Site template_unverified hold; not eligible for editor handoff",
     "15 staging stories do not pass the Site source-domain gate; not eligible for editor handoff"
   ]
