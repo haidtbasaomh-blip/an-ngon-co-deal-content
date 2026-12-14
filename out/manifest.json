@@ -1,5 +1,5 @@
 {
-  "alreadyPublishedCount": 14,
+  "alreadyPublishedCount": 15,
   "alreadyPublishedIds": [
     "bun-rieu-ha-noi",
     "banh-cuon-thanh-tri",
@@ -13,17 +13,18 @@
     "banh-com-lam-qua",
     "bun-bo-nam-bo-ha-noi",
     "nem-chua-ran",
+    "mien-luon",
     "banh-da-cua",
     "banh-xeo-mien-nam-ha-noi"
   ],
   "batches": [
     {
-      "articleCount": 23,
+      "articleCount": 22,
       "path": "batches/batch-001.json"
     }
   ],
   "categories": {
-    "Món Hà Nội": 10,
+    "Món Hà Nội": 9,
     "Món ăn vặt": 3,
     "Mẹo chọn món": 1,
     "Đặc sản": 4,
@@ -32,7 +33,7 @@
     "Ẩm thực Việt": 1
   },
   "completeSiteEligibilityVerified": false,
-  "countReady": 23,
+  "countReady": 22,
   "heldForSiteContentReview": 2,
   "heldForSiteSourceReview": 15,
   "ids": [
@@ -46,7 +47,6 @@
     "sua-chua-nep-cam",
     "com-rang-dua-bo",
     "banh-mi-pate-ha-noi",
-    "mien-luon",
     "bun-ngan",
     "nuoc-sau-da",
     "tra-chanh-pho",
@@ -60,7 +60,7 @@
     "cha-muc-ha-long-lam-qua",
     "banh-gai-lam-qua"
   ],
-  "liveArticleCountAtLastAudit": 65,
+  "liveArticleCountAtLastAudit": 66,
   "missingImages": 0,
   "missingSources": 0,
   "missingSpecificDishPhotos": 20,
@@ -176,7 +176,7 @@
     }
   ],
   "siteSourcePolicyCommit": "429f0758af57119f78f74524dedea6d6c6835ed2",
-  "sourceSha256": "692a5e38452d61d1e0e3996869aab362a33dff4ed919094f99246bfaa16b1ead",
+  "sourceSha256": "b7a9745018769315f7e37a70d8a849ec295f627a0a38e7b28dc0b5c0da3473d8",
   "stage": "ready_for_site",
   "warnings": [
     "20 stories still have no licensed dish photo; editorial SVGs are not photos",

@@ -1,5 +1,5 @@
 {
-  "articleCount": 23,
+  "articleCount": 22,
   "articles": [
     {
       "affiliateLinks": [],
@@ -310,51 +310,6 @@
       },
       "sourceStatus": "topic_matched",
       "title": "Bánh mì pa-tê Hà Nội: chọn nhân và nước sốt hợp ý"
-    },
-    {
-      "affiliateLinks": [],
-      "approved": true,
-      "area": "Hà Nội",
-      "body": "Khi chọn miến lươn, hãy xem đó là miến nước hay miến trộn. Một bát miến nước có trải nghiệm khác suất trộn, đặc biệt khi bạn quan tâm kết cấu của miến và phần lươn. Không nên so sánh hai suất chỉ theo kích thước bát trong ảnh.\n\nNgười mới ăn nên hỏi rõ lươn được chế biến kiểu nào, có rau và các món ăn kèm gì. Nếu đặt phần đặc biệt, xem sự khác biệt so với phần thường. Với yêu cầu dị ứng hoặc tránh một loại thực phẩm, người bán mới là nơi có thể xác nhận thành phần thực tế.\n\nĐặt mang về, xem nước được để riêng không và cách đóng gói có phù hợp với thời gian di chuyển. Khi nhận đơn, đối chiếu số phần và lựa chọn trộn hay nước trước khi rời quán.\n\nBài viết dùng để hiểu món chứ không xác nhận giá, hoạt động hoặc chất lượng của một cơ sở miến lươn cụ thể.",
-      "category": "Món Hà Nội",
-      "checked": "2026-11-14",
-      "editorialNote": "Bài biên soạn riêng, hướng dẫn chọn món; không xác nhận quán, giá hay ưu đãi cụ thể.",
-      "editorialStatus": "approved",
-      "icon": "🍲",
-      "id": "mien-luon",
-      "image": "",
-      "imageAlt": "Bát miến lươn nước với lươn và rau thơm; ảnh tư liệu Hàng Điếu năm 2007, minh họa một biến thể món",
-      "imageCredit": "Rungbachduong / Wikimedia Commons / CC BY-SA 3.0 — Mien luon Hang Dieu.JPG (2007), ảnh minh họa",
-      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "imageReview": {
-        "checkedAt": "2026-12-14",
-        "commercialReuseLicenseVerified": true,
-        "originalBytes": 787018,
-        "originalImageUnmodified": true,
-        "originalSha256": "deaa86c22cfc0e3ea4f2ea4419d263a7309bead1ccf27a17457ed0f21eca4a36",
-        "requiresVisibleAttribution": true,
-        "reviewEvidence": "Đã xem JPEG gốc, xác minh SHA-256, Rungbachduong/Commons và CC BY-SA 3.0. Ảnh tư liệu2007 chỉ minh họa một biến thể miến lươn.",
-        "scope": "Không xác nhận quán, giá, ưu đãi, hiện trạng kinh doanh hoặc mọi biến thể trong bài.",
-        "visualDishIdentityVerified": true
-      },
-      "imageRights": "Mien luon Hang Dieu.JPG — Rungbachduong, CC BY-SA 3.0. Giữ JPEG nguyên bản, hiển thị tên ảnh, tác giả, nguồn và giấy phép; không xác nhận quán/giá/khẩu phần hiện tại.",
-      "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Mien_luon_Hang_Dieu.JPG",
-      "imageType": "licensed_dish_photo",
-      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Mien_luon_Hang_Dieu.JPG",
-      "intro": "Miến lươn có thể được phục vụ theo những cách khác nhau, khiến trải nghiệm một bát miến rất đa dạng.",
-      "publicationStatus": "ready_for_site",
-      "region": "Miền Bắc",
-      "source": "https://beta-v2.vietnam.travel/vi/things-to-do/ha-noi-food-guide-best-street-food-dishes-sample",
-      "sourceChecked": true,
-      "sourceReview": {
-        "checkedAt": "2026-11-16",
-        "evidence": "Vietnam Tourism - Cẩm nang Ẩm thực Hà Nội mô tả miến xào lươn và miến trộn lươn với các thành phần ăn kèm.",
-        "scope": "Chỉ đối chiếu biến thể miến lươn phổ biến, không xác minh nhà hàng, giá bán, hình ảnh hoặc công thức duy nhất.",
-        "url": "https://beta-v2.vietnam.travel/vi/things-to-do/ha-noi-food-guide-best-street-food-dishes-sample",
-        "verified": true
-      },
-      "sourceStatus": "topic_matched",
-      "title": "Miến lươn: phân biệt phiên bản trộn và phiên bản nước"
     },
     {
       "affiliateLinks": [],
