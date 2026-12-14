@@ -1,0 +1,151 @@
+{
+  "schema": "food-venue-title-recovery/v1",
+  "dateVN": "2026-12-14",
+  "status": "DEPLOYED_AND_LIVE_VERIFIED",
+  "site": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site",
+  "defect": {
+    "observedBefore": "Giảng live after client render: title='Hồ sơ địa điểm | Ăn Ngon Có Deal', H1='Café Giảng · Nguyễn Hữu Huân'. Server static HTML already has correct individual venue title.",
+    "reproduced": "All3 existing client venue routes replace server title with generic label."
+  },
+  "change": {
+    "branch": "fix/food-venue-page-titles-20261214",
+    "sourceCommit": "1ec4f405c7ccf71974660d598a34fe7a6c8f4e49",
+    "scope": "Add exactly one venue-name branch to document.title assignment. The rest of web/app.js is byte-identical to v46 after removing that expression. No description/content/canonical/price/source/approval/affiliate logic edited.",
+    "testsFile": "tests/venue-page-title.mjs",
+    "patch": "reports/food-venue-page-titles-20261214.patch",
+    "patchSHA256": "98920de56f878ef511aca221e461f7ec3195933166df397701b8327612aeb945"
+  },
+  "deployment": {
+    "savedVersion": "appgprj_6af7dc2735f4819199c24aded5106f37~appgver_596ccbe4c0e4819190c01d61925b2f3c",
+    "versionNumber": 47,
+    "id": "appgdep_6b1f9c94334c8191976f68b117045459",
+    "project_id": "appgprj_6af7dc2735f4819199c24aded5106f37",
+    "title": "Ăn Ngon Có Deal · Khám phá ẩm thực Hà Nội",
+    "version_id": "appgprj_6af7dc2735f4819199c24aded5106f37~appgver_596ccbe4c0e4819190c01d61925b2f3c",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "release---6af7e038e1b08191a681e3b940fd9adf",
+    "failure_message": null,
+    "env_set_revision": 2,
+    "updated_at": "2026-12-14T07:37:00.758742+00:00",
+    "rawLocalArchiveSHA256": "f53d854bc51ebb500a36d607e79962c0b0c6cb7aca80fda58155b5c78e0cbb13",
+    "nativeArchiveStorage": {
+      "archive_format": "tar",
+      "sediment_file_id": "file_0000000051e082a7af4bead8057c4c5e",
+      "content_hash": "sha256:8f86aca9f7bd58212f2a5987d1f64bb6cb9872fecc9a04e216fcc035f3ac3627",
+      "size_bytes": 27197440,
+      "file_count": 2
+    },
+    "hashNote": "Local tar hash and native archive_storage hash are recorded separately, not asserted equal."
+  },
+  "tests": {
+    "local": [
+      "Reproduced old generic titles on3realvenues.",
+      "Afterfix3direct+3hashroutes match existing server titles.",
+      "Unknown venue fallback, article/home title, robots retained; hostile title stays literal text.",
+      "Venue rendering regression testsPASS.",
+      "Node syntax + artifact ESMdefault.fetchPASS; gitdiffcheckPASS.",
+      "20originalimagehashes,dimensions,cachedarticle,cardslazyPASS.",
+      "GitHubruntime/approval/exactoriginalbytes/importonce/RSS/sitemapPASS.",
+      "Daily3VN/retry/rollover/dedupPASS.",
+      "Approval/RSS/affiliate/sourcegates and2000mockdraftsPASS.",
+      "StructuredData53fixturesPASS."
+    ],
+    "githubCI": "Not dispatched by this run",
+    "staging": "Browser clicking actual Giảng link: title and H1 match, canonical points to retained productionURL.",
+    "live": [
+      {
+        "path": "/dia-diem/giang/",
+        "title": "Café Giảng · Nguyễn Hữu Huân | Ăn Ngon Có Deal",
+        "h1": "Café Giảng · Nguyễn Hữu Huân"
+      },
+      {
+        "path": "/dia-diem/pho-khoi/",
+        "title": "Phở bò Khôi Hói | Ăn Ngon Có Deal",
+        "h1": "Phở bò Khôi Hói"
+      },
+      {
+        "path": "/dia-diem/cha-ca/",
+        "title": "Chả cá Thăng Long | Ăn Ngon Có Deal",
+        "h1": "Chả cá Thăng Long"
+      }
+    ],
+    "liveCanonical": "Each canonical matches its own unchanged productionURL",
+    "rss": {
+      "checkedUTC": "2026-12-14T07:43:47.092267+00:00",
+      "http": 200,
+      "items": 66,
+      "uniqueLinks": 66
+    }
+  },
+  "rollback": {
+    "sourceCommit": "cf8f2ea97cf253aeb6aba6c8fce5953e4c5ec557",
+    "savedVersion": "appgprj_6af7dc2735f4819199c24aded5106f37~appgver_a8820d742f9c8191bbfbba08395a2b74",
+    "rule": "Only restorev46 for proven new regression. Retain original photo assets, R2records, drafts, original publication dates, quota and Buffer receipts. v46 restores known generic-title issue."
+  },
+  "operations": {
+    "foodWebsite": {
+      "ready": 37,
+      "outReady": 22,
+      "siteImportCandidates": 0,
+      "dailyQuotaUsed": 3,
+      "max": 3,
+      "importsByThisRun": 0
+    },
+    "foodFacebook": {
+      "latestReadOnlyAuditRun": 49220041325,
+      "job": 151419322847,
+      "mienLuon": "AlreadySent12:30:54.678VNwithpermalink; no new snapshot in this run, never requeue",
+      "snapshotDailySentConfirmedLowerBound": 2,
+      "scopeComplete": false,
+      "currentLiveQueue": "UNVERIFIED"
+    },
+    "pcFacebook": {
+      "metricoolId": 466251758,
+      "status": "PUBLISHED",
+      "url": "https://facebook.com/reel/1196365279590639",
+      "daySlotUsed": 1,
+      "daySlotMax": 1
+    },
+    "pcBufferLegacy": {
+      "run": 49230562145,
+      "job": 151453264124,
+      "result": "SAFE HOLD: PC GIA TOT Buffer disabled by anti-duplicate policy; Metricool owns publication."
+    },
+    "tiktok": {
+      "lastApprovedMXRun": 49219494305,
+      "result": "No approved MX/noBufferaction at latest known publisher snapshot",
+      "currentQueueRetention": "UNVERIFIED",
+      "newApprovals": 0,
+      "newPosts": 0
+    }
+  },
+  "safety": {
+    "pcDeployments": 0,
+    "d1Writes": 0,
+    "r2Writes": 0,
+    "articleImports": 0,
+    "quotaReset": false,
+    "venuesChanged": false,
+    "contentApproved": false,
+    "newSchedules": 0,
+    "newPublishers": 0,
+    "permissionsChanged": false,
+    "paidServiceActivated": false,
+    "previewStopped": true
+  },
+  "acceptance": {
+    "unique117": 117,
+    "accepted117": 78,
+    "separate": "2/6",
+    "groups": "0/4",
+    "webAccepted": 0,
+    "webTotal": 60,
+    "seoAccepted": 0,
+    "seoTotal": 30,
+    "note": "Food title fix is not PC SEO14 acceptance, full Food SEO completion, Google index proof or full venue data verification."
+  }
+}
