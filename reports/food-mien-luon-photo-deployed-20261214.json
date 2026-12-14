@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "PHOTO_DEPLOYED_PENDING_FEED_MERGE",
+  "status": "PHOTO_LIVE_FEED_MERGED_PENDING_NORMAL_SYNC",
   "siteVersion": 43,
   "sourceCommit": "ad7dc1e83d689e474931ec4ec7eac9ab1a8a81ba",
   "savedVersion": "appgprj_6af7dc2735f4819199c24aded5106f37~appgver_43121b6edac08191935ee2a3c01c691d",
@@ -17,5 +17,41 @@
     "structured-data"
   ],
   "publishedVerified": false,
-  "quotaReset": false
+  "quotaReset": false,
+  "foodMerge": "3e9c132346d89100b0f8cc5ec2e096ae27680c9d",
+  "foodExport": "95265167050181a38e29c7c60e35c90a75812eab",
+  "livePhoto": {
+    "httpStatus": 200,
+    "mime": "image/jpeg",
+    "bytes": 787018,
+    "sha256": "deaa86c22cfc0e3ea4f2ea4419d263a7309bead1ccf27a17457ed0f21eca4a36"
+  },
+  "branchCI": {
+    "contentRun": 49184181919,
+    "contentJob": 151303850237,
+    "sourceRun": 49184181902,
+    "sourceJob": 151303849943,
+    "status": "SUCCESS"
+  },
+  "mainCI": {
+    "contentRun": 49184304018,
+    "contentJob": 151304240191,
+    "offlineTests": 86,
+    "status": "SUCCESS",
+    "sourceRun": 49184304021,
+    "sourceJob": 151304239620,
+    "sourceStatus": "FAIL",
+    "sourceFailureScope": "6 other article URLs returned HTTP504; mien-luon listed verified. Other429/fetch errors need review. Not evidence this article/source is invalid; no gate disabled or full retry."
+  },
+  "articleSnapshot": {
+    "httpStatus": 404,
+    "rssPresent": false,
+    "publishedVerified": false,
+    "checkedAtVN": "2026-12-14T07:20:00+07:00",
+    "lastSyncSuccessUTC": "2026-12-14T00:12:07.329Z",
+    "normalCooldownMinutes": 15,
+    "remainingBefore": 1,
+    "quotaReset": false
+  },
+  "rollback": "Before import: redeploy saved version42, keep R2/state/queue. After a new article imports: do not blindly remove this asset by deploying version42; first prepare/test rollback retaining the original JPEG at /assets/verified-food/mien-luon.jpg for any stored article. Never delete published data or replay posts."
 }
