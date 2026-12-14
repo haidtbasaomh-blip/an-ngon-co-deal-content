@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "status": "DEPLOYED_LIVE_VERIFIED",
+  "observedAtVN": "2026-12-14 11:18",
+  "scope": "Food venue client rendering regression; no venue editorial approval inferred",
+  "baseline": {
+    "version": 45,
+    "source": "645a47ce2128bfee2d0b53a45d6560e4330d54df",
+    "observedAtVN": "2026-12-14 09:16",
+    "browserError": "ReferenceError: a is not defined at venue app.js:74:2701",
+    "effect": "Static server HTML still visible, client venue rendering throws and subsequent client navigation fails. Not an HTTP outage.",
+    "localReproduction": "All three existing venues reproduce the same error before change"
+  },
+  "change": {
+    "stagingBranch": "fix/food-venue-rendering-20261214",
+    "source": "cf8f2ea97cf253aeb6aba6c8fce5953e4c5ec557",
+    "fix": "Remove misplaced article Affiliate section from venue renderer; preserve venue data, verified source links and unverified-data notices. Complete article renderer remains byte-identical to v45.",
+    "sourcePatch": "reports/food-venue-rendering-20261214.patch",
+    "patchSha256": "9b7cd504336f43e49bb6943eb284aab02859d413b6d5430864eb0c8957171766",
+    "dataWrites": 0,
+    "publisherChanges": 0,
+    "newApprovals": 0
+  },
+  "deployment": {
+    "id": "appgdep_6b1f6db535088191a2cd6992f5c9a3f1",
+    "project_id": "appgprj_6af7dc2735f4819199c24aded5106f37",
+    "title": "Ăn Ngon Có Deal · Khám phá ẩm thực Hà Nội",
+    "version_id": "appgprj_6af7dc2735f4819199c24aded5106f37~appgver_a8820d742f9c8191bbfbba08395a2b74",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "release---6af7e038e1b08191a681e3b940fd9adf",
+    "failure_message": null,
+    "env_set_revision": 2,
+    "updated_at": "2026-12-14T04:17:03.123582+00:00"
+  },
+  "savedVersion": {
+    "id": "appgprj_6af7dc2735f4819199c24aded5106f37~appgver_a8820d742f9c8191bbfbba08395a2b74",
+    "project_id": "appgprj_6af7dc2735f4819199c24aded5106f37",
+    "version_number": 46,
+    "source": {
+      "commit_sha": "cf8f2ea97cf253aeb6aba6c8fce5953e4c5ec557"
+    },
+    "archive_storage": {
+      "archive_format": "tar",
+      "sediment_file_id": "file_00000000b4d081f588bd82f18ce22217",
+      "content_hash": "sha256:1bb40edf1d246c9fa767117b7a705e56b8147a5143e339291841687edb3218df",
+      "size_bytes": 27197440,
+      "file_count": 2
+    },
+    "screenshot_url": null,
+    "deployment_id": null
+  },
+  "archive": {
+    "localRawTarSha256": "2f03b81c495a2327ec33884ad00a7a83f26cb3c74b44d80dacb4b1672898d76b",
+    "storageHashRecordedSeparately": true
+  },
+  "tests": {
+    "preChangeReproduction": "3/3 ReferenceError a is not defined",
+    "venueRenderer": "PASS: 3 real venue IDs; unrelated cached article Affiliate excluded; unsafe name/address/source escaped; missing phone fallback and unknown ID retained; no storage/network calls",
+    "nodeSyntax": "PASS",
+    "artifactESM": "PASS",
+    "articleImageLayout": "PASS: original20image hashes/SSR/client/cached data/cardslazy",
+    "githubRuntime": "PASS: unchanged approval/source/SHA/import once/RSS/sitemap",
+    "dailyLimit": "PASS: 3 per Vietnam day, retries, rollover, unique IDs",
+    "approval": "PASS: 2000 mock drafts and publication gates",
+    "structuredData": "PASS: 53 fixtures",
+    "articleRendererByteIdentical": "PASS",
+    "diffCheck": "PASS"
+  },
+  "browser": {
+    "staging": "Giảng details, source and navigation to homepage rendered without Site app error",
+    "liveVenues": [
+      {
+        "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/dia-diem/giang/",
+        "fullClientSectionsVisible": true,
+        "sourceLinkCount": 1,
+        "siteAppErrors": []
+      },
+      {
+        "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/dia-diem/pho-khoi/",
+        "fullClientSectionsVisible": true,
+        "sourceLinkCount": 1,
+        "siteAppErrors": []
+      },
+      {
+        "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/dia-diem/cha-ca/",
+        "fullClientSectionsVisible": true,
+        "sourceLinkCount": 1,
+        "siteAppErrors": []
+      }
+    ],
+    "liveNavigationHome": "PASS: Hôm nay,mình ăn gì ngon? rendered after navigation; no Site app error",
+    "excludedLog": "Chrome extension metadata error is separate from Site source"
+  },
+  "rss": {
+    "checkedAt": "2026-12-14T04:18:01.066604Z",
+    "http": 200,
+    "items": 66,
+    "uniqueLinks": 66,
+    "webQuotaToday": 3,
+    "maxPerVnDay": 3,
+    "additionalImportPerformed": false
+  },
+  "publishing": {
+    "pc": {
+      "id": 466251758,
+      "status": "PUBLISHED",
+      "url": "https://facebook.com/reel/1196365279590639",
+      "todayLimit": 1,
+      "newPostCreated": false
+    },
+    "foodFacebook": {
+      "status": "QUEUED_AT_VERIFIED_RUN",
+      "postId": "6b1f4cc2cc218f1d97de440f",
+      "articleUrl": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/bai-viet/mien-luon/",
+      "dueAt": "2026-12-14T05:30:00Z",
+      "dueAtVN": "2026-12-14 12:30",
+      "source": "https://github.com/haidtbasaomh-blip/an-ngon-co-deal-content/actions/runs/49194976736/job/151338667803",
+      "sourceObservedAt": "2026-12-14T01:56:18.660Z",
+      "sentOrPermalinkNotVerified": true,
+      "retried": false
+    },
+    "tiktok": "No publisher action; latest independent public check08:50 remains separate"
+  },
+  "rollback": {
+    "versionId": "appgprj_6af7dc2735f4819199c24aded5106f37~appgver_b2d8edabfea0819181ef945fb4068ca3",
+    "source": "645a47ce2128bfee2d0b53a45d6560e4330d54df",
+    "instructions": "Restore v45 only for a proven new regression; this reintroduces the known venue bug. Preserve R2 articles/drafts/true timestamps/quota/Buffer receipts and all original photo assets. Do not roll back to v42 or delete/reimport content.",
+    "performed": false
+  },
+  "counts": {
+    "accepted117": 78,
+    "total117": 117,
+    "separate": 2,
+    "totalSeparate": 6,
+    "groups": 0,
+    "totalGroups": 4,
+    "webAccepted": 0,
+    "webTotal": 60,
+    "webBlocked": 9,
+    "seoAccepted": 0,
+    "seoTotal": 30,
+    "seoBlocked": 7,
+    "newCostVND": 0
+  },
+  "limitations": [
+    "Fix does not verify all venue facts/hours/prices or finish ANW14/17.",
+    "No current GSC, real traffic, Lazada orders or commission metrics were obtained.",
+    "No extra schedules, credentials, new publisher or paid resources."
+  ]
+}
