@@ -350,6 +350,28 @@ def create_or_reconcile(key, channel, article):
     return reconcile_receipt(key, channel, article["url"]), "reconciled_one"
 
 
+def recheck_before_create(key, channel, url):
+    """Refresh provider state after the live page check and durable intent push.
+
+    Return an existing receipt or a definitive no-create hold. Read failures
+    propagate, preserving the pending marker for conservative reconciliation.
+    """
+    ensure_channel(key, channel)
+    scheduled = recent_posts(key, channel, "scheduled")
+    sent = recent_posts(key, channel, "sent")
+    unresolved = recent_posts(key, channel, "draft, needs_approval, sending, error")
+    matches = [p for p in scheduled + sent if url in buffer_article_urls([p])]
+    if len(matches) > 1:
+        raise RuntimeError("BUFFER_PRECREATE_MULTIPLE_MATCHES: reconcile IDs; no create attempted")
+    if url in buffer_article_urls(unresolved):
+        return None, "hold_existing_review"
+    if matches:
+        return matches[0], "reconciled_one"
+    if len(scheduled) >= 9:
+        return None, "hold_queue_full"
+    return None, None
+
+
 def main():
     # Authorize only the current Food publisher after the verified cutover.
     policy_file = Path(__file__).resolve().parents[1] / "config" / "social_publishing_policy.json"
@@ -438,7 +460,15 @@ def main():
         verify_public_article(url)  # Live HTTP/canonical/OG/noindex gate before Facebook queueing.
         save_state(seen, pending=url)
         persist_pending_receipt()
-        post, outcome = create_or_reconcile(key, channel, article)
+        post, outcome = recheck_before_create(key, channel, url)
+        if outcome in ("hold_existing_review", "hold_queue_full"):
+            # No create was attempted. Clear this run's intent locally; the
+            # successful workflow persists the cleared state. Never mark seen.
+            save_state(seen)
+            report_queue_status(outcome, "Provider state changed before create; no replacement sent")
+            return
+        if post is None:
+            post, outcome = create_or_reconcile(key, channel, article)
         receipt = ("FOOD_BUFFER_QUEUED_RECEIPT " if outcome == "queued_one"
                    else "FOOD_BUFFER_RECONCILED_RECEIPT ")
         print(receipt + json.dumps({
@@ -462,3 +492,4 @@ if __name__ == "__main__":
     except Exception as exc:
         print("Bridge safely stopped:", exc, file=sys.stderr)
         sys.exit(1)
+
