@@ -198,6 +198,62 @@ class ReplayTest(unittest.TestCase):
                 bridge.main()
         self.assertEqual(self.create_calls, 0)
 
+    def test_post_appears_during_intent_push_reconciles_without_create(self):
+        with patch.object(bridge, "persist_pending_receipt", side_effect=lambda: self.posts.append({"id":"appeared", "text":URL})):
+            with patch.object(bridge,"report_queue_status") as status:
+                bridge.main()
+        self.assertEqual(self.create_calls,0)
+        self.assertEqual(status.call_args.args[0],"reconciled_one")
+        state=json.loads(self.path.read_text())
+        self.assertEqual(state["queued_urls"],[URL])
+        self.assertNotIn("pending_receipt_url",state)
+
+    def test_queue_fills_during_intent_push_clears_own_unsubmitted_intent(self):
+        def fill():
+            self.posts.extend({"id":f"new-{i}","text":"Unrelated"} for i in range(9))
+        with patch.object(bridge,"persist_pending_receipt",side_effect=fill), patch.object(bridge,"report_queue_status") as status:
+            bridge.main()
+        self.assertEqual(self.create_calls,0)
+        self.assertEqual(status.call_args.args[0],"hold_queue_full")
+        state=json.loads(self.path.read_text())
+        self.assertNotIn("pending_receipt_url",state)
+        self.assertNotIn(URL,state["queued_urls"])
+
+    def test_unresolved_appears_during_intent_push_not_marked_seen(self):
+        for kind in ("draft","needs_approval","sending","error"):
+            with self.subTest(kind=kind):
+                self.other_posts=[]
+                if self.path.exists(): self.path.unlink()
+                with patch.object(bridge,"persist_pending_receipt",side_effect=lambda: self.other_posts.append({"id":"held", "text":URL})), patch.object(bridge,"report_queue_status") as status:
+                    bridge.main()
+                self.assertEqual(self.create_calls,0)
+                self.assertEqual(status.call_args.args[0],"hold_existing_review")
+                state=json.loads(self.path.read_text())
+                self.assertNotIn(URL,state["queued_urls"])
+                self.assertNotIn("pending_receipt_url",state)
+
+    def test_multiple_posts_appear_after_intent_keeps_marker_no_create(self):
+        def duplicates():
+            self.posts.extend({"id":f"duplicate-{i}","text":URL} for i in range(2))
+        with patch.object(bridge,"persist_pending_receipt",side_effect=duplicates), self.assertRaisesRegex(RuntimeError,"PRECREATE_MULTIPLE_MATCHES"):
+            bridge.main()
+        self.assertEqual(self.create_calls,0)
+        self.assertEqual(json.loads(self.path.read_text())["pending_receipt_url"],URL)
+
+    def test_recheck_read_failure_keeps_marker_no_create(self):
+        def fail_recheck():
+            self.bad_pagination=True
+        with patch.object(bridge,"persist_pending_receipt",side_effect=fail_recheck), self.assertRaisesRegex(RuntimeError,"cursor"):
+            bridge.main()
+        self.assertEqual(self.create_calls,0)
+        self.assertEqual(json.loads(self.path.read_text())["pending_receipt_url"],URL)
+
+    def test_recheck_wrong_channel_stops_before_create(self):
+        with patch.object(bridge,"ensure_channel",side_effect=[None,RuntimeError("Wrong Fanpage")]), self.assertRaisesRegex(RuntimeError,"Wrong Fanpage"):
+            bridge.main()
+        self.assertEqual(self.create_calls,0)
+        self.assertEqual(json.loads(self.path.read_text())["pending_receipt_url"],URL)
+
     def test_noindex_or_wrong_canonical_or_missing_og_fails_closed(self):
         for mode in ("noindex", "none", "duplicate_canonical", "wrong_canonical", "missing_og"):
             with self.subTest(mode=mode):
@@ -466,3 +522,4 @@ class PublicArticlePreflightTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
