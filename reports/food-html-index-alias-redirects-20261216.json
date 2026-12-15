@@ -1,0 +1,342 @@
+{
+  "schema": 1,
+  "checkedAtUTC": "2026-12-15T21:21:42Z",
+  "site": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site",
+  "scope": "Food static HTML index alias normalization; PC production not deployed",
+  "before": {
+    "sourceCommit": "1ec4f405c7ccf71974660d598a34fe7a6c8f4e49",
+    "version": 47,
+    "verifiedLive": [
+      {
+        "path": "/index.html",
+        "http": 200,
+        "canonical": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/index.html"
+      },
+      {
+        "path": "/dia-diem/giang/index.html",
+        "http": 200,
+        "canonical": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/dia-diem/giang/index.html"
+      }
+    ],
+    "unitReproduction": "Two same-content aliases returned 200 and conflicting self canonical before patch"
+  },
+  "change": {
+    "sourceCommit": "425ee11869d9a113ace0c80fbfb7fffb91650cf6",
+    "version": 48,
+    "versionId": "appgprj_6af7dc2735f4819199c24aded5106f37~appgver_46c6cf2770f081919584e170814928cf",
+    "deployment": {
+      "id": "appgdep_6b21aeab418481919050028be8882ef5",
+      "project_id": "appgprj_6af7dc2735f4819199c24aded5106f37",
+      "title": "Ăn Ngon Có Deal · Khám phá ẩm thực Hà Nội",
+      "version_id": "appgprj_6af7dc2735f4819199c24aded5106f37~appgver_46c6cf2770f081919584e170814928cf",
+      "type": "publish",
+      "status": "succeeded",
+      "url": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site",
+      "has_mcp": false,
+      "screenshot_asset_pointer": null,
+      "provider_deployment_id": "release---6af7e038e1b08191a681e3b940fd9adf",
+      "failure_message": null,
+      "env_set_revision": 2,
+      "updated_at": "2026-12-15T21:18:44.430329+00:00"
+    },
+    "code": "301 only an actual bundled text/html asset ending /index.html to its already published directory URL; preserve query; run after private/API/article route handling.",
+    "changedSourceFiles": [
+      "worker/server.mjs",
+      "tests/html-alias-redirects.mjs"
+    ],
+    "generatedFiles": [
+      "worker/index.js",
+      "dist/server/index.js"
+    ],
+    "noContentImports": true,
+    "newPublisher": false,
+    "newSchedule": false,
+    "dataBindingsChanged": false,
+    "publisherConfigurationChanged": false
+  },
+  "tests": {
+    "newWorkerRouteChecks": 17,
+    "builtArtifactGETHEADChecks": 8,
+    "canonicalTargetHTTP200": true,
+    "redirectLoop": false,
+    "queryRetentionWorkerFixture": "PASS",
+    "unknownPrivateAPIMethodAndNonHTMLBoundaries": "PASS",
+    "existing": {
+      "venueRender": "PASS",
+      "venueTitles": "PASS",
+      "images": "20 original image hashes, sizes/priority/rights PASS",
+      "structuredData": "53 articles PASS",
+      "dailyQuota": "3 per VN day/retry/midnight rollover PASS",
+      "approval": "51 baseline articles/2,000 drafts/invalid and duplicate no-partial-write fixtures PASS",
+      "access": "anonymous/visitor/CSRF/admin PASS"
+    },
+    "build": "PASS",
+    "artifactESM": "PASS",
+    "previewBrowserQA": "Not run: HTTP-only patch; isolated Worker and built-artifact request tests used. No page layout or content changed.",
+    "isolatedFixtureStorageOrNetworkWrites": 0
+  },
+  "after": {
+    "firstLiveProbe": {
+      "checkedAtUTC": "2026-12-15T21:19:32.649830+00:00",
+      "rows": [
+        {
+          "path": "/index.html",
+          "method": "GET",
+          "http": 301,
+          "location": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/"
+        },
+        {
+          "path": "/index.html",
+          "method": "HEAD",
+          "http": 301,
+          "location": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/"
+        },
+        {
+          "path": "/dia-diem/giang/index.html",
+          "method": "GET",
+          "http": 301,
+          "location": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/dia-diem/giang/"
+        },
+        {
+          "path": "/dia-diem/giang/index.html",
+          "method": "HEAD",
+          "http": 200,
+          "location": null
+        },
+        {
+          "path": "/dia-diem/pho-khoi/index.html",
+          "method": "GET",
+          "http": 301,
+          "location": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/dia-diem/pho-khoi/"
+        },
+        {
+          "path": "/dia-diem/pho-khoi/index.html",
+          "method": "HEAD",
+          "http": 301,
+          "location": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/dia-diem/pho-khoi/"
+        },
+        {
+          "path": "/dia-diem/cha-ca/index.html",
+          "method": "GET",
+          "http": 301,
+          "location": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/dia-diem/cha-ca/"
+        },
+        {
+          "path": "/dia-diem/cha-ca/index.html",
+          "method": "HEAD",
+          "http": 301,
+          "location": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/dia-diem/cha-ca/"
+        },
+        {
+          "path": "/",
+          "method": "GET",
+          "http": 200,
+          "location": null,
+          "canonical": [
+            "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/"
+          ],
+          "title": [
+            "Ăn Ngon Có Deal – Món ngon Hà Nội &amp; Ẩm thực Việt"
+          ]
+        },
+        {
+          "path": "/dia-diem/giang/",
+          "method": "GET",
+          "http": 200,
+          "location": null,
+          "canonical": [
+            "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/dia-diem/giang/"
+          ],
+          "title": [
+            "Café Giảng · Nguyễn Hữu Huân | Ăn Ngon Có Deal"
+          ]
+        },
+        {
+          "path": "/dia-diem/pho-khoi/",
+          "method": "GET",
+          "http": 200,
+          "location": null,
+          "canonical": [
+            "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/dia-diem/pho-khoi/"
+          ],
+          "title": [
+            "Phở bò Khôi Hói | Ăn Ngon Có Deal"
+          ]
+        },
+        {
+          "path": "/dia-diem/cha-ca/",
+          "method": "GET",
+          "http": 200,
+          "location": null,
+          "canonical": [
+            "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/dia-diem/cha-ca/"
+          ],
+          "title": [
+            "Chả cá Thăng Long | Ăn Ngon Có Deal"
+          ]
+        },
+        {
+          "path": "/rss.xml",
+          "method": "GET",
+          "http": 200,
+          "location": null,
+          "items": 66,
+          "uniqueLinks": 66,
+          "pubDates": 66
+        },
+        {
+          "path": "/unknown/index.html",
+          "method": "GET",
+          "http": 404,
+          "location": null
+        },
+        {
+          "path": "/index.html?utm_source=facebook",
+          "method": "GET",
+          "http": 403,
+          "location": null
+        }
+      ]
+    },
+    "followup": {
+      "checkedAtUTC": "2026-12-15T21:20:18.853457+00:00",
+      "rows": [
+        {
+          "path": "/dia-diem/giang/index.html",
+          "method": "HEAD",
+          "http": 301,
+          "headers": {
+            "Location": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/dia-diem/giang/",
+            "Server": "envoy"
+          }
+        },
+        {
+          "path": "/dia-diem/giang/index.html",
+          "method": "GET",
+          "http": 301,
+          "headers": {
+            "Location": "https://an-ngon-co-deal.bvthn-1903.chatgpt.site/dia-diem/giang/",
+            "Server": "envoy"
+          }
+        },
+        {
+          "path": "/index.html?utm_source=facebook",
+          "method": "GET",
+          "http": 403,
+          "headers": {
+            "Content-Type": "text/plain; charset=UTF-8",
+            "Cache-Control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+            "Server": "envoy"
+          },
+          "errorText": "error code: 1010\n"
+        },
+        {
+          "path": "/index.html?utm_source=facebook",
+          "method": "HEAD",
+          "http": 403,
+          "headers": {
+            "Content-Type": "text/plain; charset=UTF-8",
+            "Cache-Control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+            "Server": "envoy"
+          },
+          "errorText": ""
+        }
+      ]
+    },
+    "canonicalQueryProbe": {
+      "checkedAtUTC": "2026-12-15T21:20:50.683103+00:00",
+      "rows": [
+        {
+          "path": "/?utm_source=facebook",
+          "http": 403,
+          "errorText": "error code: 1010\n"
+        },
+        {
+          "path": "/dia-diem/giang/?utm_source=facebook",
+          "http": 403,
+          "errorText": "error code: 1010\n"
+        }
+      ]
+    },
+    "interpretation": "All four plain GET aliases301, all four HEAD aliases301 including one follow-up. One initial Giang HEAD200 then follow-up301; no root-cause claim for that transient response. Targets200/self-canonical; RSS200/66 items/66unique links/66pubDates. UTM queries on aliases AND unchanged canonical paths returned403/code1010 from this probing environment. Worker fixture query preservation passes; affected users and upstream cause unverified, no firewall/security change attempted. No claim that GSC processed URLs or indexing improved."
+  },
+  "rollback": {
+    "versionId": "appgprj_6af7dc2735f4819199c24aded5106f37~appgver_596ccbe4c0e4819190c01d61925b2f3c",
+    "version": 47,
+    "sourceCommit": "1ec4f405c7ccf71974660d598a34fe7a6c8f4e49",
+    "archiveBackedVersionVerified": true,
+    "localBackup": "/tmp/food-v47-server-before-aliases.mjs",
+    "procedure": "Redeploy verified saved v47 if rollback needed. No R2/D1 restore or article/queue overwrite. Existing runtime refresh behavior unchanged."
+  },
+  "sourceAccess": {
+    "role": "owner",
+    "audience": "public preserved",
+    "provider": "cloudflare preserved",
+    "openingSourceMatchedPublishedVersion47": true,
+    "initialEnvironmentError": "Git did not use existing platform CA bundle; SSL verification failed",
+    "environmentRepair": "Set GIT_SSL_CAINFO only for source-helper command to existing platform CA path; TLS validation retained; no credentials/security policy changes"
+  },
+  "channels": {
+    "pcWeb": {
+      "verificationReused": "16Dec02:23VN HTTP200/RSS50/0pubDate; source/isolatedD1 PR18 still held",
+      "deploymentsThisRun": 0
+    },
+    "foodWeb": {
+      "ready": {
+        "count": 37
+      },
+      "outReady": {
+        "count": 22
+      },
+      "candidate": {
+        "count": 0,
+        "eligible": 0,
+        "held": 22
+      },
+      "contentImportsThisRun": 0
+    },
+    "pcFacebook": {
+      "scheduledOnlyQueryDateVN": "2026-12-16",
+      "scheduledObserved": 0,
+      "publishedObserved": null,
+      "note": "Metricool data[]; does not establish Published count. Aggregate created no PC posts."
+    },
+    "foodFacebook": {
+      "snapshotReusedAtVN": "2026-12-16T03:14:55+07:00",
+      "bunBo": {
+        "status": "SENT",
+        "sentAtVN": "2026-12-15T08:30:56.267+07:00",
+        "url": "https://www.facebook.com/122100442701550247/posts/122119059399550247"
+      },
+      "nemChua": {
+        "status": "SCHEDULED",
+        "postId": "6b2195cb5356aafa371c82d5",
+        "dueVN": "2026-12-16T08:30:00+07:00"
+      },
+      "noRetry": true
+    },
+    "tiktok": {
+      "snapshotReusedAtVN": "2026-12-16T04:05:31+07:00",
+      "sentPosts": 19,
+      "draft": 4,
+      "scheduled": 0,
+      "failed": 0,
+      "publishedToday": 0,
+      "rolling24h": 2,
+      "MX101": "HOLD on exact-Excel publisher verification; specialist handles it, no aggregate publication."
+    }
+  },
+  "googleReference": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+  "acceptance": {
+    "unique117": 117,
+    "accepted": 78,
+    "open": 39,
+    "separate": "2/6",
+    "groups": "0/4",
+    "web": "0/60",
+    "seo": "0/30",
+    "changed": false
+  },
+  "paidServicesUsed": false,
+  "credentialsChanged": false
+}

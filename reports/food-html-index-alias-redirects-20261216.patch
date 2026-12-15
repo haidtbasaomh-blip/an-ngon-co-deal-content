@@ -1,0 +1,66 @@
+diff --git a/tests/html-alias-redirects.mjs b/tests/html-alias-redirects.mjs
+new file mode 100644
+index 0000000..159da48
+--- /dev/null
++++ b/tests/html-alias-redirects.mjs
+@@ -0,0 +1,45 @@
++import fs from 'node:fs';
++import assert from 'node:assert/strict';
++
++const origin='https://an-ngon-co-deal.bvthn-1903.chatgpt.site';
++const html='<html><head><title>Fixture</title><meta name="description" content="Test"></head><body>Fixture</body></html>';
++const entry=(type,data)=>({type,data:Buffer.from(data).toString('base64')});
++const assets={
++ '/index.html':entry('text/html; charset=utf-8',html),
++ '/dia-diem/giang/index.html':entry('text/html',html),
++ '/download/index.html':entry('application/octet-stream','Not HTML'),
++};
++const source=fs.readFileSync('worker/server.mjs','utf8').replace('/* ASSETS */','const ASSETS='+JSON.stringify(assets)+';');
++const mod=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
++let checked=0;
++async function fetchPath(path,method='GET'){
++ return mod.default.fetch(new Request(origin+path,{method}),{});
++}
++if(process.argv.includes('--expect-duplicates')){
++ for(const p of ['/index.html','/dia-diem/giang/index.html']){
++  const r=await fetchPath(p);assert.equal(r.status,200);
++  assert((await r.text()).includes('rel="canonical" href="'+origin+p+'"'));
++ }
++ console.log('REPRODUCED: two equivalent static index aliases return 200 with different self canonicals');
++}else{
++ for(const [from,to] of [['/index.html','/'],['/dia-diem/giang/index.html','/dia-diem/giang/']]){
++  for(const method of ['GET','HEAD']){
++   const r=await fetchPath(from,method);assert.equal(r.status,301);assert.equal(r.headers.get('location'),origin+to);assert.equal(await r.text(),'');checked++;
++   const target=await fetchPath(to,method);assert.equal(target.status,200);assert.equal(target.headers.get('location'),null);
++   if(method==='GET')assert((await target.text()).includes('rel="canonical" href="'+origin+to+'"'));
++   checked++;
++  }
++ }
++ const tracked=await fetchPath('/index.html?utm_source=facebook&x=1');
++ assert.equal(tracked.headers.get('location'),origin+'/?utm_source=facebook&x=1');checked++;
++ for(const path of ['/unknown/index.html','/index.HTML','/unknown/']){
++  const r=await fetchPath(path);assert.equal(r.status,404);assert.equal(r.headers.get('location'),null);checked++;
++ }
++ const binary=await fetchPath('/download/index.html');assert.equal(binary.status,200);assert.equal(await binary.text(),'Not HTML');checked++;
++ for(const path of ['/admin/index.html','/draft-batches/index.html']){
++  const r=await fetchPath(path);assert.equal(r.status,403);assert.equal(r.headers.get('location'),null);checked++;
++ }
++ const api=await fetchPath('/api/unknown/index.html');assert.equal(api.status,404);assert.equal(api.headers.get('location'),null);checked++;
++ const post=await fetchPath('/index.html','POST');assert.equal(post.status,405);assert.equal(post.headers.get('location'),null);checked++;
++ console.log('PASS: '+checked+' Worker route checks; GET/HEAD 301; target canonical/no loop; query retained; unknown/private/API/non-HTML/method boundaries unchanged; no storage/network calls');
++}
+diff --git a/worker/server.mjs b/worker/server.mjs
+index 3725e53..6e6d75d 100644
+--- a/worker/server.mjs
++++ b/worker/server.mjs
+@@ -316,6 +316,10 @@ async function load(){const r=await fetch('/api/admin/editorial',{cache:'no-stor
+  let shell=decode(ASSETS['/index.html']).replace('</head>','<script>window.AGCD_ADMIN=true</script></head>').replace('content="index,follow,max-image-preview:large"','content="noindex,nofollow"');return htmlResponse(req,shell,200,true)
+  }
+  if(path.startsWith('/bai-viet/')){const id=path.split('/')[2],article=(await articleSet(env)).find(a=>a.id===id);if(!article)return htmlResponse(req,'<meta name="robots" content="noindex"><h1>Không tìm thấy bài đã xuất bản</h1>',404,true);if(path!==`/bai-viet/${id}/`)return Response.redirect(ORIGIN+`/bai-viet/${id}/`,301);return htmlResponse(req,articlePage(article))}
++ // Static index files are aliases of the already published directory URL.
++ // Normalize only real HTML assets, after private/API/article route handling.
++ // Preserve query data; canonical metadata at the destination stays query-free.
++ if(path.endsWith('/index.html')&&ASSETS[path]?.type.startsWith('text/html'))return Response.redirect(ORIGIN+path.slice(0,-'index.html'.length)+u.search,301);
+  let p=path.endsWith('/')?path+'index.html':path,asset=ASSETS[p];
+  if(!asset)return htmlResponse(req,'<meta name="robots" content="noindex"><h1>Không tìm thấy trang</h1>',404,true);
+  if(asset.type.startsWith('text/html')){let html=metadata(decode(asset),{title:'Ăn Ngon Có Deal – Món ngon Hà Nội & Ẩm thực Việt',description:'Khám phá món ngon Hà Nội, ẩm thực ba miền, làng nghề và gia đình giữ nghề.',url:ORIGIN+path,image:ORIGIN+'/assets/brand-cover.webp'});if(path.startsWith('/dia-diem/')){const original=decode(asset);html=metadata(original,{title:original.match(/<title>(.*?)<\/title>/)?.[1]||'Địa điểm',description:'Khám phá địa điểm ẩm thực có nguồn tham khảo.',url:ORIGIN+path,image:ORIGIN+'/assets/brand-cover.webp'})}return htmlResponse(req,html)}
