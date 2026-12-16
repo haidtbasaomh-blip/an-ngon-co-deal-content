@@ -7,6 +7,18 @@
   "count": 150,
   "ideas": [
     {
+      "id": "4f4211b7da57195c45d8",
+      "source": "Thanh Niên - Ẩm thực",
+      "sourceFeed": "https://thanhnien.vn/rss/doi-song/am-thuc.rss",
+      "sourceUrl": "https://thanhnien.vn/la-mieng-to-chao-long-xu-hue-nuoc-trong-veo-hat-gao-con-nguyen-185261206093109086.htm",
+      "sourceTitle": "Lạ miệng tô cháo lòng xứ Huế: Nước trong veo, hạt gạo còn nguyên",
+      "sourceDate": "Wed, 16 Dec 26 12:39:00 +0700",
+      "editorialStatus": "idea_only",
+      "approved": false,
+      "publicationStatus": "not_published",
+      "rights": "reference_only_no_republication"
+    },
+    {
       "id": "2086bee31e4ea28a79a3",
       "source": "Thanh Niên - Ẩm thực",
       "sourceFeed": "https://thanhnien.vn/rss/doi-song/am-thuc.rss",
@@ -169,18 +181,6 @@
       "sourceUrl": "https://thanhnien.vn/mot-nguoi-my-va-e-kip-15-nguoi-chuyen-lam-video-am-thuc-bang-tieng-viet-185261130151004421.htm",
       "sourceTitle": "Một người Mỹ và ê kíp 15 người: Chuyện làm video ẩm thực bằng tiếng Việt",
       "sourceDate": "Tue, 01 Dec 26 12:12:00 +0700",
-      "editorialStatus": "idea_only",
-      "approved": false,
-      "publicationStatus": "not_published",
-      "rights": "reference_only_no_republication"
-    },
-    {
-      "id": "64c0fbe6d4a99c7892df",
-      "source": "Thanh Niên - Ẩm thực",
-      "sourceFeed": "https://thanhnien.vn/rss/doi-song/am-thuc.rss",
-      "sourceUrl": "https://thanhnien.vn/co-gi-trong-yen-tiec-gia-tu-16-trieu-dong-o-hoang-thanh-thang-long-18526112818332197.htm",
-      "sourceTitle": "Có gì trong yến tiệc giá từ 1,6 triệu đồng ở Hoàng thành Thăng Long?",
-      "sourceDate": "Sat, 28 Nov 26 19:30:00 +0700",
       "editorialStatus": "idea_only",
       "approved": false,
       "publicationStatus": "not_published",
@@ -367,6 +367,18 @@
       "rights": "reference_only_no_republication"
     },
     {
+      "id": "edefdaa9b32b45e0a78e",
+      "source": "The Guardian Food – ẩm thực quốc tế",
+      "sourceFeed": "https://www.theguardian.com/food/rss",
+      "sourceUrl": "https://www.theguardian.com/food/2026/dec/16/make-ahead-christmas-desserts-recipes-cookie-wreath-ice-cream-camilla-wynne",
+      "sourceTitle": "Camilla Wynne’s recipes for make-ahead Christmas desserts",
+      "sourceDate": "Wed, 16 Dec 2026 06:00:31 GMT",
+      "editorialStatus": "idea_only",
+      "approved": false,
+      "publicationStatus": "not_published",
+      "rights": "reference_only_no_republication"
+    },
+    {
       "id": "b25a80328ff9b310eb6a",
       "source": "The Guardian Food – ẩm thực quốc tế",
       "sourceFeed": "https://www.theguardian.com/food/rss",
@@ -439,18 +451,6 @@
       "rights": "reference_only_no_republication"
     },
     {
-      "id": "f7e183305b9207d86bd0",
-      "source": "The Guardian Food – ẩm thực quốc tế",
-      "sourceFeed": "https://www.theguardian.com/food/rss",
-      "sourceUrl": "https://www.theguardian.com/food/2026/dec/12/christmas-baking-recipes-tom-cruise-coconut-bundt-cake-gingerbread-tart-nicola-lamb",
-      "sourceTitle": "Tom Cruise-style coconut bundt cake and gooey gingerbread tart: Nicola Lamb’s recipes for festive bakes",
-      "sourceDate": "Sat, 12 Dec 2026 06:00:31 GMT",
-      "editorialStatus": "idea_only",
-      "approved": false,
-      "publicationStatus": "not_published",
-      "rights": "reference_only_no_republication"
-    },
-    {
       "id": "d44fd9b7062036bda240",
       "source": "The Guardian Food – ẩm thực quốc tế",
       "sourceFeed": "https://www.theguardian.com/food/rss",
@@ -499,6 +499,18 @@
       "rights": "reference_only_no_republication"
     },
     {
+      "id": "2c527a408bced7484e8e",
+      "source": "The Guardian Food – ẩm thực quốc tế",
+      "sourceFeed": "https://www.theguardian.com/food/rss",
+      "sourceUrl": "https://www.theguardian.com/food/2026/dec/10/torrone-almond-pistachio-nougat-recipe-rachel-roddy",
+      "sourceTitle": "Rachel Roddy’s recipe for torrone, or almond and pistachio nougat | A kitchen in Rome",
+      "sourceDate": "Thu, 10 Dec 2026 06:00:20 GMT",
+      "editorialStatus": "idea_only",
+      "approved": false,
+      "publicationStatus": "not_published",
+      "rights": "reference_only_no_republication"
+    },
+    {
       "id": "42e1b30e2e6ddcba70bb",
       "source": "The Guardian Food – ẩm thực quốc tế",
       "sourceFeed": "https://www.theguardian.com/food/rss",
@@ -529,6 +541,30 @@
       "sourceUrl": "https://www.theguardian.com/food/2026/dec/08/radish-kimchi-recipe-christmas-gift-judy-joo",
       "sourceTitle": "Crunch time: Judy Joo’s recipe for radish kimchi",
       "sourceDate": "Tue, 08 Dec 2026 06:00:52 GMT",
+      "editorialStatus": "idea_only",
+      "approved": false,
+      "publicationStatus": "not_published",
+      "rights": "reference_only_no_republication"
+    },
+    {
+      "id": "64c0fbe6d4a99c7892df",
+      "source": "Thanh Niên - Ẩm thực",
+      "sourceFeed": "https://thanhnien.vn/rss/doi-song/am-thuc.rss",
+      "sourceUrl": "https://thanhnien.vn/co-gi-trong-yen-tiec-gia-tu-16-trieu-dong-o-hoang-thanh-thang-long-18526112818332197.htm",
+      "sourceTitle": "Có gì trong yến tiệc giá từ 1,6 triệu đồng ở Hoàng thành Thăng Long?",
+      "sourceDate": "Sat, 28 Nov 26 19:30:00 +0700",
+      "editorialStatus": "idea_only",
+      "approved": false,
+      "publicationStatus": "not_published",
+      "rights": "reference_only_no_republication"
+    },
+    {
+      "id": "f7e183305b9207d86bd0",
+      "source": "The Guardian Food – ẩm thực quốc tế",
+      "sourceFeed": "https://www.theguardian.com/food/rss",
+      "sourceUrl": "https://www.theguardian.com/food/2026/dec/12/christmas-baking-recipes-tom-cruise-coconut-bundt-cake-gingerbread-tart-nicola-lamb",
+      "sourceTitle": "Tom Cruise-style coconut bundt cake and gooey gingerbread tart: Nicola Lamb’s recipes for festive bakes",
+      "sourceDate": "Sat, 12 Dec 2026 06:00:31 GMT",
       "editorialStatus": "idea_only",
       "approved": false,
       "publicationStatus": "not_published",
@@ -601,18 +637,6 @@
       "sourceUrl": "https://www.theguardian.com/food/2026/dec/11/sticky-toffee-christmas-pudding-recipe-sherry-sauce-helen-goh",
       "sourceTitle": "Helen Goh’s recipe for sticky toffee Christmas pudding with sherry sauce | The sweet spot",
       "sourceDate": "Fri, 11 Dec 2026 06:01:48 GMT",
-      "editorialStatus": "idea_only",
-      "approved": false,
-      "publicationStatus": "not_published",
-      "rights": "reference_only_no_republication"
-    },
-    {
-      "id": "2c527a408bced7484e8e",
-      "source": "The Guardian Food – ẩm thực quốc tế",
-      "sourceFeed": "https://www.theguardian.com/food/rss",
-      "sourceUrl": "https://www.theguardian.com/food/2026/dec/10/torrone-almond-pistachio-nougat-recipe-rachel-roddy",
-      "sourceTitle": "Rachel Roddy’s recipe for torrone, or almond and pistachio nougat | A kitchen in Rome",
-      "sourceDate": "Thu, 10 Dec 2026 06:00:20 GMT",
       "editorialStatus": "idea_only",
       "approved": false,
       "publicationStatus": "not_published",
@@ -1777,30 +1801,6 @@
       "sourceUrl": "https://www.theguardian.com/food/2025/may/11/how-to-make-potato-salad-recipe-felicity-cloake",
       "sourceTitle": "How to make potato salad – recipe | Felicity Cloake's Masterclass",
       "sourceDate": "Sun, 11 May 2025 12:00:22 GMT",
-      "editorialStatus": "idea_only",
-      "approved": false,
-      "publicationStatus": "not_published",
-      "rights": "reference_only_no_republication"
-    },
-    {
-      "id": "6ca92b24031108cf6f03",
-      "source": "The Guardian Food – ẩm thực quốc tế",
-      "sourceFeed": "https://www.theguardian.com/food/rss",
-      "sourceUrl": "https://www.theguardian.com/food/2025/may/31/squash-fennel-agrodolce-meera-sodha-vegan-recipe",
-      "sourceTitle": "Meera Sodha’s vegan recipe for squash and fennel agrodolce | The new vegan",
-      "sourceDate": "Sat, 31 May 2025 05:00:37 GMT",
-      "editorialStatus": "idea_only",
-      "approved": false,
-      "publicationStatus": "not_published",
-      "rights": "reference_only_no_republication"
-    },
-    {
-      "id": "a8f6c2dd92768fc72a86",
-      "source": "The Guardian Food – ẩm thực quốc tế",
-      "sourceFeed": "https://www.theguardian.com/food/rss",
-      "sourceUrl": "https://www.theguardian.com/food/2026/nov/09/quick-easy-pork-plum-meatball-udon-recipe-jess-dennison",
-      "sourceTitle": "Jess Elliott Dennison’s quick and easy recipe for pork and plum meatball udon | Quick and easy",
-      "sourceDate": "Mon, 09 Nov 2026 13:00:09 GMT",
       "editorialStatus": "idea_only",
       "approved": false,
       "publicationStatus": "not_published",
