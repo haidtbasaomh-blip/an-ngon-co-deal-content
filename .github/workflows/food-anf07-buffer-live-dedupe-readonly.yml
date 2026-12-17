@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'scripts/food_anf07_buffer_live_dedupe_readonly.py'
+      - 'tests/test_food_buffer_daily_receipts.py'
+      - 'tests/test_food_buffer_queue_evidence.py'
       - '.github/workflows/food-anf07-buffer-live-dedupe-readonly.yml'
   schedule:
     - cron: '55 3 * * *' # 10:55 Asia/Bangkok
@@ -21,6 +23,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Test exact-channel daily and queued receipt evidence offline
+        run: |
+          python -m unittest discover -s tests -p test_food_buffer_daily_receipts.py -v
+          python -m unittest discover -s tests -p test_food_buffer_queue_evidence.py -v
       - name: Check actual scheduled and sent Food Facebook posts for canonical/hash duplicates
         run: python scripts/food_anf07_buffer_live_dedupe_readonly.py
       - name: Store read-only dedupe proof

@@ -66,7 +66,7 @@ class DailyReceiptsTest(unittest.TestCase):
 
     def test_detail_cap_is_explicit_and_single_batched_query(self):
         posts=[{"id":"p"+str(i)} for i in range(11)]
-        details={"p"+str(i):self.detail(id="p"+str(i)) for i in range(10)}
+        details={"p"+str(i):self.detail(id="p"+str(i),externalLink="https://facebook.com/123/posts/"+str(100+i)) for i in range(10)}
         r=self.run_read(details,sent=posts)
         self.assertEqual(len(r["receipts"]),10)
         self.assertFalse(r["scopeComplete"])
@@ -92,6 +92,29 @@ class DailyReceiptsTest(unittest.TestCase):
                 r=audit.daily_receipt_summary("OFFLINE",audit.FOOD_CHANNEL_ID,[],posts,[],now=self.now)
             read.assert_not_called()
             self.assertFalse(r["scopeComplete"])
+
+
+    def test_duplicate_permalink_counts_once_and_preserves_ids(self):
+        details={"p0":self.detail(id="a"),
+                 "p1":self.detail(id="b",externalLink="https://m.facebook.com/123/posts/456?tracking=1")}
+        result=self.run_read(details,sent=[{"id":"a"},{"id":"b"}])
+        self.assertEqual(result["sentTodayWithPermalinkConfirmed"],1)
+        self.assertEqual(len(result["receipts"]),2)
+        self.assertEqual(result["duplicateSentPermalinkRefs"][0]["bufferPostIds"],["a","b"])
+        self.assertTrue(result["scopeComplete"])
+
+    def test_duplicate_old_permalink_is_not_new_publication_today(self):
+        result=self.run_read({"p0":self.detail(id="a"),
+            "p1":self.detail(id="b",sentAt="2026-12-12T16:59:59Z")},
+            sent=[{"id":"a"},{"id":"b"}])
+        self.assertEqual(result["sentTodayWithPermalinkConfirmed"],0)
+
+    def test_distinct_permalinks_count_as_distinct_publications(self):
+        result=self.run_read({"p0":self.detail(id="a"),
+            "p1":self.detail(id="b",externalLink="https://facebook.com/123/posts/789")},
+            sent=[{"id":"a"},{"id":"b"}])
+        self.assertEqual(result["sentTodayWithPermalinkConfirmed"],2)
+        self.assertEqual(result["duplicateSentPermalinkRefs"],[])
 
 if __name__ == "__main__":
     unittest.main()
