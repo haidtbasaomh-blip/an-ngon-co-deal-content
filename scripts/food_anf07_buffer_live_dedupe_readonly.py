@@ -123,6 +123,7 @@ def daily_receipt_summary(key, channel, scheduled, sent, unresolved, now=None):
             return parsed if parsed is not None and parsed.tzinfo is not None else None
         except (TypeError, ValueError):
             return None
+    verified_sent = {}
     for i, (group, item) in enumerate(selected):
         post = details.get("p" + str(i)) or {}
         accepted = {"scheduled": {"scheduled"}, "sent": {"sent"},
@@ -143,15 +144,30 @@ def daily_receipt_summary(key, channel, scheduled, sent, unresolved, now=None):
             if status == "scheduled" and due:
                 report["scheduledTodayConfirmed"] += int(due.astimezone(ZoneInfo("Asia/Ho_Chi_Minh")).date() == today)
             elif status == "sent" and actual and row["facebookPermalink"]:
-                report["sentTodayWithPermalinkConfirmed"] += int(actual.astimezone(ZoneInfo("Asia/Ho_Chi_Minh")).date() == today)
+                # Multiple Buffer IDs can describe the same Facebook post.
+                # Preserve exact receipts but count the permalink only once.
+                link = row["facebookPermalink"]
+                previous = verified_sent.get(link)
+                if previous is None:
+                    verified_sent[link] = {"sent": actual, "ids": [item["id"]]}
+                else:
+                    previous["sent"] = min(previous["sent"], actual)
+                    previous["ids"].append(item["id"])
             elif status == "error":
                 report["failedNowConfirmed"] += 1
             elif status in {"sent", "scheduled"}:
                 report["unverifiedDetailCount"] += 1
         report["receipts"].append(row)
+    report["sentTodayWithPermalinkConfirmed"] = sum(
+        value["sent"].astimezone(ZoneInfo("Asia/Ho_Chi_Minh")).date() == today
+        for value in verified_sent.values())
+    report["sentCountingUnit"] = "unique_normalized_facebook_permalink"
+    report["duplicateSentPermalinkRefs"] = [
+        {"facebookPermalink": link, "bufferPostIds": sorted(value["ids"])}
+        for link, value in sorted(verified_sent.items()) if len(value["ids"]) > 1]
     report["scopeComplete"] &= report["unverifiedDetailCount"] == 0
     report["readStatus"] = "OK" if report["scopeComplete"] else "PARTIAL"
-    report["note"] = "Confirmed counts are lower bounds when scopeComplete=false. Due time is not publication time; drafts/approval/sending are not failures. Sent without valid sentAt and Facebook permalink remains unverified."
+    report["note"] = "Confirmed counts are lower bounds when scopeComplete=false. Due time is not publication time; drafts/approval/sending are not failures. Sent without valid sentAt and Facebook permalink remains unverified. Repeated normalized permalinks count once using earliest verified sentAt; all Buffer IDs remain in receipts."
     return report
 
 
