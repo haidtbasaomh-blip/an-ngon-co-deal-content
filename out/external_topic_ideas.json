@@ -187,6 +187,18 @@
       "rights": "reference_only_no_republication"
     },
     {
+      "id": "a731dfa430ba553c364f",
+      "source": "Ngôi Sao - Ẩm thực",
+      "sourceFeed": "https://ngoisao.vnexpress.net/rss/am-thuc.rss",
+      "sourceUrl": "https://ngoisao.vnexpress.net/khu-vuon-giua-ha-noi-co-quan-pho-ca-phe-salon-toc-cua-3-chi-em-ruot-5159834.html",
+      "sourceTitle": "Khu vườn giữa Hà Nội có quán phở, cà phê, salon tóc của 3 chị em ruột",
+      "sourceDate": "Fri, 25 Dec 2026 00:02:00 +0700",
+      "editorialStatus": "idea_only",
+      "approved": false,
+      "publicationStatus": "not_published",
+      "rights": "reference_only_no_republication"
+    },
+    {
       "id": "65f024bb396c956cde21",
       "source": "Ngôi Sao - Ẩm thực",
       "sourceFeed": "https://ngoisao.vnexpress.net/rss/am-thuc.rss",
@@ -355,12 +367,12 @@
       "rights": "reference_only_no_republication"
     },
     {
-      "id": "514117ee664c94a0f354",
-      "source": "Ngôi Sao - Ẩm thực",
-      "sourceFeed": "https://ngoisao.vnexpress.net/rss/am-thuc.rss",
-      "sourceUrl": "https://ngoisao.vnexpress.net/nhat-tinh-anh-lam-lau-ca-bong-lau-dai-gia-dinh-ngay-se-lanh-5154031.html",
-      "sourceTitle": "Nhật Tinh Anh làm lẩu cá bông lau đãi gia đình ngày se lạnh",
-      "sourceDate": "Fri, 11 Dec 2026 01:30:37 +0700",
+      "id": "b2a86d6a0811a424feb4",
+      "source": "The Guardian Food – ẩm thực quốc tế",
+      "sourceFeed": "https://www.theguardian.com/food/rss",
+      "sourceUrl": "https://www.theguardian.com/food/2026/dec/26/roast-potato-stir-fry-curry-spiced-roast-potato-and-turkey-biryani-recipes-maunika-gowardhan",
+      "sourceTitle": "Indian-style Christmas leftovers: Maunika Gowardhan’s recipes for roast potato and spinach stir-fry, turkey biryani and curried garlic roast spuds",
+      "sourceDate": "Sat, 26 Dec 2026 06:00:15 GMT",
       "editorialStatus": "idea_only",
       "approved": false,
       "publicationStatus": "not_published",
@@ -439,18 +451,6 @@
       "rights": "reference_only_no_republication"
     },
     {
-      "id": "aa1a30b0189adb6705bc",
-      "source": "The Guardian Food – ẩm thực quốc tế",
-      "sourceFeed": "https://www.theguardian.com/food/rss",
-      "sourceUrl": "https://www.theguardian.com/food/2026/dec/22/easy-holiday-party-recipes",
-      "sourceTitle": "Come on over! Easy recipes to impress without the stress, from tuna nachos to perfect squash",
-      "sourceDate": "Tue, 22 Dec 2026 15:00:06 GMT",
-      "editorialStatus": "idea_only",
-      "approved": false,
-      "publicationStatus": "not_published",
-      "rights": "reference_only_no_republication"
-    },
-    {
       "id": "d44fd9b7062036bda240",
       "source": "The Guardian Food – ẩm thực quốc tế",
       "sourceFeed": "https://www.theguardian.com/food/rss",
@@ -511,12 +511,60 @@
       "rights": "reference_only_no_republication"
     },
     {
+      "id": "e7bb387459eba8f91ab9",
+      "source": "The Guardian Food – ẩm thực quốc tế",
+      "sourceFeed": "https://www.theguardian.com/food/rss",
+      "sourceUrl": "https://www.theguardian.com/food/2026/dec/22/alternative-christmas-sides-recipes-parsnip-carrot-potato-gratin-red-cabbage-apple-carrot-fritters-rosie-mackean",
+      "sourceTitle": "Alternative Christmas side dishes: Rosie Mackean’s recipes for parsnip and potato gratin, and red cabbage and apple fritters",
+      "sourceDate": "Tue, 22 Dec 2026 06:00:58 GMT",
+      "editorialStatus": "idea_only",
+      "approved": false,
+      "publicationStatus": "not_published",
+      "rights": "reference_only_no_republication"
+    },
+    {
       "id": "4d9e24845242940094c3",
       "source": "The Guardian Food – ẩm thực quốc tế",
       "sourceFeed": "https://www.theguardian.com/food/rss",
       "sourceUrl": "https://www.theguardian.com/food/2026/dec/21/quick-easy-fig-feta-tart-recipe-honey-pine-nuts-rukmini-iyer",
       "sourceTitle": "Rukmini Iyer’s quick and easy recipe for fig and feta tart with honey and pine nuts | Quick and easy",
       "sourceDate": "Mon, 21 Dec 2026 13:00:36 GMT",
+      "editorialStatus": "idea_only",
+      "approved": false,
+      "publicationStatus": "not_published",
+      "rights": "reference_only_no_republication"
+    },
+    {
+      "id": "dce45afc917b9c430b68",
+      "source": "The Guardian Food – ẩm thực quốc tế",
+      "sourceFeed": "https://www.theguardian.com/food/rss",
+      "sourceUrl": "https://www.theguardian.com/food/2026/dec/20/last-minute-christmas-fruit-cake-recipe-felicity-cloake",
+      "sourceTitle": "How to make a last-minute Christmas fruit cake – recipe | Felicity Cloake's Masterclass",
+      "sourceDate": "Sun, 20 Dec 2026 13:00:05 GMT",
+      "editorialStatus": "idea_only",
+      "approved": false,
+      "publicationStatus": "not_published",
+      "rights": "reference_only_no_republication"
+    },
+    {
+      "id": "514117ee664c94a0f354",
+      "source": "Ngôi Sao - Ẩm thực",
+      "sourceFeed": "https://ngoisao.vnexpress.net/rss/am-thuc.rss",
+      "sourceUrl": "https://ngoisao.vnexpress.net/nhat-tinh-anh-lam-lau-ca-bong-lau-dai-gia-dinh-ngay-se-lanh-5154031.html",
+      "sourceTitle": "Nhật Tinh Anh làm lẩu cá bông lau đãi gia đình ngày se lạnh",
+      "sourceDate": "Fri, 11 Dec 2026 01:30:37 +0700",
+      "editorialStatus": "idea_only",
+      "approved": false,
+      "publicationStatus": "not_published",
+      "rights": "reference_only_no_republication"
+    },
+    {
+      "id": "aa1a30b0189adb6705bc",
+      "source": "The Guardian Food – ẩm thực quốc tế",
+      "sourceFeed": "https://www.theguardian.com/food/rss",
+      "sourceUrl": "https://www.theguardian.com/food/2026/dec/22/easy-holiday-party-recipes",
+      "sourceTitle": "Come on over! Easy recipes to impress without the stress, from tuna nachos to perfect squash",
+      "sourceDate": "Tue, 22 Dec 2026 15:00:06 GMT",
       "editorialStatus": "idea_only",
       "approved": false,
       "publicationStatus": "not_published",
@@ -583,18 +631,6 @@
       "rights": "reference_only_no_republication"
     },
     {
-      "id": "e7bb387459eba8f91ab9",
-      "source": "The Guardian Food – ẩm thực quốc tế",
-      "sourceFeed": "https://www.theguardian.com/food/rss",
-      "sourceUrl": "https://www.theguardian.com/food/2026/dec/22/alternative-christmas-sides-recipes-parsnip-carrot-potato-gratin-red-cabbage-apple-carrot-fritters-rosie-mackean",
-      "sourceTitle": "Alternative Christmas side dishes: Rosie Mackean’s recipes for parsnip and potato gratin, and red cabbage and apple fritters",
-      "sourceDate": "Tue, 22 Dec 2026 06:00:58 GMT",
-      "editorialStatus": "idea_only",
-      "approved": false,
-      "publicationStatus": "not_published",
-      "rights": "reference_only_no_republication"
-    },
-    {
       "id": "797881ccda0fa0bc56d5",
       "source": "The Guardian Food – ẩm thực quốc tế",
       "sourceFeed": "https://www.theguardian.com/food/rss",
@@ -625,18 +661,6 @@
       "sourceUrl": "https://ngoisao.vnexpress.net/thu-tuong-czech-dao-pho-duong-tau-o-ha-noi-5153303.html",
       "sourceTitle": "Thủ tướng Czech dạo phố đường tàu Hà Nội",
       "sourceDate": "Mon, 07 Dec 2026 17:54:51 +0700",
-      "editorialStatus": "idea_only",
-      "approved": false,
-      "publicationStatus": "not_published",
-      "rights": "reference_only_no_republication"
-    },
-    {
-      "id": "dce45afc917b9c430b68",
-      "source": "The Guardian Food – ẩm thực quốc tế",
-      "sourceFeed": "https://www.theguardian.com/food/rss",
-      "sourceUrl": "https://www.theguardian.com/food/2026/dec/20/last-minute-christmas-fruit-cake-recipe-felicity-cloake",
-      "sourceTitle": "How to make a last-minute Christmas fruit cake – recipe | Felicity Cloake's Masterclass",
-      "sourceDate": "Sun, 20 Dec 2026 13:00:05 GMT",
       "editorialStatus": "idea_only",
       "approved": false,
       "publicationStatus": "not_published",
@@ -1777,30 +1801,6 @@
       "sourceUrl": "https://www.theguardian.com/food/2026/nov/25/how-to-turn-leftover-porridge-into-brilliant-cookies-recipe-zero-waste-cooking",
       "sourceTitle": "How to turn leftover porridge into brilliant cookies – recipe | Waste not",
       "sourceDate": "Wed, 25 Nov 2026 13:00:27 GMT",
-      "editorialStatus": "idea_only",
-      "approved": false,
-      "publicationStatus": "not_published",
-      "rights": "reference_only_no_republication"
-    },
-    {
-      "id": "6beb24e1825291444271",
-      "source": "The Guardian Food – ẩm thực quốc tế",
-      "sourceFeed": "https://www.theguardian.com/food/rss",
-      "sourceUrl": "https://www.theguardian.com/food/2026/nov/25/venison-stew-cod-celeriac-lentils-recipes-chris-jeff-galvin",
-      "sourceTitle": "Venison stew and cod with celeriac and lentils: Chris and Jeff Galvin’s recipes for winter warmers",
-      "sourceDate": "Wed, 25 Nov 2026 06:00:08 GMT",
-      "editorialStatus": "idea_only",
-      "approved": false,
-      "publicationStatus": "not_published",
-      "rights": "reference_only_no_republication"
-    },
-    {
-      "id": "735dc9d5806a467afaab",
-      "source": "Thanh Niên - Ẩm thực",
-      "sourceFeed": "https://thanhnien.vn/rss/doi-song/am-thuc.rss",
-      "sourceUrl": "https://thanhnien.vn/banh-duc-thit-vit-o-quang-tri-co-gi-la-khi-nau-tu-hat-gao-nguyen-185261107145747199.htm",
-      "sourceTitle": "Bánh đúc thịt vịt ở Quảng Trị có gì lạ khi nấu từ hạt gạo nguyên?",
-      "sourceDate": "Mon, 09 Nov 26 12:03:00 +0700",
       "editorialStatus": "idea_only",
       "approved": false,
       "publicationStatus": "not_published",
