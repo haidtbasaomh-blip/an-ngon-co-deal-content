@@ -7,6 +7,18 @@
   "count": 150,
   "ideas": [
     {
+      "id": "1f11ae74a19ece62d916",
+      "source": "Thanh Niên - Ẩm thực",
+      "sourceFeed": "https://thanhnien.vn/rss/doi-song/am-thuc.rss",
+      "sourceUrl": "https://thanhnien.vn/quan-oc-o-lang-chai-quy-nhon-ghe-ve-co-hai-san-gi-thi-ban-mon-do-185261224120554097.htm",
+      "sourceTitle": "Quán ốc ở làng chài Quy Nhơn, ghe về có hải sản gì thì bán món đó",
+      "sourceDate": "Tue, 29 Dec 26 11:25:00 +0700",
+      "editorialStatus": "idea_only",
+      "approved": false,
+      "publicationStatus": "not_published",
+      "rights": "reference_only_no_republication"
+    },
+    {
       "id": "60f7d92ee8336834f59d",
       "source": "Thanh Niên - Ẩm thực",
       "sourceFeed": "https://thanhnien.vn/rss/doi-song/am-thuc.rss",
@@ -169,18 +181,6 @@
       "sourceUrl": "https://thanhnien.vn/banh-xeo-hai-san-13000-dong-o-lang-chai-duc-gan-1000-chiec-ngay-cao-diem-18526112816135118.htm",
       "sourceTitle": "Bánh xèo hải sản 13.000 đồng ở làng chài, đúc gần 1.000 chiếc ngày cao điểm",
       "sourceDate": "Mon, 14 Dec 26 12:12:00 +0700",
-      "editorialStatus": "idea_only",
-      "approved": false,
-      "publicationStatus": "not_published",
-      "rights": "reference_only_no_republication"
-    },
-    {
-      "id": "ec2cd84692d57e240bf9",
-      "source": "Thanh Niên - Ẩm thực",
-      "sourceFeed": "https://thanhnien.vn/rss/doi-song/am-thuc.rss",
-      "sourceUrl": "https://thanhnien.vn/quan-kho-muc-hon-40-nam-o-tphcm-sap-dong-cua-lan-cuoi-thuong-tet-nhan-vien-185261208211018904.htm",
-      "sourceTitle": "Quán khô mực hơn 40 năm ở TP.HCM sắp đóng cửa, lần cuối thưởng tết nhân viên",
-      "sourceDate": "Sun, 13 Dec 26 11:14:00 +0700",
       "editorialStatus": "idea_only",
       "approved": false,
       "publicationStatus": "not_published",
@@ -499,6 +499,18 @@
       "rights": "reference_only_no_republication"
     },
     {
+      "id": "1a61f0fa86c295fbc503",
+      "source": "The Guardian Food – ẩm thực quốc tế",
+      "sourceFeed": "https://www.theguardian.com/food/rss",
+      "sourceUrl": "https://www.theguardian.com/food/2026/dec/29/baked-eggs-recipe-chorizo-judion-butter-beans-piquillo-peppers-jose-pizarro",
+      "sourceTitle": "José Pizarro’s recipe for baked eggs with chorizo, judión butter beans and piquillo peppers",
+      "sourceDate": "Tue, 29 Dec 2026 06:00:41 GMT",
+      "editorialStatus": "idea_only",
+      "approved": false,
+      "publicationStatus": "not_published",
+      "rights": "reference_only_no_republication"
+    },
+    {
       "id": "386bcf77e5a99279661d",
       "source": "The Guardian Food – ẩm thực quốc tế",
       "sourceFeed": "https://www.theguardian.com/food/rss",
@@ -529,6 +541,18 @@
       "sourceUrl": "https://www.theguardian.com/food/2026/dec/26/how-to-turn-leftover-turkey-into-a-lip-smacking-curry-recipe",
       "sourceTitle": "How to turn leftover turkey into a lip-smacking curry – recipe| Waste not",
       "sourceDate": "Sat, 26 Dec 2026 06:00:14 GMT",
+      "editorialStatus": "idea_only",
+      "approved": false,
+      "publicationStatus": "not_published",
+      "rights": "reference_only_no_republication"
+    },
+    {
+      "id": "ec2cd84692d57e240bf9",
+      "source": "Thanh Niên - Ẩm thực",
+      "sourceFeed": "https://thanhnien.vn/rss/doi-song/am-thuc.rss",
+      "sourceUrl": "https://thanhnien.vn/quan-kho-muc-hon-40-nam-o-tphcm-sap-dong-cua-lan-cuoi-thuong-tet-nhan-vien-185261208211018904.htm",
+      "sourceTitle": "Quán khô mực hơn 40 năm ở TP.HCM sắp đóng cửa, lần cuối thưởng tết nhân viên",
+      "sourceDate": "Sun, 13 Dec 26 11:14:00 +0700",
       "editorialStatus": "idea_only",
       "approved": false,
       "publicationStatus": "not_published",
@@ -1777,30 +1801,6 @@
       "sourceUrl": "https://thanhnien.vn/mi-vit-tiem-25000-dong-o-tphcm-chu-quan-tung-dong-cua-3-quan-an-185261113111014402.htm",
       "sourceTitle": "Mì vịt tiềm 25.000 đồng ở TP.HCM, chủ quán từng đóng cửa 3 tiệm",
       "sourceDate": "Fri, 13 Nov 26 12:00:00 +0700",
-      "editorialStatus": "idea_only",
-      "approved": false,
-      "publicationStatus": "not_published",
-      "rights": "reference_only_no_republication"
-    },
-    {
-      "id": "ca22a1ea27aa053cf75b",
-      "source": "Thanh Niên - Ẩm thực",
-      "sourceFeed": "https://thanhnien.vn/rss/doi-song/am-thuc.rss",
-      "sourceUrl": "https://thanhnien.vn/shake-shack-den-viet-nam-vi-sao-thao-dien-la-diem-den-dau-tien-185261113081637033.htm",
-      "sourceTitle": "Shake Shack đến Việt Nam: Vì sao Thảo Điền là điểm đến đầu tiên?",
-      "sourceDate": "Fri, 13 Nov 26 09:00:00 +0700",
-      "editorialStatus": "idea_only",
-      "approved": false,
-      "publicationStatus": "not_published",
-      "rights": "reference_only_no_republication"
-    },
-    {
-      "id": "c20d3025939b1314fb98",
-      "source": "Thanh Niên - Ẩm thực",
-      "sourceFeed": "https://thanhnien.vn/rss/doi-song/am-thuc.rss",
-      "sourceUrl": "https://thanhnien.vn/quan-chao-ga-gan-40-nam-o-ca-mau-moi-chieu-ban-3-con-ga-roi-nghi-185261111010804541.htm",
-      "sourceTitle": "Quán cháo gà gần 40 năm ở Cà Mau: Mỗi chiều bán 3 con gà rồi nghỉ",
-      "sourceDate": "Wed, 11 Nov 26 11:15:00 +0700",
       "editorialStatus": "idea_only",
       "approved": false,
       "publicationStatus": "not_published",
